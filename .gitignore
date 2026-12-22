@@ -1,0 +1,14 @@
+.lake/
+.recheck/
+__pycache__/
+*.pyc
+*.olean*
+*.ir
+*.ir.sig
+*.ndjson
+paper/*.aux
+paper/*.out
+paper/*.toc
+paper/*.pass*
+paper/Lattice*.log
+.DS_Store

@@ -1,0 +1,3934 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[left=29mm,right=29mm,top=28mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{booktabs,etoolbox,xcolor,fancyhdr,tikz,needspace,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period,width=.96\linewidth]{caption}
+\usepackage[shortlabels]{enumitem}
+\definecolor{ink}{HTML}{123754}
+\definecolor{teal}{HTML}{046962}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Existence and Multiplicity Thresholds for Lattice Mimics of the Sine Process},pdfauthor={Cheolmin Kim},
+ pdfsubject={Point processes and harmonic analysis. Version 1.0.1},
+ pdfkeywords={sine process, sampling, determinantal point processes, multiple points},
+ pdfdisplaydoctitle=true,bookmarksopen=true,bookmarksopenlevel=1,bookmarksdepth=2}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\scshape C.\ Kim}
+\fancyhead[C]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand\headrulewidth{.25pt}
+\renewcommand{\baselinestretch}{1.03}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\newcommand{\stephead}[1]{\par\addvspace{.65\baselineskip}\Needspace{3.6\baselineskip}%
+  \noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\adj}{\operatorname{adj}}
+\newtheorem{main}{Theorem}\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{observation}{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Var}{\operatorname{Var}}
+
+\newcommand{\cF}{\mathcal F}\newcommand{\cG}{\mathcal G}
+\newcommand{\cS}{\mathcal S}\newcommand{\cL}{\mathcal L}
+
+\newcommand{\e}{\mathrm e}
+\newcommand{\pa}{P_a}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlist{topsep=5pt,itemsep=3pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.45em}
+\allowdisplaybreaks[1]\emergencystretch=1.6em
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries Existence and Multiplicity Thresholds\\[5pt]
+ for Lattice Mimics of the Sine Process\par}
+\vspace{13pt}
+{\large Cheolmin Kim\par}
+{\small Independent Researcher, Republic of Korea\par}
+\vspace{5pt}
+{\small 22 December 2026 \enspace$\cdot$\enspace Version 1.0.1\par}
+\end{center}
+\begin{abstract}
+A point process on a lattice of spacing \(a\) can match the factorial
+correlations of the sine process at every order on the open
+frequency box of radius \(B\) if and only if \(a(1+B)\le1\).
+This rules out the region left open in the existence diagram of
+Lagarias and Rodgers.
+The necessary condition allows an offset that depends on the
+counts. We also prove the sharp bound \(1/(1+B)\) for the length
+of a prescribed interval that is empty almost surely.
+
+On a specified grid within this region, a second threshold
+determines whether two points can occupy the same site.
+Under the sampled sine law, let \(h(a)\) be the probability that
+the number of consecutive vacancies starting at a fixed site is
+odd. If \(aB<h(a)\), we construct a shift-ergodic law with a
+positive density of double points. If \(aB\ge h(a)\), the sampled
+law is unique without any stationarity or boundedness assumption
+on the counts. The same classification of the counts holds for a
+stationary process on a randomly translated grid or for an
+independent offset. In all three cases, as the threshold is
+approached from below, the supremum of the expected number of
+ordered coincidences per site tends to zero.
+
+The proof counts zeros of trigonometric polynomials in the gaps
+between occupied sites. Above threshold one window suffices.
+At equality we select a window where fluctuations in the number
+of odd gaps supply the missing growth of a separating test.
+For a dependent offset without stationarity, uniqueness can fail
+even for simple processes. The possibility of multiple points for
+\(h(a)\le aB<1/2\) remains open in that setting.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Sine process, factorial moment measures,
+sampling, determinantal point processes, uniqueness, trigonometric quadrature.\par}
+\begingroup
+\small
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.67em}{}{}
+\makeatother
+\tableofcontents
+\endgroup
+\newpage
+\section{Introduction and main results}\label{sec:intro}
+When can a lattice process reproduce every bandlimited correlation
+of the sine process? Lagarias and Rodgers \cite[Theorem 1.8 and \S5]{LR21}
+gave a construction and excluded two parameter ranges. We rule out
+the remaining region of their diagram.
+
+Even on a known lattice, can two distinct points occupy the same
+site? On \(\frac13\Z\), for instance, the open frequency box of
+radius \(1\) allows double points, whereas radius \(5/4\) determines
+the entire law. Both radii lie below the Nyquist frequency \(3/2\).
+The distinction persists on a randomly translated lattice when
+the process is stationary.
+
+\subsection{The test class and the grid}
+Write \(\widehat F(\xi)=\int F(x)\e^{-2\pi\ii x\cdot\xi}\dd x\),
+\(\sinc x=\sin(\pi x)/(\pi x)\), with value \(1\) at zero, and
+\[
+ D_r(x)=\det[\sinc(x_i-x_j)]_{i,j=1}^r,\qquad
+ L_r(F)=\int_{\R^r}F(x)D_r(x)\dd x .
+\]
+The functions \(D_r\) are the correlation densities of the unit
+intensity sine process. For a locally finite counting measure \(X\), \(X^{[r]}\) sums over
+ordered \(r\)-tuples of distinct occurrence labels. A point of
+multiplicity \(n\) supplies \(n\) such labels. If a site occurs \(k\) times in a tuple, its
+weight is the falling factorial \((n)_k=n(n-1)\cdots(n-k+1)\).
+In particular two points at one site contribute two ordered
+pairs on the diagonal of the second factorial measure.
+For \(B>0\) the mimicry condition is
+\begin{equation*}\tag{P}\label{P}
+ \E X^{[r]}(F)=L_r(F)\qquad
+ \bigl(r\ge1,\ F\in\cS(\R^r),\ \supp\widehat F\Subset(-B,B)^r\bigr).
+\end{equation*}
+Here \(\Subset\) means compact containment. We use ordinary expectations.
+Nonnegative tensor tests in \eqref{P} imply uniform local moments and
+\(\E X^{[r]}(|F|)<\infty\) for all Schwartz \(F\) (Section~\ref{sec:prelim}.1).
+
+A common grid of spacing \(a>0\) means a representation
+\begin{equation}\label{eq:model}
+ X=\sum_{j\in\Z}N_j\delta_{a(j+\Theta)},\qquad
+ N_j\in\Z_{\ge0},\quad 0\le\Theta<1 .
+\end{equation}
+A \emph{specified grid} fixes \(\Theta\). A \emph{stationary} law is
+invariant under all real translations of \(X\). We also consider an
+\emph{independent offset}, meaning independence of this fundamental-cell
+representative from the entire indexed field. Reindexing by a random integer can change this property.
+We call a process satisfying \eqref{P} a \emph{mimic} and write
+\(\alpha=aB\) for the bandwidth in lattice units.
+
+\subsection{The two thresholds}
+How long can an interval be if it is empty almost surely?
+Its location must be fixed before the process is observed.
+
+\begin{main}[Existence and a prescribed hole]\label{th:A}
+For any process satisfying \eqref{P}, an open interval prescribed in
+advance and empty almost surely has length at most \(1/(1+B)\).
+This bound is sharp. A process \eqref{eq:model} satisfying \eqref{P}
+exists if and only if
+\[
+                         a(1+B)\le1 .
+\]
+Necessity holds with arbitrary dependence between the offset and
+the counts. Sufficiency holds for every specified grid.
+\end{main}
+To state the second threshold we need the process supplied by
+sampling. For \(0<a<1\) let \(\pa\) be the binary determinantal process on \(\Z\)
+with kernel \(K_a(i,j)=a\sinc(a(i-j))\). Thus, for every
+finite set \(I\subset\Z\), the probability that all its sites are
+occupied is \(\det K_a[I,I]\). Define
+\begin{equation}\label{eq:rate}
+ \rho(a)=\sum_{\substack{d\ge1\\ d\ {\rm odd}}}
+ \pa(N_0=N_d=1,\ N_i=0\ (0<i<d)),\qquad
+ h(a)=\frac{1-\rho(a)}2 .
+\end{equation}
+Here \(d\) measures a gap in lattice steps and \(\rho(a)\)
+counts odd gaps per site. Given occupation at the origin, the probability
+that the next point lies an odd number of steps away is
+\(\rho(a)/a\). The distinction between the two normalizations is
+important in the threshold below. The threshold itself has a direct
+interpretation. Starting at a fixed site, count vacancies to the right,
+including the starting site if vacant, until the first occupied site.
+Then \(h(a)\) is the probability that this count is odd.
+
+\begin{main}[Positive multiplicity]\label{th:B}
+Suppose \(0<a<1\), \(B>0\) and \(\alpha<h(a)\). Then
+\(a(1+B)<1\), and on every specified grid
+both \(\pa\) and a shift-ergodic count law with \(0\le N_j\le2\)
+and \(\E(N_0)_2>0\) satisfy \eqref{P}. An independent uniform offset
+in the latter example gives a stationary ergodic process of intensity
+one with mean ordered coincidence count \(\E(N_0)_2/a\) per unit length.
+Any independent offset distribution preserves \eqref{P}.
+\end{main}
+
+\begin{main}[Uniqueness, including equality]\label{th:C}
+Suppose \(a(1+B)\le1\) and \(\alpha\ge h(a)\).
+\begin{enumerate}[(i)]
+\item On a specified grid, the count law of every mimic is \(\pa\).
+\item For a stationary common-grid mimic the counts have law \(\pa\)
+and the offset is independent and uniform.
+\item With an independent offset, the counts again have law \(\pa\).
+Every choice of the offset distribution is possible. Requiring
+\(\E X(\dd x)=\dd x\) selects the uniform distribution.
+\end{enumerate}
+\end{main}
+Part (i) assumes neither stationarity nor an upper bound on the counts.
+It excludes even a single multiple site of positive probability.
+There is also a stability conclusion. When the parameters tend to
+the uniqueness region and the number of matched orders tends to
+infinity, the count law on each fixed finite block converges to the
+sampled law, uniformly over translates of the block
+(Corollary~\ref{cor:stability}). This holds in all three cases above.
+Section~\ref{sec:limits} explains why a uniform offset alone cannot
+ensure uniqueness.
+
+Figure~\ref{fig:regions} summarizes the two thresholds. At fixed
+\(B>0\), define the critical spacing and the largest possible spacing by
+\begin{equation}\label{eq:ac}
+ 2B a_c(B)+\rho(a_c(B))=1,\qquad a_{\max}(B)=\frac1{1+B}.
+\end{equation}
+Section~\ref{sec:prelim} proves \(0<a_c(B)<a_{\max}(B)\) and uniqueness
+of the root. On the existence boundary the strict inequality
+\(aB>h(a)\) holds. For \(B=1\), \(a_c(1)\) is approximately
+\(0.3999384135154356\) (Appendix~\ref{sec:certificate}). For \(a=1/3\)
+the critical bandwidth lies strictly between \(1.24997830\) and
+\(1.24997831\), which explains the two examples above. At \(B=5/4\)
+the sampled count law is therefore unique in the three classes of
+Theorem~\ref{th:C}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=14.55cm,y=1.73cm,font=\footnotesize]
+\begin{scope}
+\clip (.15,0) rectangle (1.06,2.5);
+\fill[black!5] (.15,0) rectangle (1.06,2.5);
+\def\dataUpper{(0.150000,5.6666667) (0.153333,5.5217391) (0.156667,5.3829787) (0.160000,5.2500000)
+(0.163333,5.1224490) (0.166667,5.0000000) (0.170000,4.8823529) (0.173333,4.7692308)
+(0.176667,4.6603774) (0.180000,4.5555556) (0.183333,4.4545455) (0.186667,4.3571429)
+(0.190000,4.2631579) (0.193333,4.1724138) (0.196667,4.0847458) (0.200000,4.0000000)
+(0.203333,3.9180328) (0.206667,3.8387097) (0.210000,3.7619048) (0.213333,3.6875000)
+(0.216667,3.6153846) (0.220000,3.5454545) (0.223333,3.4776119) (0.226667,3.4117647)
+(0.230000,3.3478261) (0.233333,3.2857143) (0.236667,3.2253521) (0.240000,3.1666667)
+(0.243333,3.1095890) (0.246667,3.0540541) (0.250000,3.0000000) (0.253333,2.9473684)
+(0.256667,2.8961039) (0.260000,2.8461538) (0.263333,2.7974684) (0.266667,2.7500000)
+(0.270000,2.7037037) (0.273333,2.6585366) (0.276667,2.6144578) (0.280000,2.5714286)
+(0.283333,2.5294118) (0.286667,2.4883721) (0.290000,2.4482759) (0.293333,2.4090909)
+(0.296667,2.3707865) (0.300000,2.3333333) (0.303333,2.2967033) (0.306667,2.2608696)
+(0.310000,2.2258065) (0.313333,2.1914894) (0.316667,2.1578947) (0.320000,2.1250000)
+(0.323333,2.0927835) (0.326667,2.0612245) (0.330000,2.0303030) (0.333333,2.0000000)
+(0.336667,1.9702970) (0.340000,1.9411765) (0.343333,1.9126214) (0.346667,1.8846154)
+(0.350000,1.8571429) (0.353333,1.8301887) (0.356667,1.8037383) (0.360000,1.7777778)
+(0.363333,1.7522936) (0.366667,1.7272727) (0.370000,1.7027027) (0.373333,1.6785714)
+(0.376667,1.6548673) (0.380000,1.6315789) (0.383333,1.6086957) (0.386667,1.5862069)
+(0.390000,1.5641026) (0.393333,1.5423729) (0.396667,1.5210084) (0.400000,1.5000000)
+(0.403333,1.4793388) (0.406667,1.4590164) (0.410000,1.4390244) (0.413333,1.4193548)
+(0.416667,1.4000000) (0.420000,1.3809524) (0.423333,1.3622047) (0.426667,1.3437500)
+(0.430000,1.3255814) (0.433333,1.3076923) (0.436667,1.2900763) (0.440000,1.2727273)
+(0.443333,1.2556391) (0.446667,1.2388060) (0.450000,1.2222222) (0.453333,1.2058824)
+(0.456667,1.1897810) (0.460000,1.1739130) (0.463333,1.1582734) (0.466667,1.1428571)
+(0.470000,1.1276596) (0.473333,1.1126761) (0.476667,1.0979021) (0.480000,1.0833333)
+(0.483333,1.0689655) (0.486667,1.0547945) (0.490000,1.0408163) (0.493333,1.0270270)
+(0.496667,1.0134228) (0.500000,1.0000000) (0.503333,0.9867550) (0.506667,0.9736842)
+(0.510000,0.9607843) (0.513333,0.9480519) (0.516667,0.9354839) (0.520000,0.9230769)
+(0.523333,0.9108280) (0.526667,0.8987342) (0.530000,0.8867925) (0.533333,0.8750000)
+(0.536667,0.8633540) (0.540000,0.8518519) (0.543333,0.8404908) (0.546667,0.8292683)
+(0.550000,0.8181818) (0.553333,0.8072289) (0.556667,0.7964072) (0.560000,0.7857143)
+(0.563333,0.7751479) (0.566667,0.7647059) (0.570000,0.7543860) (0.573333,0.7441860)
+(0.576667,0.7341040) (0.580000,0.7241379) (0.583333,0.7142857) (0.586667,0.7045455)
+(0.590000,0.6949153) (0.593333,0.6853933) (0.596667,0.6759777) (0.600000,0.6666667)
+(0.603333,0.6574586) (0.606667,0.6483516) (0.610000,0.6393443) (0.613333,0.6304348)
+(0.616667,0.6216216) (0.620000,0.6129032) (0.623333,0.6042781) (0.626667,0.5957447)
+(0.630000,0.5873016) (0.633333,0.5789474) (0.636667,0.5706806) (0.640000,0.5625000)
+(0.643333,0.5544041) (0.646667,0.5463918) (0.650000,0.5384615) (0.653333,0.5306122)
+(0.656667,0.5228426) (0.660000,0.5151515) (0.663333,0.5075377) (0.666667,0.5000000)
+(0.670000,0.4925373) (0.673333,0.4851485) (0.676667,0.4778325) (0.680000,0.4705882)
+(0.683333,0.4634146) (0.686667,0.4563107) (0.690000,0.4492754) (0.693333,0.4423077)
+(0.696667,0.4354067) (0.700000,0.4285714) (0.703333,0.4218009) (0.706667,0.4150943)
+(0.710000,0.4084507) (0.713333,0.4018692) (0.716667,0.3953488) (0.720000,0.3888889)
+(0.723333,0.3824885) (0.726667,0.3761468) (0.730000,0.3698630) (0.733333,0.3636364)
+(0.736667,0.3574661) (0.740000,0.3513514) (0.743333,0.3452915) (0.746667,0.3392857)
+(0.750000,0.3333333) (0.753333,0.3274336) (0.756667,0.3215859) (0.760000,0.3157895)
+(0.763333,0.3100437) (0.766667,0.3043478) (0.770000,0.2987013) (0.773333,0.2931034)
+(0.776667,0.2875536) (0.780000,0.2820513) (0.783333,0.2765957) (0.786667,0.2711864)
+(0.790000,0.2658228) (0.793333,0.2605042) (0.796667,0.2552301) (0.800000,0.2500000)
+(0.803333,0.2448133) (0.806667,0.2396694) (0.810000,0.2345679) (0.813333,0.2295082)
+(0.816667,0.2244898) (0.820000,0.2195122) (0.823333,0.2145749) (0.826667,0.2096774)
+(0.830000,0.2048193) (0.833333,0.2000000) (0.836667,0.1952191) (0.840000,0.1904762)
+(0.843333,0.1857708) (0.846667,0.1811024) (0.850000,0.1764706) (0.853333,0.1718750)
+(0.856667,0.1673152) (0.860000,0.1627907) (0.863333,0.1583012) (0.866667,0.1538462)
+(0.870000,0.1494253) (0.873333,0.1450382) (0.876667,0.1406844) (0.880000,0.1363636)
+(0.883333,0.1320755) (0.886667,0.1278195) (0.890000,0.1235955) (0.893333,0.1194030)
+(0.896667,0.1152416) (0.900000,0.1111111) (0.903333,0.1070111) (0.906667,0.1029412)
+(0.910000,0.0989011) (0.913333,0.0948905) (0.916667,0.0909091) (0.920000,0.0869565)
+(0.923333,0.0830325) (0.926667,0.0791367) (0.930000,0.0752688) (0.933333,0.0714286)
+(0.936667,0.0676157) (0.940000,0.0638298) (0.943333,0.0600707) (0.946667,0.0563380)
+(0.950000,0.0526316) (0.953333,0.0489510) (0.956667,0.0452962) (0.960000,0.0416667)
+(0.963333,0.0380623) (0.966667,0.0344828) (0.970000,0.0309278) (0.973333,0.0273973)
+(0.976667,0.0238908) (0.980000,0.0204082) (0.983333,0.0169492) (0.986667,0.0135135)
+(0.990000,0.0101010) (0.993333,0.0067114) (0.996667,0.0033445) (1.000000,0.0000000)}
+\def\dataLower{(0.150000,3.0833333) (0.153333,3.0108695) (0.156667,2.9414893) (0.160000,2.8750000)
+(0.163333,2.8112245) (0.166667,2.7500000) (0.170000,2.6911764) (0.173333,2.6346153)
+(0.176667,2.5801886) (0.180000,2.5277777) (0.183333,2.4772726) (0.186667,2.4285713)
+(0.190000,2.3815788) (0.193333,2.3362068) (0.196667,2.2923727) (0.200000,2.2499998)
+(0.203333,2.2090162) (0.206667,2.1693546) (0.210000,2.1309521) (0.213333,2.0937497)
+(0.216667,2.0576919) (0.220000,2.0227268) (0.223333,1.9888055) (0.226667,1.9558818)
+(0.230000,1.9239124) (0.233333,1.8928564) (0.236667,1.8626752) (0.240000,1.8333324)
+(0.243333,1.8047935) (0.246667,1.7770258) (0.250000,1.7499986) (0.253333,1.7236827)
+(0.256667,1.6980502) (0.260000,1.6730750) (0.263333,1.6487320) (0.266667,1.6249975)
+(0.270000,1.6018491) (0.273333,1.5792652) (0.276667,1.5572255) (0.280000,1.5357104)
+(0.283333,1.5147016) (0.286667,1.4941812) (0.290000,1.4741325) (0.293333,1.4545394)
+(0.296667,1.4353865) (0.300000,1.4166592) (0.303333,1.3983433) (0.306667,1.3804255)
+(0.310000,1.3628929) (0.313333,1.3457332) (0.316667,1.3289346) (0.320000,1.3124858)
+(0.323333,1.2963760) (0.326667,1.2805947) (0.330000,1.2651320) (0.333333,1.2499783)
+(0.336667,1.2351244) (0.340000,1.2205614) (0.343333,1.2062809) (0.346667,1.1922745)
+(0.350000,1.1785345) (0.353333,1.1650533) (0.356667,1.1518234) (0.360000,1.1388379)
+(0.363333,1.1260900) (0.366667,1.1135730) (0.370000,1.1012806) (0.373333,1.0892068)
+(0.376667,1.0773454) (0.380000,1.0656909) (0.383333,1.0542377) (0.386667,1.0429803)
+(0.390000,1.0319135) (0.393333,1.0210323) (0.396667,1.0103318) (0.400000,0.9998071)
+(0.403333,0.9894537) (0.406667,0.9792669) (0.410000,0.9692425) (0.413333,0.9593760)
+(0.416667,0.9496634) (0.420000,0.9401005) (0.423333,0.9306833) (0.426667,0.9214080)
+(0.430000,0.9122707) (0.433333,0.9032677) (0.436667,0.8943953) (0.440000,0.8856500)
+(0.443333,0.8770283) (0.446667,0.8685267) (0.450000,0.8601419) (0.453333,0.8518706)
+(0.456667,0.8437094) (0.460000,0.8356553) (0.463333,0.8277050) (0.466667,0.8198556)
+(0.470000,0.8121039) (0.473333,0.8044472) (0.476667,0.7968823) (0.480000,0.7894065)
+(0.483333,0.7820170) (0.486667,0.7747109) (0.490000,0.7674857) (0.493333,0.7603386)
+(0.496667,0.7532671) (0.500000,0.7462686) (0.503333,0.7393406) (0.506667,0.7324806)
+(0.510000,0.7256863) (0.513333,0.7189554) (0.516667,0.7122855) (0.520000,0.7056743)
+(0.523333,0.6991198) (0.526667,0.6926198) (0.530000,0.6861722) (0.533333,0.6797750)
+(0.536667,0.6734263) (0.540000,0.6671240) (0.543333,0.6608664) (0.546667,0.6546517)
+(0.550000,0.6484782) (0.553333,0.6423441) (0.556667,0.6362478) (0.560000,0.6301877)
+(0.563333,0.6241624) (0.566667,0.6181703) (0.570000,0.6122101) (0.573333,0.6062804)
+(0.576667,0.6003800) (0.580000,0.5945075) (0.583333,0.5886618) (0.586667,0.5828417)
+(0.590000,0.5770463) (0.593333,0.5712744) (0.596667,0.5655251) (0.600000,0.5597975)
+(0.603333,0.5540907) (0.606667,0.5484038) (0.610000,0.5427362) (0.613333,0.5370870)
+(0.616667,0.5314557) (0.620000,0.5258416) (0.623333,0.5202440) (0.626667,0.5146625)
+(0.630000,0.5090966) (0.633333,0.5035458) (0.636667,0.4980097) (0.640000,0.4924879)
+(0.643333,0.4869802) (0.646667,0.4814861) (0.650000,0.4760054) (0.653333,0.4705379)
+(0.656667,0.4650835) (0.660000,0.4596418) (0.663333,0.4542129) (0.666667,0.4487967)
+(0.670000,0.4433929) (0.673333,0.4380017) (0.676667,0.4326229) (0.680000,0.4272566)
+(0.683333,0.4219028) (0.686667,0.4165616) (0.690000,0.4112331) (0.693333,0.4059173)
+(0.696667,0.4006143) (0.700000,0.3953243) (0.703333,0.3900475) (0.706667,0.3847839)
+(0.710000,0.3795338) (0.713333,0.3742974) (0.716667,0.3690748) (0.720000,0.3638664)
+(0.723333,0.3586722) (0.726667,0.3534926) (0.730000,0.3483278) (0.733333,0.3431781)
+(0.736667,0.3380437) (0.740000,0.3329248) (0.743333,0.3278218) (0.746667,0.3227350)
+(0.750000,0.3176645) (0.753333,0.3126108) (0.756667,0.3075740) (0.760000,0.3025545)
+(0.763333,0.2975526) (0.766667,0.2925685) (0.770000,0.2876026) (0.773333,0.2826551)
+(0.776667,0.2777263) (0.780000,0.2728166) (0.783333,0.2679261) (0.786667,0.2630552)
+(0.790000,0.2582042) (0.793333,0.2533733) (0.796667,0.2485628) (0.800000,0.2437729)
+(0.803333,0.2390040) (0.806667,0.2342563) (0.810000,0.2295300) (0.813333,0.2248254)
+(0.816667,0.2201427) (0.820000,0.2154822) (0.823333,0.2108441) (0.826667,0.2062285)
+(0.830000,0.2016358) (0.833333,0.1970661) (0.836667,0.1925196) (0.840000,0.1879965)
+(0.843333,0.1834970) (0.846667,0.1790213) (0.850000,0.1745695) (0.853333,0.1701418)
+(0.856667,0.1657383) (0.860000,0.1613591) (0.863333,0.1570045) (0.866667,0.1526746)
+(0.870000,0.1483693) (0.873333,0.1440889) (0.876667,0.1398335) (0.880000,0.1356031)
+(0.883333,0.1313978) (0.886667,0.1272178) (0.890000,0.1230629) (0.893333,0.1189334)
+(0.896667,0.1148292) (0.900000,0.1107504) (0.903333,0.1066970) (0.906667,0.1026690)
+(0.910000,0.0986664) (0.913333,0.0946893) (0.916667,0.0907376) (0.920000,0.0868113)
+(0.923333,0.0829103) (0.926667,0.0790347) (0.930000,0.0751844) (0.933333,0.0713594)
+(0.936667,0.0675594) (0.940000,0.0637846) (0.943333,0.0600349) (0.946667,0.0563100)
+(0.950000,0.0526100) (0.953333,0.0489347) (0.956667,0.0452841) (0.960000,0.0416579)
+(0.963333,0.0380561) (0.966667,0.0344786) (0.970000,0.0309251) (0.973333,0.0273956)
+(0.976667,0.0238898) (0.980000,0.0204076) (0.983333,0.0169489) (0.986667,0.0135134)
+(0.990000,0.0101010) (0.993333,0.0067114) (0.996667,0.0033445) (1.000000,0.0000000)}
+\path[fill=orange!19] (.15,0) -- plot coordinates {\dataUpper} -- cycle;
+\path[fill=teal!14] (.15,0) -- plot coordinates {\dataLower} -- cycle;
+\foreach \v in {.5,1,1.5,2}{\draw[white,line width=.35pt] (.15,\v)--(1.06,\v);}
+\draw[ink,line width=.85pt] plot coordinates {\dataUpper};
+\draw[teal,line width=1pt] plot coordinates {\dataLower};
+\draw[brown!75!black,densely dashed] plot[domain=.19:1.07,samples=150] (\x,{.5/\x});
+\draw[ink!70,densely dotted] (.333333,0)--(.333333,1.25);
+\fill[ink] (.333333,1) circle(1.65pt);
+\fill[ink] (.333333,1.25) +(-1.7pt,-1.7pt) rectangle +(1.7pt,1.7pt);
+\fill[ink] (.8,.4) circle(1.65pt);
+\draw[ink!80] (.8,.4)--(.86,.31);
+\node[anchor=west,inner sep=2pt] at (.86,.31) {\((4/5,2/5)\)};
+\node[teal!80!black,align=center] at (.234,.94) {Double points\\possible};
+\draw[ink!80] (.317,1.92)--(.397,2.22);
+\node[anchor=west,ink] at (.397,2.22) {Unique law};
+\node[ink] at (.785,2.17) {No mimic};
+\draw[ink!80] (.437,1.29)--(.534,1.74);
+\node[anchor=west,text=ink] at (.535,1.76) {\(a(1+B)=1\)};
+\draw[teal] (.476,.794)--(.42,.362);
+\node[teal!80!black,anchor=north] at (.42,.362) {\(aB=h(a)\)};
+\draw[brown!75!black] (.71,.705)--(.79,1.1);
+\node[anchor=west,text=brown!75!black] at (.79,1.12) {\(aB=1/2\)};
+\end{scope}
+\draw[->] (.15,0)--(1.075,0) node[right]{\(a\)};
+\draw[->] (.15,0)--(.15,2.66) node[above]{\(B\)};
+\foreach \x/\v in {.2/{.2},.333333/{1/3},.5/{.5},.65/{.65},.8/{.8},1/{1}}
+  \draw (\x,0)--++(0,-.055) node[below]{\(\v\)};
+\foreach \y in {0,0.5,1,1.5,2,2.5}
+  \draw (.15,\y)--++(-.006,0) node[left]{\(\y\)};
+\end{tikzpicture}
+\caption{The two thresholds on a specified grid. Both solid boundaries
+belong to the uniqueness region. At \(a=1/3\) the circle allows double
+points and the square at \(B=5/4\) lies just above the lower curve.
+Appendix~\ref{sec:certificate} resolves this difference, too small to
+see at plot scale. The dashed Nyquist curve is a reference.}
+\label{fig:regions}
+\end{figure}
+
+\FloatBarrier
+\subsection{Relation to earlier work}
+Lagarias and Rodgers \cite[Theorem 1.8, Figure 1 and \S5]{LR21}
+constructed the sampled sine mimic in the region of
+Theorem~\ref{th:A} and ruled out two other ranges. The
+region left open in their diagram can be written
+\[
+ \left\{a>\tfrac12,\ \max(0,1/a-1)<B<1/(2a)\right\}
+ =\left\{0<B<1,\ 1/(1+B)<a<1/(2B)\right\}.
+\]
+It includes spacings \(a\ge1\). Theorem~\ref{th:A} excludes this entire
+region, for instance \((a,B)=(4/5,2/5)\). The fixed-grid existence
+boundary at \(B\ge1\) was already known. Their reconstruction theorem
+\cite[Theorems 1.4 and 2.1]{LR21} determines lattice correlations
+strictly above Nyquist. For a binary reference these determine the law. A vanishing
+diagonal second factorial moment forces binary counts, after which
+inclusion-exclusion determines each finite pattern. The additional range in
+Theorem~\ref{th:C} is \(h(a)\le\alpha\le1/2\) in the existence
+region, including the Nyquist endpoint.
+
+At \(a=1/2\) and \(B=1\), the author's earlier work
+\cite[Theorem 1, Proposition 1 and Corollary 2]{Kim}
+treats stationary processes of intensity one on a random half-grid.
+It obtains simplicity and the reduced pair measure from
+tests through order four with \(\sum_i|\xi_i|<2\) and finite
+local fourth moments. It gives a nonsimple example through order
+three and proves simplicity at that order under ergodicity and
+finite local third moments. Here we ask for the entire count law
+over a continuum of spacings. We use all orders and a different
+frequency domain. On \(\sum_i\xi_i=0\) the
+unit coordinate box agrees with \(\sum_i|\xi_i|<2\) through order
+three. The fourth-order frequency \((3/5,3/5,-3/5,-3/5)\) belongs only
+to the box. We return to the test class of \cite[\S6]{LR20} in
+Section~\ref{sec:limits}. The results here concern point processes
+and imply no assertion about actual zeta zeros.
+
+\subsection{Why parity enters the problem}
+Consider an even cycle of \(M\) sites and a nonempty set of occupied sites
+\(S\). To distinguish its pattern, try to construct a real trigonometric
+polynomial which is positive on \(S\) and zero at all remaining
+sites. A gap of length \(d\) between consecutive points of \(S\)
+contains \(d-1\) required zeros. The signs at the two endpoints
+agree, so the total number of zeros in the gap, counted with
+multiplicity, must be even. For example, gaps of lengths three
+and four contain two and three unoccupied sites, respectively.
+Two simple zeros suffice in the first gap. The second gap needs
+a fourth zero, which can be supplied by doubling one of the three.
+If
+\(A(S)\) counts odd gaps, the total cost is therefore \(M-A(S)\).
+A nonzero trigonometric polynomial of degree \(D\) has at most
+\(2D\) zeros per period. This gives the lower bound \(2D\ge M-A(S)\). The construction
+in Section~\ref{sec:scalar} attains it, so the least degree satisfies
+\[
+             \frac{2D}{M}+\frac{A(S)}M=1 .
+\]
+For a typical large sample the second term approaches \(\rho(a)\).
+Replacing \(D/M\) by the available radius \(aB\) predicts precisely
+the equation \(2aB+\rho(a)=1\). Passing from this scalar problem
+to point processes requires two further arguments.
+
+The two directions use complementary sign patterns. To put mass on
+occupied sites we add a \emph{signed} change to conditional weights.
+It vanishes in the observed modes, adds mass on a positive
+proportion of the targets on average, and leaves the new weights
+nonnegative everywhere. To rule out
+multiple points we use a test that is nonnegative on the grid
+and vanishes on the empty sites of a window. A second calculation detects a missing point replaced by a
+repeat at an occupied site. Both arguments need estimates on the
+sizes of the products, since their signs alone say little about
+the mass transferred or the accuracy of a test.
+
+For uniqueness we compare finite patterns after a smooth random
+thinning. Above the threshold, the extra bandwidth allows us to
+amplify the test inside one window while keeping it small outside.
+That window captures almost all the reference mass. At equality
+the proof instead finds a useful window among many with probability
+bounded away from zero. A local change of
+one particle can increase the odd-gap count by two. We use a small
+bias towards such changes to find a window with enough excess near
+both ends as well as in the middle. We attach a mark to each point and use that same mark at every
+size. This allows us to select the first successful window and obtain
+one nonzero measure dominated by every competing law on the specified grid. Mixing of the reference then
+implies uniqueness.
+
+\stephead{A guide to the proofs}
+Sections~\ref{sec:prelim}--\ref{sec:phase} establish existence and
+explain how to remove the offset when this is possible. From the
+finite root count in Section~\ref{sec:scalar} there are two paths.
+Section~\ref{sec:low} constructs double points. For uniqueness one
+can go directly to Section~\ref{sec:common} and stop at
+Section~\ref{sub:strict} for the specified grid above threshold.
+At equality the rest of Section~\ref{sec:common} reduces the proof
+to choosing a window (Section~\ref{sec:windows}) and constructing a
+test on it (Section~\ref{sec:mask}). Lemma~\ref{lem:thin} is used
+in both directions, first on a subsample and later on the full
+reference sample.
+
+\Needspace{10\baselineskip}
+\section{The reference law and odd gaps}\label{sec:prelim}
+\subsection{Local moments and the boundary of the box}
+We say that a function has Fourier radius at most \(R\) in a given
+variable if its Fourier support in that coordinate lies in \([-R,R]\).
+The matrix defining \(D_r\) is the Gram matrix of unit exponentials
+on \([-1/2,1/2]\), so \(0\le D_r\le1\). Choose a nonnegative Schwartz
+function \(f\ge1\) on \([-1,1]\) with Fourier radius strictly below
+\(B\) by squaring the modulus of a dilated bandlimited Schwartz function
+nonzero at zero and rescaling. For every unit interval \(I\), testing
+the tensor power of a translate gives
+\begin{equation}\label{eq:mom}
+ \E(X(I))_r\le\|f\|_1^r .
+\end{equation}
+Expanding ordinary powers in falling factorials gives uniform local
+moments of each fixed order. On any product of \(r\) unit intervals
+\(I_i\), possibly repeated, the expected factorial mass is at most
+\(\E\prod_i X(I_i)\le\prod_i(\E X(I_i)^r)^{1/r}\). The resulting
+uniform box bound makes integration continuous in Schwartz space,
+by summing the suprema on integer unit boxes. The sine measure has
+the same continuity since \(D_r\le1\).
+
+If a Schwartz test has Fourier support in \([-B,B]^r\), then
+\(F((1-\delta)x)\) has Fourier support in
+\([-(1-\delta)B,(1-\delta)B]^r\) for \(0<\delta<1\).
+These dilates converge in Schwartz space to \(F\). Thus \eqref{P}
+implies the closed-box Schwartz identities and uniform local moments
+used in \cite[Definition 1.3]{LR21}. The converse follows by restriction. This
+argument makes no assertion about discontinuous Fourier cutoffs.
+
+\subsection{The finite projections and their limit}
+On an even cycle of \(M\) sites let \(V\) consist of the first \(L\)
+orthonormal Fourier columns, \(0<L<M\), starting at mode zero. Give an
+\(L\)-set \(S\) probability \(|\det V[S,:]|^2\). Indeed
+\[
+ \sum_{|S|=L}|\det V[S,:]|^2\prod_{j\in S}(1+t_j)
+ =\det(I+V^*\operatorname{diag}(t)V)
+ =\sum_I\det\big((VV^*)[I,I]\big)\prod_{i\in I}t_i .
+\]
+Here a principal determinant of size zero is one. The identity
+follows from Cauchy--Binet. Its constant term normalizes the law,
+and the coefficient of \(\prod_{i\in I}t_i\) gives the inclusion
+probability for \(I\). After conjugation
+by a diagonal unitary, at fixed displacement \(d\) the kernel is
+\(\sin(\pi Ld/M)/(M\sin(\pi d/M))\), with diagonal \(L/M\).
+As \(M\to\infty\) with \(L/M\to a\), compactness on the binary product space and
+inclusion-exclusion give a unique local limit \(\pa\). The limiting
+kernel is the projection onto the frequency arc \([-a/2,a/2]\)
+in \(\R/\Z\). A finite compression \(K\) has \(0<K<I\), since a
+nonzero trigonometric polynomial cannot vanish on either spectral arc.
+For diagonal \(Z=\operatorname{diag}(z_i)\) on this block the
+probability generating polynomial is
+\(\det(I-K+ZK)=\det(I-K)\det(I+ZK(I-K)^{-1})\).
+Expansion in principal minors shows that
+the probability of exactly \(S\) on that block is
+\(\det(I-K)\det[K(I-K)^{-1}]_{S,S}>0\).
+
+Cross entries of the inclusion kernel tend to zero with separation. Block inclusion determinants
+therefore factor in the limit, giving mixing first for inclusion events
+and then, by inclusion-exclusion, for finite patterns. Every Borel event
+can be approximated in \(\pa\)-measure by cylinder events. By shift
+invariance the approximation error is uniform in the shift. Thus for
+the shift \(\tau\), bounded measurable \(f\) and any Borel event \(E\),
+\[
+ \int f\,\one_E\circ\tau^j\dd\pa
+       \longrightarrow \left(\int f\dd\pa\right)\pa(E)
+       \qquad(j\to\infty),
+\]
+by approximation of \(f\) by simple functions.
+
+\subsection{Sampling at the admissible spacings}
+Expanding each permutation of \(D_r\) and writing each sinc as a Fourier
+integral shows that the frequency radius in each coordinate is at most
+one. Also \(FD_r\) is Schwartz. Poisson summation at spacing \(a\)
+leaves just the zero mode when \(a(1+B)\le1\), including equality by
+the interior support in \eqref{P}. The weights of \(\pa\) at a tuple
+of sites are \(a^r D_r(aj)\), including zero for repeated indices.
+This proves sufficiency at every fixed offset, as in \cite{LR21}.
+In grid units the admissible test radius becomes \(\alpha\).
+
+\subsection{Monotonicity and the critical spacing}
+For a finite ordered set on the line let \(A(S)\) count its odd
+successive gaps, with zero for fewer than two points. On an even
+cycle include the closing gap. Equivalently \(A\) counts transitions
+in the list of parities. Insertion on the cycle increases it by zero
+or two. On the line the increase at an endpoint can also be one.
+For \(p\in(0,1]\) let \(\rho_p(a)\) denote \eqref{eq:rate} after
+independent retention with probability \(p\).
+
+\begin{lemma}[Odd-gap frequencies]\label{lem:rho}
+Let \(T\) be a uniform \(t\)-subset of the preceding random \(L\)-set.
+As \(M\to\infty\) with \(t/L\to p\) and \(L/M\to a\),
+we have \(\E A(T)/M\to\rho_p(a)\). Moreover
+\begin{align*}
+ \rho(a)-2(1-p)a&\le\rho_p(a)\le\rho(a),\\
+ 0\le\rho(a')-\rho(a)&\le2(a'-a)\qquad(0<a\le a'<1),\\
+ \max(0,2a-1)&<\rho(a)<a .
+\end{align*}
+\end{lemma}
+\begin{proof}
+A prescribed \(u\)-set has its inclusion probability multiplied by
+\((t)_u/(L)_u\), giving the thinned law locally. Gaps longer than \(q\)
+number at most \(M/(q+1)\) on the cycle. On the line the probability
+of a void on \(q\) specified sites is \(\det(I-pK)\le(1-pa)^q\)
+by Hadamard's inequality. Truncation proves the limit. Deleting the
+\(L-t\) labels proves the first bounds.
+
+For monotonicity we use the following coupling, which will also
+enter the concentration estimate below.
+For nested projections with ranks \(r,r+1\), couple the two random sets
+by inclusion (cf.\ \cite[Theorem 6.2]{Ly}). Here are the details in finite dimension. Their unit exterior vectors are \(w\) and \(w\wedge v\)
+for a unit vector \(v\) in the difference. For a family \(\mathcal A\)
+of \(r\)-sets let \(\Gamma(\mathcal A)\) be its upper neighbors and
+let \(w'\) retain just the coordinates of \(w\) outside \(\mathcal A\).
+On sets outside \(\Gamma(\mathcal A)\), the coordinates of \(w'\wedge v\)
+and \(w\wedge v\) coincide. The map \(u\mapsto u\wedge v\) is contractive,
+as is seen in an orthonormal basis containing \(v\). Thus the two laws
+\(P_r,P_{r+1}\) satisfy
+\[
+ 1-P_{r+1}(\Gamma(\mathcal A))\le \|w'\wedge v\|^2
+ \le \|w'\|^2=1-P_r(\mathcal A).
+\]
+Use the two laws as source and sink capacities on the inclusion graph
+with unit edge capacities. A cut crossing an inclusion edge costs at
+least one. Every other cut with lower family \(\mathcal A\) on the
+source side costs at least \(1-P_r(\mathcal A)+P_{r+1}(\Gamma(\mathcal A))\).
+Max-flow min-cut gives a unit flow, the required coupling. Iterate it
+and bound the gain per insertion by two to prove the second line.
+
+For the strict bounds let \(W\) be the number of consecutive vacancies
+starting at site \(1\), with \(W=0\) if site \(1\) is occupied.
+Write \(V_j=\pa(W\ge j)\), so \(V_0=1\).
+The void bound gives \(V_j\le(1-a)^j\), and inclusion-exclusion
+at the endpoints gives the gap weight \(p_d=V_{d-1}-2V_d+V_{d+1}\).
+Summing over odd \(d\) yields
+\begin{equation}\label{eq:vac}
+ h(a)=\sum_{j\ge1}(-1)^{j-1}V_j
+     =\sum_{j\ {\rm odd}}(V_j-V_{j+1})=\pa(W\text{ is odd}).
+\end{equation}
+The same identity has a counting explanation. A gap of length \(d\)
+contains exactly \(\lfloor d/2\rfloor\) starts of an odd vacancy run
+before the next occupied site. On the cycle this gives \((M-A)/2\)
+such starts, precisely the degree that appears in
+Proposition~\ref{prop:scalar}. Full support gives
+\(h(a)<V_1=1-a\) since \(W=2\) has positive probability.
+Gaps of lengths one and two have positive probability, so
+\(0<\rho(a)<a\).
+\end{proof}
+Consequently \(\rho\) extends continuously to zero with value zero,
+and \(\rho(a)+2Ba\) is strictly increasing and exceeds one at
+\(a=1/(1+B)\). Indeed at the latter spacing \(2Ba=2(1-a)\), and the strict
+lower bound \(\rho(a)>2a-1\) applies. This proves the assertions
+about \eqref{eq:ac}.
+\subsection{One concentration estimate for both proofs}\label{sub:cover}
+Section~\ref{sec:low} uses a uniform subsample of a projection
+process. Sections~\ref{sec:common} and~\ref{sec:windows} use the
+whole sample. The same estimate covers both. Its key feature is
+that we can reveal the retained sites directly.
+
+\begin{lemma}[Concentration under subsampling]\label{lem:thin}
+Let \(T\) be a uniform \(t\)-subset of a finite projection sample
+of rank \(L\), where \(0\le t\le L\). For a real function \(F\)
+on the binary cube let \(c_j\) be its largest change when bit
+\(j\) alone is changed. If \(u>0\) and \(V=\sum_j c_j^2>0\), then
+\begin{equation}\label{eq:concentration}
+ \PP\bigl(|F(T)-\E F(T)|>u\bigr)\le 2\exp\bigl(-u^2/(2V)\bigr).
+\end{equation}
+This also holds for local functions under \(\pa\).
+For a sum of independent variables with range lengths \(d_j\),
+the two-sided tail about its mean is at most
+\(2\exp(-2u^2/\sum_j d_j^2)\). A zero denominator means a constant
+statistic.
+\end{lemma}
+\begin{proof}
+We use stochastic covering \cite[Proposition 2.2]{PP} and expose
+the sites in decreasing order of \(c_j\), as in
+\cite[Theorem 2.3 and \S5]{AP}. We prove the covering property
+here and keep track of the conditional ranges.
+
+\stephead{Two sites after any exposure}
+Write the projection as \(UU^*\), with \(U^*U=I_L\). Cauchy--Binet gives
+\[
+ p(z)=\E\prod_{j\in T}z_j
+ =\binom Lt^{-1}[v^{L-t}]\det\bigl(vI_L+U^*\operatorname{diag}(z)U\bigr).
+\]
+Indeed, each full sample \(S\) contributes its probability times
+\(\prod_{j\in S}(v+z_j)\) to the determinant. If every \(z_j\)
+has positive imaginary part, all roots in \(v\) lie strictly below
+the real axis, by taking the inner product with a null vector.
+Differentiation preserves this property, since the logarithmic
+derivative is a sum of reciprocals \(1/(v-\zeta)\) with negative
+imaginary part for \(\Im v\ge0\). Evaluating the appropriate
+derivative at zero gives \(p(z)\ne0\).
+
+After any conditioning on bits of positive probability, let
+\(a+bz+cw+dzw\) be the unnormalized generating polynomial of two
+remaining bits. It is a coefficientwise limit of the preceding
+polynomials. Substitute \(\ii R\) at the prescribed ones,
+\(\ii/R\) at the prescribed zeros, and \(1+\ii/R\) at all other
+sites except the pair. Divide by \(\ii R\) for each prescribed one
+and let \(R\to\infty\). If \(ad>bc\), setting \(z=\ii\) gives a
+simple root \(w=-(a+b\ii)/(c+d\ii)\) in the upper half-plane.
+The approximants would have such a root as well. Thus \(ad\le bc\),
+which says that the two bits have nonpositive covariance.
+
+\stephead{From two sites to a swap}
+We give the fixed-size induction of Feder and Mihail in the form
+needed here (cf.\ \cite[proof of Theorem 6.5]{Ly}).
+Write \(X_j=\one_{\{j\in T\}}\) in any conditional law. For an
+increasing event \(A\) ignoring site \(i\), put
+\(D_j=\operatorname{Cov}(\one_A,X_j)\). We claim \(D_i\le0\).
+This is immediate if \(X_i\) is constant. If only two bits vary,
+one is the complement of the other. Otherwise condition on any
+nonconstant \(X_j\), \(j\ne i\). By induction on the number of
+nonconstant bits and the total covariance formula,
+\[
+ D_i\le D_j\bigl(\E[X_i\mid X_j=1]-\E[X_i\mid X_j=0]\bigr).
+\]
+The factor in parentheses lies in \([-1,0]\) by the two-site
+inequality. If \(D_i>0\), then \(D_j\le-D_i\) for each of at least
+two other bits, contradicting \(\sum_jD_j=0\).
+
+Thus the remaining set given \(X_i=1\) is stochastically dominated
+by the remaining set given \(X_i=0\), whenever both are possible.
+Their sizes differ by one. Applying the inequality to the upward
+closure of each family on the smaller level gives the cut condition
+in Lemma~\ref{lem:rho}. Coupling by inclusion and restoring bit \(i\)
+therefore changes just one pair of sites.
+
+\stephead{Conditional ranges}
+At the exposure of \(i\) the compensating site is still unexposed,
+so its oscillation is at most \(c_i\). The conditional mean of
+\(F\) ranges over an interval of length at most \(2c_i\). For the
+centered martingale increment the second derivative of the conditional
+log moment generating function is a tilted variance, at most \(c_i^2\)
+by centering at the interval midpoint. Integrating twice and iterating
+gives \(\E\exp(\lambda(F-\E F))\le\exp(\lambda^2 V/2)\).
+Use \(\lambda=\pm u/V\) for \eqref{eq:concentration}. For independent
+summands replace \(c_i\) by \(d_i/2\). For a local function the
+exponential moments with \(t=L\) pass to \(\pa\) by local convergence.
+\end{proof}
+
+\section{The lattice offset and prescribed holes}\label{sec:phase}
+The open interval between consecutive sites of a fixed grid is empty. An interval
+between two sites of a randomly translated grid moves with the sample,
+so we cannot test it directly in \eqref{P}. We first estimate the
+effect of translating the sample back to a fixed grid. The estimate
+will also allow us to pass from fixed grids to the two random-offset
+cases of Theorem~\ref{th:C}.
+\subsection{A square-summable discrepancy}
+Let \(\one=(1,\ldots,1)\) when used as a direction and set
+\(F_n(x)=F(x-na\one)\). The aligned process is
+\(Y=\sum_j N_j\delta_{aj}\). No restriction on \(aB\) is needed here.
+
+\begin{lemma}[Alignment]\label{lem:align}
+Fix \(r\ge1\). Suppose \(X\) has representation \eqref{eq:model} and
+satisfies \eqref{P} through order \(2r\). For an admissible test
+\(F\) of order \(r\), put \(Z_n=X^{[r]}(F_n)-L_r(F)\)
+and \(d_n(F)=\E Y^{[r]}(F_n)-L_r(F)\). Then
+\begin{align}
+ \sum_{n\in\Z}|\E H Z_n|^2&\le C_F\E |H|^2\qquad(H\in L^2),\label{eq:bessel}\\
+ (d_n(F))_{n\in\Z}&\in\ell^2(\Z).\label{eq:align}
+\end{align}
+If \(X\) is stationary or has an independent offset, \(d_n(F)=0\)
+for all \(n\). In the stationary case \(\Theta\) is uniform and
+independent of \(N\).
+\end{lemma}
+\begin{proof}
+\textit{A covariance estimate.}
+Expand the covariance \(\E Z_n\overline{Z_m}\) by shared occurrence
+labels. For disjoint labels apply \eqref{P} at order \(2r\).
+After subtracting the product of means every remaining determinant
+permutation crosses between the two groups in both directions.
+Since \(|\sinc|\le1\), for groups \(x,y\) of size \(r\) this gives
+\[
+ |D_{2r}(x,y)-D_r(x)D_r(y)|
+          \le (2r)!\max_{i,j}|\sinc(x_i-y_j)|^2 .
+\]
+When each variable is within \(a|m-n|/4\) of its group center, each
+cross entry is \(O_a((1+|m-n|)^{-1})\) for separated centers.
+The complementary part is bounded by any prescribed inverse power
+by Schwartz decay. With \(s\ge1\) shared labels, the product on the \(2r-s\)
+distinct labels has the form, up to permutations,
+\[
+ F_n(x,y)\overline{F_m(x,z)},\qquad
+ x\in\R^s,\quad y,z\in\R^{r-s}.
+\]
+A shared coordinate can have frequency as high as \(2B\) in
+absolute value, so we use the local moment bound instead.
+Each such coordinate carries two rapidly decreasing envelopes
+separated by \(a|m-n|\). To see the resulting gain,
+bound each translated test by a product of \((1+|x_i-na|)^{-k}\)
+times a constant. The expected factorial mass of each unit box in
+the distinct labels is uniformly bounded by the mixed moment estimate
+of Section~\ref{sec:prelim}. For a shared label the sum of the products of the two
+envelopes is \(O_{a,k}((1+|m-n|)^{-k})\) for
+\(k>1\), by splitting according to which center is farther and summing
+the other envelope. The other variables have uniformly summable bounds.
+Combining the two cases gives
+\[
+ |\E Z_n\overline{Z_m}|\le \frac{C_F}{(1+|n-m|)^2}.
+\]
+The row sums of these bounds are uniformly finite. Thus
+\(\E|\sum_n u_n Z_n|^2\le C'_F\sum_n|u_n|^2\) for finitely
+supported \(u\), by \(2|u_nu_m|\le |u_n|^2+|u_m|^2\).
+Duality gives \eqref{eq:bessel}.
+
+\stephead{The cost of alignment}
+In \eqref{eq:bessel}, \(H\) may be any square-integrable
+variable on the space carrying \((N,\Theta)\). Indeed the duality
+argument took place on this whole space. Write
+\(\partial_\parallel=\sum_i\partial_{x_i}\). We have
+\[
+ F_n(x-a\Theta\one)=F_n(x)-
+ \int_0^a\one_{\{s\le a\Theta\}}
+       \partial_\parallel F_n(x-s\one)\dd s .
+\]
+The derivative has zero reference mean by common-translation invariance.
+Use \eqref{eq:bessel} with the indicated multiplier and the integral
+triangle inequality in \(\ell^2\). The local moment bounds and the Schwartz envelopes, uniform
+over \(0\le s\le a\), justify integration under the factorial sum and
+the expectation. They also make the covariance bounds for these
+translated tests uniform in \(s\). This proves \eqref{eq:align}.
+
+\stephead{Stationarity}
+Apply the covariance argument at order one, available since \(2r\ge2\).
+Take \(H=\one_{\{X=0\}}\) in \eqref{eq:bessel} with \(L_1(F)\ne0\). Then \(\E HZ_n=-\PP(X=0)L_1(F)\) is constant
+in \(n\). Square summability forces \(\PP(X=0)=0\).
+Suppose now that \(X\) is stationary. Any point determines the
+offset modulo \(a\).
+Since the sample is almost surely nonempty, the representative in
+\([0,1)\) and then all its counts are measurable functions of the
+sample. One can use the leftmost point in the first nonempty member
+of a fixed enumeration of half-open integer unit cells.
+Translation by \(a\) preserves that offset and shifts \(N\), hence
+\(d_n\) is constant and vanishes. For bounded observables \(f(N)\)
+and \(g(\Theta)\), translate by \(au\), \(0\le u<1\). Translation by \(a\) gives
+\(\E[f(\tau N)h(\Theta)]=\E[f(N)h(\Theta)]\) for every bounded
+\(h\), with \(\tau\) the corresponding index shift. Translation by
+\(au\) shifts the indices once on \(\{\Theta+u\ge1\}\) and leaves
+them unchanged elsewhere. Absorb the indicator of this event and
+the rotated \(g\) into \(h\) to remove the shift. Thus \(\E fg=\E f(N)g((\Theta+u)\bmod1)\).
+Integrating over \(u\) gives independence and uniformity.
+
+\stephead{An independent offset}
+Here the count law need not be shift invariant. Put \(\sigma=\sum_i\xi_i\) and
+\(\phi(s)=\E\e^{2\pi\ii a\Theta s}\). For the averaged test
+\(\overline F(x)=\E F(x+a\Theta\one)\), independence gives
+\[
+ \E Y^{[r]}(\overline F)=\E X^{[r]}(F)=L_r(F)=L_r(\overline F),
+ \qquad \widehat{\overline F}(\xi)=\phi(\sigma)\widehat F(\xi).
+\]
+The last equality of integrals uses common-translation invariance.
+Thus the aligned discrepancy annihilates these averaged tests.
+The entire function \(\phi\) equals one
+at zero. Its zeros \(s_j\) on \([-rB,rB]\) are finite in number,
+with multiplicities \(m_j\). Put
+\[
+ \Pi(z)=\prod_j(z-\e^{-2\pi\ii a s_j})^{m_j}.
+\]
+The quotient \(\Pi(\e^{-2\pi\ii a s})/\phi(s)\) is smooth on the
+relevant real interval after removable extensions, since
+\(s\mapsto\e^{-2\pi\ii a s}\) has nonzero derivative everywhere.
+Apply the averaged identity to the test whose transform is
+\(\widehat F_n\) times this quotient at \(s=\sigma\). This operation
+preserves smoothness and compact support inside the open box. Since
+\(\widehat F_{n+1}=\e^{-2\pi\ii a\sigma}\widehat F_n\), we obtain
+\(\Pi(E)d=0\) with \((Ed)_n=d_{n+1}\). On \(\ell^2\) such a nonzero polynomial has
+trivial kernel by Plancherel. This includes singular phase laws.
+\end{proof}
+
+\subsection{From tensor tests to a quadratic form}
+We need to detect a sign change using tests of unrestricted order.
+The following argument takes place entirely in the sine process.
+Write \(PW_1\) for the \(L^2(\R)\) space with Fourier support in
+\([-1/2,1/2]\). The subscript denotes full width.
+\begin{lemma}[Sign of a compression]\label{lem:hole}
+Let \(g\) be real Schwartz.
+If \(L_r(g^{\otimes r})\ge0\) for all \(r\), then
+\(\int g|u|^2\ge0\) for every \(u\in PW_1\).
+\end{lemma}
+\begin{proof}
+Suppose a unit vector gives value \(-\eta<0\). Start an orthonormal
+basis with that vector. Let \(A_n\) compress multiplication by \(g\)
+to the first \(n\) elements and let \(P_n\) be the corresponding
+projection kernel. A lowest eigenvalue at most \(-\eta\) gives a zero of
+\(\det(I+tA_n)\) in \((0,1/\eta]\). Its degree-\(r\) coefficient is
+\[
+ \frac1{r!}\int_{\R^r}\prod_i g(x_i)\det[P_n(x_i,x_j)]\dd x.
+\]
+Indeed expand the principal minors, antisymmetrize the integration
+variables and sum the squared minors by Cauchy--Binet. Evaluation
+vectors are unit exponentials on the frequency interval. Hence
+\(P_n(x,y)\to\sinc(x-y)\) pointwise and the determinants lie in
+\([0,1]\). Choose \(m\) with \(\sum_{r>m}(\|g\|_1/\eta)^r/r!<1\).
+This sum bounds the absolute tail uniformly in \(n\) and in
+\(0\le t\le 1/\eta\). Each of the first \(m\) coefficients
+converges by dominated convergence to \(L_r(g^{\otimes r})/r!\).
+If these limits are nonnegative, the partial polynomial including
+the constant term is at least \(1-o(1)\) throughout the interval.
+For large \(n\) the tail cannot cancel it at the zero. In fact a
+negative coefficient of the limiting series must occur by order \(m\).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:A}]
+Sufficiency was proved in Section~\ref{sec:prelim}. Suppose
+\((-\ell/2,\ell/2)\) is empty almost surely, translating a prescribed
+interval to the origin if necessary. For every real Schwartz \(g\) of radius \(<B\)
+nonnegative off the interval, each tensor test
+is pathwise nonnegative and hence the lemma applies.
+
+We construct \(u\) and \(g\) with \(\int g|u|^2<0\) whenever the
+interval is too long. The point is to divide a prescribed bandwidth
+between the vector \(u\) and the test \(g\).
+
+\stephead{Splitting the bandwidth}
+If \(\ell>1/(1+B)\), choose
+\[
+ 1/\ell<\Omega <1+B,\qquad
+ \max(0,1-B/\Omega )<k/n<\min(1,1/\Omega )
+\]
+with integers \(0<k<n\). The interval for \(k/n\) is nonempty
+because \(\Omega <1+B\). Set \(c=1/(2\Omega )\) and
+\(v(x)=\cos(\pi \Omega x)/(x^2-c^2)\) with removable values.
+The scalar function
+\((x^2-c^2)|v|^2=-4\Omega ^2 f_0(2\pi \Omega x)\) uses Logan's extremizer
+\(f_0(t)=\cos^2(t/2)/(1-t^2/\pi^2)\) (see the abstract of
+\cite{Lo} and \cite[\S1.1, Problem A]{GIT}).
+We give the calculation and the splitting needed here.
+Integrating \(\cos(\pi\xi/\Omega )\e^{2\pi\ii x\xi}\) on \([-\Omega /2,\Omega /2]\)
+gives a nonzero constant times \(v(x)\). The endpoint values of the
+cosine vanish, so the weak derivative of this truncated transform has
+no boundary atoms. By Plancherel
+\(\int x^2|v|^2=\|v\|_2^2/(4\Omega ^2)\).
+
+Put \(s_j(x)=\sin(\pi(\Omega x-j-1/2)/n)\) and
+\[
+ u(x)=\frac{\prod_{j=0}^{k-1}s_j(x)}{x-c},\qquad
+ b(x)=\frac{\prod_{j=k}^{n-1}s_j(x)}{x+c}.
+\]
+The finite sine product gives \(ub=Cv\), \(C\ne0\).
+The two quotients \(s_0(x)/(x-c)\) and \(s_{n-1}(x)/(x+c)\)
+are respectively \((\pi\Omega/n)\sinc(\Omega(x-c)/n)\) and
+\(-(\pi\Omega/n)\sinc(\Omega(x+c)/n)\). Both spectra are centered
+at zero. Each remaining sine shifts by \(\pm\Omega/(2n)\),
+so \(u,b\) have centered full widths at most \(k\Omega /n<1\) and
+\((n-k)\Omega /n<B\). Take a bandlimited Schwartz function \(0\le\psi\le1\)
+with \(\psi(0)=1\), for example a normalized squared transform of a
+nonnegative smooth compactly supported function. Then
+\[
+ g_R(x)=(x^2-\ell^2/4)|b(x)|^2\psi(x/R)
+\]
+has frequency radius at most \((n-k)\Omega /n+R_\psi/R<B\) for large
+\(R\), where \(R_\psi\) bounds the Fourier radius of \(\psi\).
+Indeed squaring the modulus gives radius at most the full width and
+polynomial multiplication preserves the support bound. Since \(b\)
+has bounded derivatives of every order, \(g_R\) is real Schwartz.
+It is nonnegative off the interval, while
+\[
+ \int g_R |u|^2\longrightarrow
+ |C|^2\bigl(1/(4\Omega ^2)-\ell^2/4\bigr)\|v\|_2^2<0
+\]
+by integrability of \((1+x^2)|v|^2\). This contradicts the lemma.
+The sampled law at spacing \(1/(1+B)\) attains the bound between
+adjacent grid sites.
+
+\stephead{A moving hole}
+For an arbitrary common offset with \(a>1/(1+B)\), use the same test
+translated to the gap \((0,a)\) of the aligned grid. The negative
+quadratic form and Lemma~\ref{lem:hole} give a finite \(r\) with
+\(L_r(g_R^{\otimes r})<0\), using the translated function. Every
+translate of this tensor by an integer multiple of \(a\) has
+nonnegative statistic on \(Y\).
+By \eqref{eq:align} these expectations converge to the negative
+reference value as \(|n|\to\infty\). This proves necessity.
+\end{proof}
+
+\begin{remark}
+Every gap between consecutive sites recurs on the aligned grid. A single multiple site
+need not recur. Equation~\eqref{eq:align} alone therefore gives no
+pointwise exclusion of such a site for dependent nonstationary offsets.
+\end{remark}
+
+\section{A finite Fourier problem}\label{sec:scalar}
+Let \(T\) be a nonempty proper subset of the even cycle
+\(\Z/M\Z\), and write \(V=T^c\). We call the sites of \(T\)
+\emph{targets} because we want to transfer mass to them. Given weights
+supported on \(V\), which Fourier modes prevent any such transfer?
+Gale's face criterion for cyclic polytopes \cite[Theorem 3]{Ga}
+has an adjacent-pair formulation in even dimension
+\cite[Theorem 5.2 and Proposition 5.4]{AAFP}. Its connection
+with nonnegative Fourier recovery appears in
+\cite[Corollary 1.2 and \S3]{DT}. We give a direct calculation
+to identify the two root lists we shall use. Section~\ref{sec:low} localizes
+a perturbation from the second list. Section~\ref{sec:common}
+uses the first list directly above the threshold, and
+Section~\ref{sec:mask} adapts it at equality.
+\begin{prop}[The parity criterion]\label{prop:scalar}
+Let \(w\) vanish on \(T\) and be strictly positive on \(V\).
+For an integer \(D\ge0\), the Fourier sums
+\(\sum_{j=0}^{M-1}w_j\e^{2\pi\ii b j/M}\), \(|b|\le D\),
+determine \(w\) uniquely among nonnegative vectors if and only if
+\[
+                         2D\ge M-A(T).
+\]
+If \(2D<M-A(T)\), there is a nonnegative vector with the same
+Fourier sums and positive weight at every target.
+\end{prop}
+\begin{proof}
+The two directions use different root sets, illustrated in
+Figure~\ref{fig:roots}. In a target gap of length \(d\), place a root at each interior site,
+doubling one if \(d\) is even. This gives an even number of roots in
+each gap and \(M-A(T)\) in all. The product of
+\(\sin(\pi(x-z)/M)\) over these roots \(z\) is periodic, of degree at
+most \((M-A(T))/2\), vanishes on \(V\) and has the same nonzero sign
+on \(T\). Orient it positively. Under the stated inequality its sum
+against a matching vector must be zero. Positivity confines that
+vector to \(V\). Since \(|V|\le M-A(T)\le2D\), choose any \(|V|\)
+consecutive modes from \(-D,\ldots,D\). On \(V\) these give a square
+Vandermonde matrix up to nonzero column factors, hence determine the
+remaining entries uniquely.
+
+Conversely place one half-integer root in each odd target gap.
+Their number is even, since the gap lengths sum to the even
+integer \(M\). Orient the corresponding
+product \(\Sigma_Z\), indexed by the root set \(Z\), to have sign \((-1)^j\) on \(T\), using a signed constant
+if necessary. The vector \((-1)^j\Sigma_Z(j)\) is positive on \(T\) and has
+frequencies within \(A(T)/2\) of \(M/2\) modulo \(M\). The hypothesis \(M/2-A(T)/2>D\) puts these frequencies
+outside the tested range. A small positive multiple of this vector
+can therefore be added to \(w\), since \(w\) is strictly positive
+on the complement of \(T\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.64cm,font=\small]
+\foreach \j in {0,...,12}{
+  \draw[black!16] (\j,-.40)--(\j,2.23);
+  \node[below,scale=.85] at (\j,-.45){\(\j\)};
+}
+\foreach \k in {0,1,2}{\draw[black!40] (0,\k)--(12,\k);}
+\node[anchor=east] at (-.32,2){Targets};
+\node[anchor=east] at (-.32,1){Zeros on \(V\)};
+\node[anchor=east] at (-.32,0){Sign changes};
+\foreach \j in {0,3,5,9,12}{\fill[ink] (\j,2) circle(2.6pt);}
+\foreach \j in {1,2,7,8,10,11}{\fill[teal] (\j,1) circle(2pt);}
+\foreach \j in {4,6}{\fill[teal] (\j,.87) circle(2pt);\fill[teal] (\j,1.13) circle(2pt);}
+\foreach \j in {2.5,11.5}{\draw[ink,thick] (\j-.08,-.12)--(\j+.08,.12) (\j-.08,.12)--(\j+.08,-.12);}
+\foreach \l/\r/\d in {0/3/3,3/5/2,5/9/4,9/12/3}{
+\draw[ink!55] (\l,2.38)--(\l,2.56)--(\r,2.56)--(\r,2.38);
+\node[ink,above] at ({(\l+\r)/2},2.55){\(\d\)};
+}
+\end{tikzpicture}
+\caption{The two root lists for \(T=\{0,3,5,9\}\) on a cycle of
+length \(12\), with site \(0\) repeated at \(12\). The gaps are
+\(3,2,4,3\), so \(A(T)=2\). The middle row uses ten roots, counting
+the double roots at \(4,6\). In the last row the two half-integer
+roots lie immediately before the right endpoints of the odd gaps.
+The recovery threshold is \(D=5\).}
+\label{fig:roots}
+\end{figure}
+
+\FloatBarrier
+On the line, sign changes of signed measures with spectral gaps
+have a related role. Mitkovski and Poltoratski
+\cite[Theorem 1.6 in the linked version]{MP} express the supremal
+half-width for disjoint closed positive and negative supports in
+terms of alternating uniform sequences. In our Fourier convention the
+density factor there is \(1/2\). Across a gap of \(d\) edges whose
+two ends must be positive, at most \(d-(d\bmod2)\) sign changes
+are possible, and alternating until the last step attains that count.
+This explains the same parity arithmetic. A density limit alone
+does not establish the uniformity in that result. A scalar supremum
+also leaves open endpoint attainment, the available mass for given
+weights and joint realizability of all factorial statistics.
+\begin{example}\label{ex:slack}
+Let \(4\mid M\), \(T\) be the even sites and \(D=M/4\).
+Then \(A(T)=0\). Give an odd site \(j_0\) mass \(1-\varepsilon\) and
+spread \(\varepsilon=\e^{-M}\) positively over all other odd sites.
+Testing \(1-\cos(2\pi(j-j_0)/M)\) shows that every matching \(w'\)
+satisfies
+\[
+ w'(T)\le\frac{2\varepsilon}{1-\cos(2\pi/M)}
+           \le M^2\varepsilon/4 .
+\]
+The degree inequality has slack of order \(M\), yet at most
+\(O(M^2\e^{-M})\) mass can reach the targets.
+\end{example}
+
+The two constructions in Proposition~\ref{prop:scalar} also give
+local counts. These control the sizes of the products when the
+cycle grows. In the following lemma an arc is a consecutive list
+of sites in the positive direction, of length at most one turn.
+An arc of length \(M\) has a specified first site.
+
+\begin{lemma}[Local counts for both root lists]\label{lem:arcs}
+Let \(m_j\) be the multiplicities in the first list. In the second
+list place each root half a step before the right endpoint of its
+odd gap, and call the resulting set \(Z\). For an arc \(I\), let
+\(A_I\) count the odd gaps internal to the ordered list \(T\cap I\),
+without closing it. Then
+\begin{equation}\label{eq:prefixroot}
+ \left|\sum_{j\in I}(1-m_j)-A_I\right|\le1,\qquad
+          0\le |Z\cap(I-\tfrac12)|-A_I\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each target contributes \(1\) to the first sum, and each doubled
+site contributes \(-1\). If \(I\) contains \(u\ge1\) targets, its
+\(u-1-A_I\) internal even gaps each account for one doubled site.
+At most two more doubled sites lie in \(I\), one at either end.
+Thus the sum is \(A_I+1\) minus an integer between zero and two.
+If there are no targets, \(I\) is contained in a single gap and has
+at most one doubled site.
+
+For the second list, mark the right endpoint of every odd gap.
+All internal odd gaps contribute their marks. Only the first
+target of \(I\) can carry an additional mark, including when
+the omitted gap is the closing gap of a full turn.
+\end{proof}
+
+\section{Constructing double points below the threshold}\label{sec:low}
+We prove Theorem~\ref{th:B} on circles of increasing length and
+then take a local limit. Split the points of a finite projection
+into two groups. We keep the first group, called the targets, and
+change the conditional law of the second group, called the sources.
+Each group remains simple. A double point arises when a source
+lands on a target.
+
+All labels must obey the same joint law, and the expected number
+of hits must grow in proportion to the length of the circle.
+Lemma~\ref{lem:quad} addresses the first requirement by preserving a
+family of Gram matrices. In view of Example~\ref{ex:slack}, the
+second requires control of the weights near a positive proportion
+of the targets.
+The conditional structure used here is part of our construction.
+First we estimate how much the two root products vary near a
+target. We then localize each change of weights so that their sum
+preserves positivity. A differentiated two-point identity will
+measure the number of hits that survives this localization.
+
+\subsection{Finite projections and the available modes}
+Choose \(0<p<1\) close enough to one that
+\(\rho_p(a)+2(B+1-p)a<1\), using Lemma~\ref{lem:rho}. Choose
+\(\beta\) strictly between \(\rho_p(a)\) and \(1-2(B+1-p)a\).
+Reserve \(5\gamma M\) modes for localization by choosing \(\gamma>0\)
+so small that
+\[
+ \rho_p(a)<\beta<1-2(B+1-p)a-10\gamma .
+\]
+Let \(L\) be the integer circumference and also the number of
+labels. Choose the number \(M\) of sites, the lattice spacing \(b_L\)
+and the sizes \(t,s\) of the two groups by
+\[
+ M=2\lceil L/(2a)\rceil,\quad b_L=L/M,\qquad
+ t=\lfloor pL\rfloor,\quad s=L-t .
+\]
+The largest tested mode is \(H_L=\lceil BL\rceil-1\). We shall preserve
+weights through degree \(D=H_L+s-1\), since two polynomials of degree
+less than \(s\), one conjugated, can contribute another \(s-1\)
+modes in either direction. As \(L\to\infty\), we have
+\(b_L\to a\), \(L-1+H_L<M\), and eventually
+\begin{equation}\label{eq:slack}
+                  M/2-\beta M/2-5\gamma M>D .
+\end{equation}
+Indeed \(D/M\to(B+1-p)a\). By \eqref{eq:vac} and full support,
+\(\alpha<h(a)<1-a\). Hence \(a(1+B)<1\), as asserted in
+Theorem~\ref{th:B}, and \((L-1+H_L)/M\to a(1+B)<1\).
+The choice of rounding gives an even cycle. The strict sampling
+inequality holds for either rounding direction once \(L\) is large.
+
+\begin{table}[ht]
+\centering\small
+\caption{The choices in the construction of Theorem~\ref{th:B}.}
+\begin{tabular}{@{}p{.27\linewidth}p{.66\linewidth}@{}}
+\toprule
+Choice & What it controls\\
+\midrule
+\(p\), then \(\beta,\gamma\) & Split the labels, bound the root count and reserve modes.\\
+\(\delta<ap(1-p)/24\) & Limit the expected number of discarded targets.\\
+\(A_0\), then \(\varepsilon\) & Bound the fluctuations, then the size of the perturbation.\\
+\(L\to\infty\) & Keep all preceding constants fixed as the circle grows.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Use grid sites \(x_j=b_Lj\) of mass \(b_L\) on a circle of length
+\(L\), and put \(z(x)=\e^{2\pi\ii x/L}\). The functions
+\(z^k/\sqrt L\), \(0\le k<L\), are orthonormal for both the grid measure
+and Lebesgue measure. Denote their projection kernel by
+\(K_L^{\circ}\). In uniform label order the cycle law has density
+\(\big|\det[z(u_j)^k/\sqrt L]_{1\le j\le L,\,0\le k<L}\big|^2/L!\)
+relative to the product of the grid measures of mass \(b_L\) per site.
+The integral of the squared determinant is \(L!\) by orthonormality.
+For \(r\) specified rows, expand the determinant along those rows
+and integrate the product with its conjugate in the other variables.
+Two complementary minors have inner product zero for distinct column
+sets and squared norm \((L-r)!\) for the same set. Summing the
+remaining squared minors by Cauchy--Binet gives the marginal density
+\[
+          \frac{1}{(L)_r}\det[K_L^{\circ}(u_i,u_j)]_{i,j\le r}.
+\]
+Each variable has degree at most \(L-1\) in either direction.
+After multiplication by a mode of absolute index at most \(H_L\) in
+each variable, grid integration equals continuous integration, by
+\(L-1+H_L<M\). Indeed a nonzero mode of index strictly smaller in
+modulus than \(M\) has zero grid sum, and both measures have mass
+\(L\).
+
+\subsection{One quadrature rule preserves all the joint tests}
+Reveal the first \(t\) labels and denote their set of indices by
+\(T\). These indices form a uniform \(t\)-subset of the sampled
+\(L\)-set. The remaining \(s\) labels are the sources.
+In the mode space the orthogonal complement of the evaluation
+vectors at the targets consists of polynomials
+\[
+ P_T(x)g(x),\qquad P_T(x)=\prod_{y\in T}(z(x)-z(x_y)),\qquad
+ \deg_z g<s .
+\]
+This follows by division at the distinct target roots. Choose an
+orthonormal basis \(f_i=P_Tg_i\), \(1\le i\le s\), there and complete
+it by a basis of the evaluation span. In the new columns the
+determinant is block triangular since \(f_i\) vanish on \(T\). The
+ordered sources \(u_1,\ldots,u_s\) have conditional density
+\(|\det[f_i(u_j)]_{i,j=1}^s|^2/s!\) by orthogonality. This is the finite projection
+case of the reduced Palm formula of Shirai and Takahashi
+\cite[Theorem 6.4 and Corollary 6.5]{ST}. For the projection onto
+functions vanishing at the targets see also \cite[Proposition 2.16]{Bu}.
+
+Write \(w_j=|P_T(x_j)|^2\) and \(\Lambda_y=|P_T'(x_y)|^2\), with
+the derivative in \emph{physical} position. The perturbed weights must give the same integrals of all
+trigonometric polynomials of degree at most \(D\). We therefore
+seek a real vector \(\Delta\) with
+\begin{equation}\label{eq:quadrature}
+ w+\Delta\ge0,\qquad
+ \sum_{j=0}^{M-1}\Delta_j\e^{2\pi\ii m j/M}=0\quad(|m|\le D).
+\end{equation}
+\Needspace{8\baselineskip}
+\begin{lemma}[Conditional quadrature]\label{lem:quad}
+For each target set \(T\) choose any \(\Delta\) satisfying
+\eqref{eq:quadrature}. Replacing \(f_i\) in the conditional source
+density by
+\[
+         \widetilde f_i(x_j)=\sqrt{w_j+\Delta_j}\,g_i(x_j)
+\]
+defines a probability law which preserves every joint Fourier
+moment of the \(L\) labels with each mode in \([-H_L,H_L]\).
+\end{lemma}
+\begin{proof}
+Off \(T\) the common phase of \(P_T\) cancels in each column
+of the squared determinant. On \(T\) the new formula uses no
+division. For every \(|m|\le H_L\) the matrix \(A^{(m)}\) with entries
+\[
+ b_L\sum_j z(x_j)^m f_i(x_j)\overline{f_k(x_j)}
+\]
+is unchanged, because \(g_i\overline{g_k}\) has degrees at most
+\(s-1\). Mode zero gives orthonormality, hence a probability density.
+Expanding both determinants gives, for \(|m_j|\le H_L\),
+\[
+ \E\left[\prod_{j=1}^s z(u_j)^{m_j}\ \middle|\ \text{ordered targets}\right]
+ =\frac1{s!}\sum_{\sigma,\tau\in\mathfrak S_s}
+   \sgn(\sigma)\sgn(\tau)
+   \prod_{j=1}^s A^{(m_j)}_{\sigma(j),\tau(j)} .
+\]
+Every entry agrees before and after the change. A unitary basis change
+mixes the modified functions by the same unitary and leaves the squared
+determinants invariant. Assign zero modes to unused labels, multiply
+by the target modes and integrate over the original ordered targets.
+Summing over label injections gives all finite factorial identities
+for one and the same law.
+\end{proof}
+The modified determinant still vanishes on repeated source rows,
+but a source row at a target need no longer vanish.
+For the general theory of positive trigonometric quadrature
+see \cite[Theorem 3.1]{Pe}. Our problem has prescribed nodes and requires a
+uniform lower bound for the mass transferred to \(T\).
+
+\begin{observation}[Why a finite circle is different]
+At \(a=1/3\), \(B=5/4\), even arbitrarily large circles admit a
+positive chance of a double point. Indeed take \(L\) even, \(M=3L\)
+and just one source. The event that all \(L-1\) targets lie at even
+sites has positive probability, since every \(L\)-set has positive
+Vandermonde weight. On that event add a small positive multiple of
+\((-1)^j\) to the weights \(w_j\), leaving the weights unchanged
+otherwise. All odd sites have positive weight, and the added mode
+\(M/2\) exceeds \(D=H_L\). Lemma~\ref{lem:quad} applies and the source
+can hit a target. But there is at most one hit, so the expected number
+of ordered coincidences per unit length is at most \(2/L\).
+\end{observation}
+We now return to the split with \(t/L\to p<1\).
+
+\subsection{Controlling the target and root counts}
+Use \(Z\) from Lemma~\ref{lem:arcs}, and set
+\[
+ \nu=|Z|=A(T),\qquad \Sigma_Z(u)=\pm\prod_{v\in Z}\sin(\pi(u-v)/M).
+\]
+The number \(\nu\) is even. The product has degree at most \(\nu/2\)
+and can be oriented to have sign \((-1)^j\) on \(T\) by
+Proposition~\ref{prop:scalar}. For \(\nu=0\) use a signed constant.
+
+We need bounds on both products \(P_T\) and \(\Sigma_Z\). Their logarithms
+are sums on the integer and half-integer meshes, respectively.
+To control either sum from a given site we count in both directions.
+From each integer center \(y\) take four lists. On the integer
+mesh start at \(y\) and count in each direction. On the
+half-integer mesh start at \(y+1/2\) moving right and at \(y-1/2\)
+moving left. Follow each list for one turn.
+
+Call \(y\) good if \(\nu\le\beta M\) and every prefix of length
+\(\ell\) of each list has discrepancy at most \(A_0(1+\ell)^{3/4}\).
+On the integer mesh the discrepancy is the absolute difference
+between the target count and \(\ell t/M\). On the half-integer
+mesh use the root count and \(\ell\E\nu/M\).
+Let \(\mathcal Y\) be the set of good centers belonging to \(T\).
+\begin{lemma}[Good targets]\label{lem:goodcenter}
+For any \(\delta>0\) there is an \(A_0\) independent of \(L\) such
+that \(\E|T\setminus \mathcal Y|\le\delta M\) for all sufficiently large \(L\).
+\end{lemma}
+\begin{proof}
+For a half-integer prefix \(J\), order the sites of \(I=J+1/2\)
+in the positive direction even if the prefix was read to the left. Write
+\(Z_J=|Z\cap J|\). By translation invariance,
+\(\E Z_J=\ell\E\nu/M\). Since \(Z_J-A_I\) takes values in
+\([0,1]\), Lemma~\ref{lem:arcs} gives
+\[
+       |(Z_J-\E Z_J)-(A_I-\E A_I)|\le1 .
+\]
+This step removes any dependence on the location of the preceding
+target outside \(I\). The internal count \(A_I\) has bit oscillations
+at most two on \(I\) and zero elsewhere. For \(A_0\ge2\), a failure
+on \(J\) requires a deviation of \(A_I\) exceeding
+\(A_0(1+\ell)^{3/4}/2\). Lemma~\ref{lem:thin} bounds the probability
+by \(2\exp(-A_0^2\sqrt\ell/32)\) for \(\ell\ge1\). For the integer
+prefixes the count has oscillations at most one and the same
+bound suffices. A union bound at a fixed center gives
+\[
+ \PP(\nu>\beta M)+
+ 8\sum_{\ell\ge1}\exp\bigl(-A_0^2\sqrt\ell/32\bigr).
+\]
+The cyclic count \(\nu\) also has oscillations at most two.
+Set \(b=(\beta-\rho_p(a))/2>0\). For large \(L\) the convergence
+\(\E\nu/M\to\rho_p(a)\) gives \(\beta M-\E\nu\ge bM\). The subsample
+bound of Lemma~\ref{lem:thin} gives
+\(\PP(\nu>\beta M)\le2\exp(-b^2M/8)\).
+Choose \(A_0\) to make the series small, then take \(L\) large.
+Summing over all centers, without conditioning on occupation, proves
+the claim.
+\end{proof}
+\subsection{Distortion and a summable perturbation}
+Write \(d\) for cyclic distance and
+\(\Psi(r)=(1+r)^{3/4}\log(2+r)\). For \(y\in \mathcal Y\), \(r=d(j,y)\),
+we shall prove the bounds
+\begin{equation}\label{eq:distort}
+ |\Sigma_Z(j)/\Sigma_Z(y)|\le\e^{C\Psi(r)},\qquad
+ w_j/\Lambda_y\ge c_0\e^{-C\Psi(r)}\quad(j\notin T).
+\end{equation}
+Only the second inequality requires \(j\notin T\).
+The constants are uniform in \(L,T,y\) once \(A_0\) has been fixed.
+The first bound controls a perturbation centered at \(y\).
+The second measures how much the original weights can absorb.
+
+\stephead{Logarithmic distortion}
+Put
+\[
+ \lambda_M(u)=\log\left(2\sin\frac{\pi\max(d(u,0),1/2)}M\right),
+ \qquad \mathcal W(u)=\lambda_M(j-u)-\lambda_M(y-u).
+\]
+Since \(j-y\) is an integer, translation by \(j-y\) permutes each
+full mesh separately. Consequently the sum of \(\mathcal W\) on either
+mesh is zero.
+Subtract \(\E\nu/M\) or \(t/M\) from the indicators on the
+respective full meshes. Then omit the target \(y\) by subtracting
+its original contribution, at a cost of one in the discrepancy.
+Split at the antipode. On a subarc in either direction out
+to distance \(J\ge1\), each partial sum \(D_h\) of centered indicators
+is a difference of prefixes up to the omitted site, of modulus at most
+\(2A_0(1+2J)^{3/4}+1\). With \(W_h\) the successive weights
+\(\mathcal W\), the contribution of \(l\) sites is
+\[
+ D_l W_l+\sum_{h<l}D_h(W_h-W_{h+1})
+  =O\big((1+J)^{3/4}(\sup|\mathcal W|+\operatorname{TV}\mathcal W)\big).
+\]
+For \(r=0\) the difference vanishes. When \(d(u,y)\le2r\), both
+truncated distances are between \(1/2\) and \(3r\). Subtract
+\(\log(2\pi/M)\) from each logarithm. The inequalities
+\(2x/M\le\sin(\pi x/M)\le\pi x/M\) on \(0\le x\le M/2\)
+and monotonicity on boundedly many pieces give supremum and
+variation \(O(\log(2+r))\). On dyadic shells
+\(J<d(u,y)\le2J\), \(J\ge2r\), the shortest segment of arguments
+stays at least \(J/2\) from \(M\Z\). The log-sine derivatives are
+\(O(1/J)\) and \(O(1/J^2)\), giving supremum and variation
+\(O(r/J)\) for the difference. The shell costs \(O(rJ^{-1/4})\)
+sum to \(O(r^{3/4})\). On the half-integer mesh the cutoff at \(1/2\) changes
+no distance to an integer. The root sum therefore gives exactly
+\(\log|\Sigma_Z(j)/\Sigma_Z(y)|\). On the integer mesh omit \(y\) and use
+\(j\notin T\), so all remaining distances are at least one.
+For the target sum we have
+\[
+ \frac{w_j}{\Lambda_y}
+ =\frac{4\sin^2(\pi r/M)}{(2\pi/L)^2}
+   \exp\left(2\sum_{u\in T\setminus\{y\}}\mathcal W(u)\right).
+\]
+The first factor is at least \((2b_Lr/\pi)^2\) for \(j\notin T\).
+Here \(r\ge1\) and \(b_L\ge a/2\) for large \(L\).
+This proves \eqref{eq:distort}.
+
+\stephead{A localized perturbation}
+The two distortions together can cost \(\exp(2C\Psi(r))\).
+A fixed power of \(1/r\) would not compensate for this bound.
+We use the remaining degree \(5\gamma M\) in \eqref{eq:slack}
+to achieve decay with exponent \(4/5>3/4\).
+Let \(d_k=\lfloor\gamma M/k^{5/4}\rfloor\)
+and use the nonnegative trigonometric polynomial
+\[
+ U(u)=\prod_{k\ge1:\,d_k\ge1}
+ \left|\frac1{d_k+1}\sum_{m=0}^{d_k}\e^{2\pi\ii m u/M}\right|^2 .
+\]
+It has value one at zero. Each squared factor has frequencies
+\(m_1-m_2\) of magnitude at most \(d_k\). Thus the degree is at most
+\(\sum_kd_k\le\gamma M(1+\int_1^\infty x^{-5/4}\dd x)=5\gamma M\). At integer distance \(r\ge1\) the first
+\(\lfloor(\gamma r)^{4/5}\rfloor\) factors have unsquared modulus
+at most \(1/2\) because the geometric sum, after division by
+\(d_k+1\), has modulus at most \(1/((d_k+1)\sin(\pi r/M))\),
+where \(d_k+1>\gamma M/k^{5/4}\ge M/r\ge2\) and
+\(\sin(\pi r/M)\ge2r/M\). Thus \(U(u)\le4\exp(-c_\gamma r^{4/5})\) with
+\(c_\gamma=(\log4)\gamma^{4/5}\). Define
+\begin{equation}\label{eq:delta}
+ \Delta_j=\varepsilon\sum_{y\in \mathcal Y}
+ \Lambda_y(-1)^{j-y}\frac{\Sigma_Z(j)}{\Sigma_Z(y)}U(j-y).
+\end{equation}
+Each summand is nonnegative on \(T\), so
+\(\Delta_y\ge\varepsilon\Lambda_y\) on \(\mathcal Y\). Off \(T\) each
+summand before scaling, divided in modulus by \(w_j\), is at most
+\(\mathcal R(r)=4c_0^{-1}\exp(2C\Psi(r)-c_\gamma r^{4/5})\).
+There are at most two centers per positive distance, and
+\(\Psi(r)=o(r^{4/5})\). Take
+\(\varepsilon=[2(1+2\sum_{r\ge1}\mathcal R(r))]^{-1}\), independent of \(L,T\).
+This leaves \(w_j+\Delta_j\ge w_j/2\) off \(T\). If \(\mathcal Y\ne\varnothing\),
+modulation moves the spectrum to within \(\nu/2+5\gamma M\) of
+\(M/2\) modulo \(M\), disjoint from the prescribed modes by
+\eqref{eq:slack}. Otherwise \(\Delta=0\). This proves
+\eqref{eq:quadrature} for every target realization.
+
+\subsection{A lower bound for the number of hits}
+It remains to check that the factors \(\Lambda_y\) in
+\eqref{eq:delta} give a positive density of hits. An averaged
+derivative can be computed exactly from a two-point marginal.
+For each target put
+\[
+ \mathcal H_y(T)=\sum_{i=1}^s|f_i'(x_y)|^2
+       =\Lambda_y\sum_i|g_i(x_y)|^2
+       \le L^{-1}\sum_{k=0}^{L-1}(2\pi k/L)^2\le4\pi^2 .
+\]
+The inequality extends the orthonormal basis to the full space.
+For the index \(Y\) of a specified target label in the original law,
+compare the one-source conditional density given all targets with
+the two-label marginal given \(Y=y\). At every real \(x\),
+\begin{equation}\label{eq:offgrid}
+ \frac1s\E\left[\sum_i|f_i(x)|^2\mid Y=y\right]
+ =\frac{g_L(x-x_y)}{L-1},\qquad
+ g_L(u)=1-\left|\frac{\sin(\pi u)}{L\sin(\pi u/L)}\right|^2 .
+\end{equation}
+Let \(\mathfrak D(T)\) be the Gram determinant of the ordered targets for
+\(K_L^{\circ}\), and \(\mathfrak D(T,x)\) the same determinant with one
+further row and column at \(x\), allowing repetition. The Schur
+complement is
+\[
+ \sum_i |f_i(x)|^2=\frac{\mathfrak D(T,x)}{\mathfrak D(T)}.
+\]
+Indeed this is the squared norm of the evaluation vector at \(x\)
+after orthogonal projection away from the target span. Multiplying
+the one-source density by the target density gives
+\[
+ \frac{\mathfrak D(T)}{(L)_t}\,\frac{1}{s}\frac{\mathfrak D(T,x)}{\mathfrak D(T)}
+       =\frac{\mathfrak D(T,x)}{(L)_{t+1}} .
+\]
+Repeated target tuples have zero joint density and contribute zero
+on the right as well. Integrating the other \(t-1\) target rows by
+orthogonality gives \(g_L(x-x_y)/(L(L-1))\). Divide by the one-label
+density \(1/L\) with respect to the grid measure. Only the integrated
+rows have to be sampled. This proves \eqref{eq:offgrid} even for a
+real off-grid \(x\), where interpolation from samples alone could
+fail when \(M\le2L-2\).
+
+Expanding the two sines gives
+\(g_L(u)=\pi^2(1-L^{-2})u^2/3+O_L(u^4)\).
+Since every \(f_i(x_y)=0\), the second derivative of \(|f_i|^2\)
+there is \(2|f_i'(x_y)|^2\). Differentiating \eqref{eq:offgrid} in
+physical coordinates therefore gives
+\[
+ \frac{2}{s}\E[\mathcal H_y(T)\mid Y=y]=\frac{g_L''(0)}{L-1},
+ \qquad g_L''(0)=\frac{2\pi^2}{3}(1-L^{-2}).
+\]
+Sum over the \(t\) targets. By Lemma~\ref{lem:goodcenter}, discarding
+bad targets costs at most \(4\pi^2\delta M\) in expectation. Hence
+\[
+ \frac1L\E\sum_{y\in \mathcal Y}\mathcal H_y
+ \ge\frac{ts}{2L(L-1)}g_L''(0)-\frac{4\pi^2\delta}{b_L}.
+\]
+For fixed \(0<\delta<ap(1-p)/24\) the right side tends to a number
+greater than \(p(1-p)\pi^2/6\). A source in the new projection
+occupies target \(y\) with probability
+\(b_L\Delta_y\sum_i|g_i(x_y)|^2\) by the inclusion formula.
+Each hit gives two ordered contacts. For \(c_L\) the expected number
+of ordered contacts divided by \(L\), this proves
+\begin{equation}\label{eq:pos}
+ \liminf c_L\ge
+ \liminf\frac{2b_L\varepsilon}{L}\E\sum_{y\in \mathcal Y}\mathcal H_y
+ \ge 2a\varepsilon p(1-p)\pi^2/6>0 .
+\end{equation}
+This estimate uses only the one-site hit probabilities. In
+particular no independence of the different hits is needed.
+\subsection{Passage to one infinite law and ergodicity}
+Average over a uniform cyclic shift and lift periodically to \(\Z\).
+This preserves the mode identities by invariance of the comparison
+law. A subsequence converges on \(\{0,1,2\}^{\Z}\) to a shift-invariant
+law \(\mu\) with \(\E_\mu N_0=a\) and
+\(\E_\mu(N_0)_2=\lim b_L c_L>0\), by bounded cylinder convergence.
+
+Place the approximants at spacing \(b_L\). For fixed \(F\) of order
+\(r\) the absolute factorial sum is bounded by
+\(2^r\sum_{j\in\Z^r}|F(b_Lj)|\), with uniformly vanishing tails
+since \(b_L\ge a/2\) eventually. Finite sums converge by continuity
+in the spacing and weak convergence. To compute the limit, first
+sum over distinct circle labels and all their lifts. Periodization
+gives coefficients \(L^{-r}\widehat F(m/L)\), vanishing unless
+each \(|m_i|\le H_L\). The finite identities and continuous circle
+kernel therefore give exactly
+\[
+             \int_{\R^r}F(x)\det[K_L^{\circ}(x_i,x_j)]\dd x .
+\]
+The other terms in the lifted statistic contain two distinct lifts
+of one circle label separated by at least \(L\). They vanish by the
+same tail bound. The determinants lie in \([0,1]\) and after
+conjugation have entries \(\sin(\pi u)/(L\sin(\pi u/L))\)
+at displacement \(u\). Dominated convergence proves \eqref{P} for
+\(\mu\). The subsequence was selected on the count space before
+choosing \(r,F\).
+
+\stephead{Selection of an ergodic law}
+The limit need not be ergodic. Each factorial constraint at spacing
+\(a\) is continuous on laws supported on \(\{0,1,2\}^{\Z}\) by the
+uniform tail estimate. The shift-invariant laws on this space
+with these identities and mean \(a\) form a nonempty compact convex
+set. Maximize \(\E(N_0)_2\) on it. Then successively maximize a countable
+enumeration of cylinder probabilities on the preceding maximizers.
+The nested compact faces meet in a singleton, since cylinder
+probabilities determine a law. This extreme law has positive contact.
+Conditioning a member on an invariant event of positive probability
+preserves \eqref{P}, since \(\E \one_E Z_n\) for its indicator \(\one_E\)
+is constant and square summable by \eqref{eq:bessel}. The site mean
+is preserved by the first-order identity with a nonzero-integral test
+of radius \(<B<1/a\), using \(\sum_j F(aj)=a^{-1}\int F\).
+For a nontrivial invariant event both conditional laws would
+therefore be admissible. Their mixture maximizes the first functional,
+so both maximize it. Induction places both in every successive face,
+contradicting the singleton intersection.
+The maximizing law is therefore shift ergodic. By the ergodic theorem its spatial mean
+of \((N_j)_2\) equals the positive expectation almost surely.
+
+\stephead{Translation to a physical grid}
+Placing the count law at a fixed offset translates the test by a
+common vector. This preserves its frequency support and \(L_r(F)\).
+Integrating over any independent offset law preserves \eqref{P}.
+For a uniform independent offset the product law is invariant under
+rotation of the offset and the corresponding shift at wrap-around. An event invariant
+under real translations has almost surely constant field sections by
+integer-shift ergodicity. Thus its conditional probability given
+the offset is zero or one almost everywhere. This function of the
+offset is invariant under rotations in \(L^1\), so averaging makes
+it constant almost everywhere. Integrating
+the site mean and ordered contact over a fundamental cell gives the
+asserted intensities. This proves Theorem~\ref{th:B}. The lower bound
+in \eqref{eq:pos} cannot be uniform as \(\alpha\uparrow h(a)\),
+by Corollary~\ref{cor:stability} below. This observation is not
+used to prove uniqueness.
+\Needspace{10\baselineskip}
+\section{From separating tests to uniqueness}\label{sec:common}
+Return to a specified grid and remove its fixed offset. In index
+units write \(P=\pa\), \(Q\) for any competitor and \(X_{\rm ind}\)
+for the counting measure on \(\Z\). We compare factorial expectations on the box of radius
+\(\alpha\). By sampling \(P\) is admissible. Write
+\[
+                      \alpha_* = h(a)=(1-\rho(a))/2 .
+\]
+By restriction of tests, uniqueness at \(\alpha_*\) implies uniqueness at
+every larger admissible radius. Section~\ref{sub:strict} gives a
+direct proof for \(\alpha>\alpha_*\) that avoids Sections~\ref{sec:windows}--\ref{sec:mask}.
+
+After independent thinning we estimate the probability of a
+prescribed simple pattern. A single window captures nearly all
+reference mass in the strict case. At equality the size may depend
+on the pattern. We shall still find a measure \(\mu\) of positive mass, independent of \(Q\), with
+\[
+                        \mu\le P,\qquad \mu\le Q
+               \quad\text{for every admissible }Q.
+\]
+Here admissible means matching \(P\) at every order on the open
+box of radius \(\alpha\). Integer translations preserve this class.
+Mixing of \(P\) will turn the common measure into uniqueness.
+
+The next proposition supplies the tests at equality. We prove it in
+Sections~\ref{sec:windows} and~\ref{sec:mask}.
+
+\Needspace{10\baselineskip}
+\begin{prop}[Separating tests on a union of windows]\label{prop:mask}
+Let \(W_n=[-n,n]\cap\Z\). For all sufficiently large integers \(N\)
+there are families \(\cG_n\) of nonempty subsets of \(W_n\),
+\(N\le n\le2N\), such that
+\begin{equation}\label{eq:cut}
+ P\bigl(\exists n\in[N,2N]\colon X_{\rm ind}|_{W_n}\in\cG_n\bigr)
+                 \ge p_*>0
+\end{equation}
+with \(p_*\) independent of \(N\). Identify sets with simple
+configurations. For each \(S\in\cG_n\) there is a real Schwartz
+function \(F_S\) with Fourier radius strictly below \(\alpha_*\),
+nonnegative on \(\Z\), positive on \(S\), zero on \(W_n\setminus S\),
+and satisfying, with \(\mathcal T=N^7\),
+\begin{equation}\label{eq:tail}
+ \frac{F_S(j)}{\min_{i\in S} F_S(i)}
+       \le N^{-40}(1+|j|/\mathcal T)^{-6}\qquad(j\in\Z\setminus W_n).
+\end{equation}
+\end{prop}
+The lower bound in \eqref{eq:cut} concerns the union of the
+events. The probability for any particular window could be small.
+We will sum the errors over all the windows and use the same
+auxiliary marks at every size. This will make the rule for
+selecting the first success common to every law.
+
+\subsection{Thinning and the probability of a finite pattern}
+A sharp spatial cutoff generally destroys the Fourier constraint.
+We replace it by a smooth retention probability and compensate for
+that probability in a generating function.
+Choose an even nonnegative Schwartz probability density \(\kappa\)
+of Fourier radius \(<\alpha_*\) with positive mass on every open
+interval. For example, square and normalize a nonzero real even
+Schwartz function of Fourier radius \(<\alpha_*/2\), using analyticity
+to exclude an interval of zeros. Set
+\(\chi_n=\kappa*\one_{[-n-1/2,n+1/2]}\).
+Then \(0<\chi_n<1\), \(\chi_n\uparrow1\), and the Fourier support
+of \(\chi_n\) is contained in that of \(\kappa\). Give each occurrence
+label one independent uniform mark on \([0,1]\), used at every
+scale. Let \(Y_n\) retain the labels with mark at most \(\chi_n(j)\)
+at site \(j\). These configurations are finite almost surely by
+the bounded site means from \eqref{eq:mom}. Denote their distributions
+by \(P_n,Q_n\).
+
+\begin{lemma}[A generating function for the retained labels]\label{lem:mark}
+For any Schwartz \(F\) nonnegative on \(\Z\) with Fourier radius
+\(<\alpha\), put \(U=F/\chi_n\) on \(\Z\). For \(k\ge0\),
+\[
+             \one_{\{|Y_n|=k\}}\prod_{y\in Y_n}U(y)
+\]
+has equal finite expectations for the two laws. Products count
+occurrences with their multiplicities.
+\end{lemma}
+\begin{proof}
+\stephead{An integrable bound shared by both laws}
+The conditional generating product over input labels is
+\(\prod_x(1-\chi_n(x)+zF(x))\). For \(|z|\le R\), the expansion
+about factors one has expected absolute majorant
+\[
+ \sum_{\ell\ge0}\frac{\E X_{\rm ind}^{[\ell]}((\chi_n+RF)^{\otimes \ell})}{\ell!}
+ \le\exp\left(a\sum_{j\in\Z}(\chi_n(j)+RF(j))\right).
+\]
+Each summand agrees with its reference value by factorial matching
+on the full lattice. For distinct sites Hadamard's inequality bounds
+each inclusion determinant by \(a^\ell\), and repeated sites contribute
+zero under \(P\). The term for \(\ell=0\) is one. The division by \(\ell!\)
+passes from ordered distinct labels to unordered subsets. This bound
+uses no assumed growth rate for the moments of \(Q\).
+
+\stephead{Recovering the coefficients}
+
+On the marked side an absolute majorant on this disk is
+\(\prod_x(1+R U(x)\one_{\{x\ {\rm retained}\}})\).
+By monotone convergence its conditional expectation is
+\(\prod_x(1+RF(x))\), which is integrable by the preceding expansion.
+On labels in \([-m,m]\) the conditional identity reads
+\[
+ \E\left[\prod_{y\in Y_n\cap[-m,m]}zU(y)\,\middle|\,X_{\rm ind}\right]
+       =\prod_{x:\,|x|\le m}(1-\chi_n(x)+zF(x)).
+\]
+The two majorants allow \(m\to\infty\) in expectation by dominated
+convergence, even when \(U\) is unbounded. The factorial identities are applied to the full Schwartz
+envelopes, never to spatially truncated tests. Expanding with
+\(-\chi_n+zF\) gives equal entire expectations for \(P,Q\).
+The marked series also converges absolutely on each disk by the
+same majorant. Its coefficients of \(z^k\) give the assertion.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\subsection{A sharp residue bound for integer configurations}
+A function vanishing on \(W_n\setminus S\) rules out points on the
+wrong sites inside the window. It cannot by itself detect a repeated
+point of \(S\) that replaces a missing point. The next lemma detects such a change and also allows excess
+points outside the window.
+
+\begin{lemma}[Sharp residue bound]\label{lem:res}
+Let \(D\) be a nonempty finite subset of \(\Z\), and let \(E\)
+be a multiset of \(|D|\) integers with support disjoint from \(D\).
+Define the residues \(R_j\) by
+\[
+ \frac{\prod_{e\in E}(z-e)}{\prod_{j\in D}(z-j)}
+       =1+\sum_{j\in D}\frac{R_j}{z-j}.
+\]
+Then \(\sum_{j\in D}R_j^2\ge 1/2\). Equality holds if and only if
+\[
+                D=\{e-1,e+1\},\qquad E=\{e,e\}
+                \quad\text{for some }e\in\Z .
+\]
+\end{lemma}
+\begin{proof}
+At any \(e\in E\) we have \(\sum_j R_j/(e-j)=-1\).
+Cauchy--Schwarz already gives \(3/\pi^2\) as a lower bound,
+enough for uniqueness. The following refinement identifies the
+least costly change of pattern.
+
+If two zeros \(e<f\) have separation \(h=f-e\ge2\), add their
+equations before applying Cauchy--Schwarz. Then
+\[
+ 4\le\sum_{j\in D}R_j^2
+ \sum_{k\in\Z\setminus\{e,f\}}
+ \left(\frac1{e-k}+\frac1{f-k}\right)^2
+ =\left(\frac{2\pi^2}3+\frac2{h^2}\right)\sum_{j\in D}R_j^2 .
+\]
+Each square sums to \(\pi^2/3-h^{-2}\). The mixed product sums to
+\(2h^{-2}\) by partial fractions, since the symmetric principal
+value of each simple fraction is zero with only its own pole
+omitted. The coefficient is strictly less than eight.
+
+Otherwise center the coordinates at \(o=(\min E+\max E)/2\).
+Set \(x_j=j-o\), \(y_e=e-o\), \(S=\sum x_j^2\), \(U=\sum y_e^2\)
+and \(r=|D|\), counting all repetitions of zeros. Comparing
+coefficients of \((z-o)^{-2}\) in the quotient gives
+\[
+ 2\sum_j x_jR_j=S-U+\left(\sum_j x_j-\sum_e y_e\right)^2,
+ \qquad
+ \sum_j R_j^2\ge\frac{(S-U)^2}{4S}.
+\]
+Indeed, writing \(w=z-o\), the logarithm of the quotient at
+infinity is \((\sum x_j-\sum y_e)/w+(S-U)/(2w^2)+O(w^{-3})\).
+Exponentiating gives the identity. In both remaining cases
+\(S>U\), so the bound
+increases with \(S\). For two adjacent zero sites \(r\ge2\),
+\(U=r/4\) and \(S\ge9r/4\), giving \(4r/9\ge8/9>1/2\). For one site \(e\), \(U=0\)
+and \(S\ge r\). A lone residue is a nonzero integer. For \(r\ge2\)
+equality requires \(S=r=2\), forcing the poles \(e\pm1\).
+The residues are then \(-1/2,1/2\), as claimed.
+\end{proof}
+
+\subsection{Comparing the mass of a simple pattern}
+We keep two sizes separate. The pattern lies in \(W_n\), while
+the labels are retained with probability \(\chi_\ell\). In the
+strict case we take \(\ell<n\). At
+equality we take \(\ell=n\).
+
+Fix \(N\le n\le2N\), an integer \(\ell\ge1\) and a family
+\(\mathcal A\) of nonempty subsets of \(W_n\). Suppose that for
+each \(S\in\mathcal A\) a real Schwartz test \(F_S\) of radius
+\(<\alpha\) is nonnegative on \(\Z\), positive on \(S\), zero on
+\(W_n\setminus S\), and satisfies \eqref{eq:tail}. These are
+assumptions on the tests only. Put \(U=F_S/\chi_\ell\) and, for
+a finite multiset \(Y\), set
+\[
+ B_S(Y)=\one_{\{|Y|=|S|\}}
+          \frac{\prod_{y\in Y}U(y)}{\prod_{i\in S}U(i)},\qquad
+ \mathsf v_j(Y)=\frac{\prod_{y\in Y}(j-y)^2}
+                {\prod_{i\in S\setminus\{j\}}(j-i)^2}\quad(j\in S).
+\]
+The numerator of \(\mathsf v_j\) vanishes as long as one occurrence
+survives at \(j\). Only missing sites can therefore contribute.
+Both \(B_S\) and \(B_S \mathsf v_j\) have equal expectations under \(P_\ell,Q_\ell\),
+by applying Lemma~\ref{lem:mark} also to \((j-x)^2 F_S(x)\) with the
+original normalizing constants. Polynomial multiplication preserves
+spectral support.
+
+For a multiset \(Y\ne S\) of size \(|S|\), cancel one occurrence
+at each common site of \(S\) and \(Y\). Let \(D\) be the set of
+missing sites of \(S\) and \(E\) the excess multiset of \(Y\).
+Then for \(j\in D\),
+\[
+ \mathsf v_j(Y)=\left(\frac{\prod_{e\in E}(j-e)}
+                   {\prod_{i\in D\setminus\{j\}}(j-i)}\right)^2
+       =R_j^2 .
+\]
+For \(j\in S\setminus D\) we have \(\mathsf v_j(Y)=0\). Hence
+Lemma~\ref{lem:res} gives the pointwise inequality
+\begin{equation}\label{eq:residue}
+ \one_{\{Y=S\}}\ \ge\ B_S(Y)\left(1-2\sum_{j\in S}\mathsf v_j(Y)\right).
+\end{equation}
+At \(Y=S\) both sides equal one. For other cardinalities both
+sides vanish. The coefficient \(2\) is optimal in the underlying
+residue inequality. Any uniform positive lower bound in
+Lemma~\ref{lem:res} would suffice for the limiting argument.
+
+Take expectations in \eqref{eq:residue} under \(Q_\ell\), transfer
+the right side to \(P_\ell\), and use \(B_S\ge\one_{\{Y=S\}}\). This gives
+\begin{equation}\label{eq:atom}
+ Q_\ell(S)\ge P_\ell(S)-\epsilon_{n,\ell}(S),\qquad
+ \epsilon_{n,\ell}(S)=2\E_{P_\ell}\left[B_S\sum_{j\in S}\mathsf v_j\right].
+\end{equation}
+The error thus involves only the simple reference law. In particular,
+a wrong pattern making a nonzero contribution must retain at least
+one point outside the window.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Summability of the errors]\label{lem:err}
+Under these hypotheses,
+\(\sum_{S\in\mathcal A}\epsilon_{n,\ell}(S)=O(N^{-17})\)
+uniformly in \(n,\ell\), the family and the tests.
+\end{lemma}
+\begin{proof}
+Take the finite sum over \(S\) inside the expectation. Condition
+under \(P\) on the input and all interior marks, fixing
+\(I=Y_\ell\cap W_n\). Write \(E=Y_\ell\setminus W_n\). Both are sets,
+since only the reference occurs here. A nonzero term requires
+\(I\subseteq S\) by the zeros of \(F_S\), and
+\(r=|E|=|S\setminus I|\) by the size indicator. If \(r=0\)
+then \(Y_\ell=S\) and all residues vanish.
+Using \(\chi_\ell\le1\) on the missing sites gives
+\[
+ B_S\le\prod_{e\in E}
+ \frac{N^{-40}(1+|e|/\mathcal T)^{-6}}{\chi_\ell(e)},\qquad
+ \sum \mathsf v_j\le(2n+1)\prod_{e\in E}(1+|e|+2N)^2 .
+\]
+In the second bound use the residue formula and denominator distances
+at least one. The conditional probability of this exterior set is
+at most \(\prod_{e\in E}\chi_\ell(e)\), canceling the reciprocals
+before summation. Write \(m=2n+1\) and
+\[
+ q_N=N^{-40}\sum_{e\in\Z}(1+|e|/\mathcal T)^{-6}(1+|e|+2N)^2
+      =O(N^{-40}\mathcal T^3)=O(N^{-19}).
+\]
+For fixed \(I,E\) with \(|E|=r\ge1\) there are at most
+\(\binom{m-|I|}{r}\le\binom mr\) possible \(S\). The sum of the
+products of exterior weights over sets of size \(r\) is at most
+\(q_N^r/r!\), by expanding the power over ordered tuples. Thus
+\[
+ \sum_{S\in\mathcal A}\epsilon_{n,\ell}(S)
+ \le 2m\sum_{r=1}^m\binom mr\frac{q_N^r}{r!}
+ \le 2m((1+q_N)^m-1)=O(N^{-17}).
+\]
+The conditional bound is uniform in the input and in \(I\).
+In particular there is no dependence on a lower bound for
+\(\chi_\ell\). Summing over the \(N+1\) cuts costs \(O(N^{-16})\)
+in total.
+\end{proof}
+
+The powers are chosen for convenience. With a right side
+\(N^{-A}(1+|j|/\mathcal T)^{-6}\) and \(\mathcal T\ge N\), the
+total error tends to zero whenever \(N^{3-A}\mathcal T^3=o(1)\).
+At equality, localization must cost less than \(1/(2N)\) in
+frequency. Its main cost will be \(N^2/\mathcal T\).
+
+\subsection{Above the threshold, one window suffices}\label{sub:strict}
+Suppose \(\alpha>\alpha_*\). We prove Theorem~\ref{th:C}(i) in
+this range without Proposition~\ref{prop:mask}. We use three nested
+intervals. Thin at size \(\ell=N-k\), prescribe the pattern on
+\(W_N\), and add an outer strip of zeros out to radius \(R\), where
+\[
+                k=\lceil\sqrt N\rceil,\qquad R=N+k,\qquad M=2R .
+\]
+The inner strip keeps the retained labels inside the window with
+high probability. The outer strip lets us amplify the values on
+the window while keeping the exterior small.
+
+\stephead{A typical retained pattern}
+Set \(\delta_N=\sqrt N\log N\). For a fixed sufficiently large \(C\), let
+\(\mathcal A_N\) consist of the nonempty subsets \(S\) of \(W_N\)
+such that
+\begin{equation}\label{eq:strictgood}
+       \bigl|A(S\cap I)-\rho(a)\,\# I\bigr|\le C \delta_N
+           \qquad\text{for every interval } I\subset W_N .
+\end{equation}
+Here \(A\) counts only internal gaps on the line. We claim that
+\(P_\ell(\mathcal A_N^c)=O_A(N^{-A})\) for every fixed \(A>0\).
+
+Before thinning, the expected count on \(I\) differs from
+\(\rho(a)|I|\) by at most one. Only the last occupied site can
+have its successor outside \(I\). By Lemma~\ref{lem:thin} the
+probability of a deviation larger than \(\delta_N\) on a nonempty
+\(I\) is at most \(2\exp(-\delta_N^2/(8|I|))\), since each bit has
+oscillation at most two. Summing over \(O(N^2)\) intervals
+still gives \(O_A(N^{-A})\).
+
+The expected number of labels lost on \(W_{N-2k}\) or retained
+outside \(W_N\) satisfies
+\[
+ a\!\left(\sum_{|j|\le N-2k}(1-\chi_\ell(j))+
+                  \sum_{|j|>N}\chi_\ell(j)\right)
+ \le 4a\sum_{v\ge k}\int_{|x|\ge v}\kappa(x)\dd x=O_A(N^{-A}).
+\]
+The distance from the thinning boundary increases by one for
+each step away from it. Markov's inequality therefore confines
+all losses in \(W_N\) to its \(4k\) outermost sites and excludes
+all exterior labels except on an event of probability \(O_A(N^{-A})\).
+Since the reference is binary, at most \(4k\) labels are lost
+there. A deletion changes each internal count by at most two.
+Thus the additional error is at most \(8k=o(\delta_N)\), and
+\(\rho(a)>0\) excludes the empty pattern in \eqref{eq:strictgood}
+for large \(N\). This proves the claim.
+
+\stephead{The cyclic product}
+Represent the even cycle by \([-R,R)\cap\Z\). For \(S\in\mathcal A_N\)
+take the first root list of Proposition~\ref{prop:scalar} with
+targets \(S\), and write \(m_j\) for the root multiplicities. Thus
+every site of this period outside \(W_N\) is a root. For
+\(\bar m=1-\rho(a)\), every consecutive arc \(J\) satisfies
+\[
+             \left|\sum_{j\in J}(m_j-\bar m)\right|\le C' \delta_N .
+\]
+In fact \(J\cap W_N\) is a union of at most two intervals. On each
+use Lemma~\ref{lem:arcs} and \eqref{eq:strictgood}, then add \(O(k)\)
+for the extra sites, where \(0\le m_j\le2\).
+
+Choose the sign of
+\[
+ P_M(x)=\pm\prod_{j=-R}^{R-1}\bigl(2\sin(\pi(x-j)/M)\bigr)^{m_j}
+\]
+to make it positive on \(S\). It is nonnegative on \(\Z\). Applying
+the discrepancy estimate to the whole period bounds its Fourier
+radius by \(\sum_j m_j/(2M)\le\alpha_*+O(\delta_N/M)\). Uniformly in \(S\),
+\begin{equation}\label{eq:strictroot}
+ \log |P_M(j)|\le C'\delta_N\log M\quad(j\in\Z),\qquad
+ \log P_M(i)\ge-C'\delta_N\log M\quad(i\in S).
+\end{equation}
+Here \(\log 0=-\infty\). On the cycle replace the singular
+value of \(\log|2\sin(\pi j/M)|\) at zero by
+\(\log(2\sin(\pi/(2M)))\). The resulting kernel has supremum norm
+and total variation \(O(\log M)\). Its sum is
+\(\log(2M\sin(\pi/(2M)))=O(1)\), since factoring
+\((z^M-1)/(z-1)\) at \(1\) gives
+\(\prod_{j=1}^{M-1}2\sin(\pi j/M)=M\).
+The constant part \(\bar m\) therefore contributes \(O(1)\).
+Summation by parts against \(m_j-\bar m\) costs \(O(\delta_N\log M)\).
+Truncation only increases the log at a root and changes nothing on
+\(S\), proving \eqref{eq:strictroot}.
+
+\stephead{Spending the extra bandwidth}
+Fix \(0<\gamma<\pi(\alpha-\alpha_*)\). Define
+\[
+ C_R(x)=\cos\!\left(\gamma\sqrt{x^2-R^2}\right),\qquad
+              F_S(x)=P_M(x)C_R(x)^2\Phi(x/R),
+\]
+where \(\Phi\) is nonnegative Schwartz of radius at most one
+and positive on \([-1,1]\). Such a function is obtained by dilating
+a squared bandlimited bump nonzero at zero. The cosine series shows
+that \(C_R\) is entire, with no choice of branch. For \(|x|\ge2R\) the \(j\)-th
+derivative of \(\sqrt{x^2-R^2}\) is \(O_{R,j}(|x|^{1-j})\)
+for \(j\ge1\). By the chain rule and compactness on the remaining
+interval, all derivatives of \(C_R\) are bounded. Hence \(F_S\) is Schwartz.
+
+To check its Fourier support, let \(T_m(\cos u)=\cos(mu)\) be the
+Chebyshev polynomial. With \(R\) fixed, replace \(C_R\) by
+\[
+ C_{R,m}(x)=T_m\!\left(\frac{\cos(\gamma x/m)}{\cos(\gamma R/m)}\right).
+\]
+Each approximant has radius at most \(\gamma/(2\pi)\). At fixed
+\(x\) the argument of \(T_m\) is
+\(1+\gamma^2(R^2-x^2)/(2m^2)+O_{x,R,\gamma}(m^{-4})\).
+The cosine and hyperbolic cosine formulas give
+\(C_{R,m}(x)\to C_R(x)\), including \(x=\pm R\). For all large
+\(m\) the absolute value on the real line is bounded by
+\(T_m(\sec(\gamma R/m))\to\cosh(\gamma R)\).
+Dominated convergence after multiplication by \(P_M\Phi(\cdot/R)\)
+therefore gives \(P_M C_{R,m}^2\Phi(\cdot/R)\to F_S\) in \(L^1\).
+The transforms converge uniformly, so \(F_S\) has radius at most
+\[
+      \alpha_*+O(\delta_N/M)+\gamma/\pi+1/R<\alpha
+\]
+for all sufficiently large \(N\). We took the limit in \(m\) at fixed \(N\).
+
+For \(|x|\ge R\) we have \(|C_R(x)|\le1\). On \(W_N\),
+\[
+       C_R(x)^2=\cosh^2\!\left(\gamma\sqrt{R^2-x^2}\right)
+              \ge \tfrac14\exp(2\gamma N^{3/4}).
+\]
+The intervening integer sites are roots. Consequently, for
+\(|j|\ge R\), \eqref{eq:strictroot} gives
+\[
+ \frac{F_S(j)}{\min_{i\in S}F_S(i)}
+ \le C_\Phi\exp\!\left(2C'\delta_N\log M-2\gamma N^{3/4}\right)
+                           (1+|j|/R)^{-6}.
+\]
+Since \(\delta_N\log M=o(N^{3/4})\) and \(R\le N^7\), this proves
+\eqref{eq:tail} on the entire exterior.
+
+\stephead{Comparing the laws}
+The retained laws are supported on the countable set of finite
+multisets. Use \eqref{eq:atom} and Lemma~\ref{lem:err} at \(n=N\)
+and \(\ell=N-k\). The total variation distance is
+\[
+  \sum_Y [P_\ell(Y)-Q_\ell(Y)]_+
+         \le \sum_{S\in\mathcal A_N}\epsilon_{N,\ell}(S)
+                          +P_\ell(\mathcal A_N^c)
+         =O(N^{-17}).
+\]
+Only the reference law enters the failure term. As \(\ell\to\infty\)
+each retained field agrees eventually with its input on every
+fixed finite set, almost surely under the common marks. The two
+input laws thus agree on every cylinder event. This proves
+Theorem~\ref{th:C}(i) when \(\alpha>\alpha_*\).
+
+\stephead{What changes at equality}
+The choice of \(\gamma\) required a fixed positive gap
+\(\alpha-\alpha_*\), and the estimate is not uniform as this gap closes.
+At equality the gain must come from the pattern itself. The remark
+in Section~\ref{sec:mask}.2 relates the gain from \(C_R^2\) to the
+potential generated by the extra bandwidth.
+We can guarantee a useful window for a positive fraction of the
+reference mass, with its size depending on the sample. We now use
+\(\ell=n\), \(\mathcal A=\cG_n\) and
+\(\epsilon_n(S)=\epsilon_{n,n}(S)\) in the comparison estimates.
+
+\subsection{Selecting a pattern with the same rule for every law}
+The events \(Y_n\in\cG_n\) can overlap. To compare their union we
+first show that thinning retains a positive probability of success.
+We then compute the probability that a given success is the first one.
+
+\stephead{Survival of a successful window}
+On the event in \eqref{eq:cut} choose the first successful
+\emph{unthinned} restriction of the reference. Conditional on this
+input, the chance of keeping exactly the restriction and no exterior
+sites is at least
+\[
+ \prod_{j\in W_n}\chi_n(j)\prod_{j\notin W_n}(1-\chi_n(j))\ge c_\kappa>0.
+\]
+Put \(u_0=\int_{-1/2}^{1/2}\kappa(x)\dd x>0\).
+For \(j\in W_n\) the interval for \(\chi_n(j)\) contains this
+central cell, while outside it is disjoint from the cell up to
+endpoints. Thus every factor is at least \(u_0\). At distance \(k\)
+sites from the nearest edge site on the same side of the boundary,
+the deficit of a factor is bounded by
+\(\int_{|x|\ge k+1/2}\kappa(x)\dd x\). There are at most four factors
+at each depth, so the total deficit is uniformly bounded. Use
+\(-\log u\le (1-u)/u_0\) for \(u_0\le u\le1\). The probability of
+some thinned success \(Y_n\in\cG_n\) is therefore at least
+\(p_*c_\kappa\).
+
+\stephead{The conditional rule for earlier windows}
+For every input law stop at the first \emph{thinned} success between
+\(N\) and \(2N\), returning \(Y_N\) on failure. Given \(Y_n=S\),
+the earlier retained labels are obtained by giving its occurrences
+independent uniforms on \([0,\chi_n(j)]\) and comparing with the earlier
+thresholds. Indeed, first fix the input and the identities of the
+retained labels. The retained marks then have the stated independent
+uniform laws. At a site with \(s_j\) retained occurrences this product
+law depends only on \(s_j\) and \(\chi_n(j)\), regardless of the number
+of unobserved labels. Forgetting the identities and averaging over
+the conditional input law therefore gives the same prescription.
+Absent labels cannot have been retained earlier. The resulting
+probability \(w_n(S)\) of no earlier success is independent of the
+input law, since we can use this formula to define it at every \(S\).
+When \(Q_n(S)=0\) the probability of first success there and the
+product \(w_n(S)Q_n(S)\) both vanish.
+
+Write \(\tau_*\) for the first success, with \(\tau_*=\infty\)
+on failure. For every input law \(Q\),
+\[
+ \PP_Q(\tau_*=n,\ Y_n=S)=w_n(S)Q_n(S)\qquad(S\in\cG_n).
+\]
+Only \(Q_n(S)\) changes with the input law. With fresh marks a
+label absent from \(Y_n\) could have appeared earlier, so we would
+need the conditional law of the unobserved labels as well.
+
+\subsection{The common measure and the proof of uniqueness}
+Denote by \(\delta_S\) a point mass on the full configuration space,
+with zeros outside \(S\). The measure
+\[
+ \mu_N=\sum_{n=N}^{2N}\sum_{S\in\cG_n}
+        w_n(S)[P_n(S)-\epsilon_n(S)]_+\,\delta_S
+\]
+has mass at least \(p_*c_\kappa-O(N^{-16})\) by Lemma~\ref{lem:err}.
+By \eqref{eq:atom} it is dominated by \emph{every stopped law},
+including that of the reference. At finite \(N\) this does not
+assert domination by the original process.
+
+The returned configuration lies coordinatewise between \(Y_N\)
+and its input. With the common marks it converges locally almost
+surely to that input. Every \(\mu_N\) is supported on the same
+compact binary product space and has mass at most one. Extract a
+weakly converging subsequence with limit \(\mu\) of mass
+\(\lambda\ge p_*c_\kappa>0\), viewing this compact space as a closed
+subspace of the countable product of discrete count spaces.
+The subsequence depends only on the reference. For any nonnegative
+bounded continuous \(f\) and any \(Q\), the same subsequence gives
+\[
+ \int f\dd\mu=\lim\int f\dd\mu_N
+ \le\lim\E_Q f(\text{configuration returned at scale }N)
+ =\int f\dd Q .
+\]
+For a closed set \(A\) in the full count space, approximate its
+indicator from above by \((1-k\,\mathrm{dist}(\cdot,A))_+\) in a
+compatible metric. Inner regularity then extends the inequality to
+Borel sets. Thus \(\mu\le P\) and \(\mu\le Q\) for every competitor
+simultaneously, including laws with repeated sites.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[A common part forces uniqueness]\label{lem:dom}
+Suppose a finite positive measure \(\mu\) of mass \(\lambda>0\)
+is dominated by every law that matches \(P\) on the box of radius
+\(\alpha\) at all orders. Then \(P\) is the only such law.
+\end{lemma}
+\begin{proof}
+Fix any matching law \(Q\). Every integer shift of \(Q\) satisfies the same equations, since a
+common translation preserves Fourier support and the reference
+functional. Hence \(Q\) dominates every translate of \(\mu\).
+Write \(\mu=fP\), \(0\le f\le1\). For any Borel event \(E\),
+mixing from Section~\ref{sec:prelim} gives
+\[
+ Q(E)\ \ge\ \mu(\tau^{-j}E)
+    =\int f\,\one_E\circ\tau^j\dd P
+    \ \longrightarrow\ \lambda P(E).
+\]
+Thus \(Q\ge\lambda P\) on all events. If \(\lambda=1\) we are
+done. Otherwise the probability \(Q_1=(Q-\lambda P)/(1-\lambda)\)
+has density at most \(1/(1-\lambda)\) with respect to \(Q\).
+Its test expectations are finite and it satisfies the same
+identities by linearity. The bound applies to \(Q_1\) with the
+same \(\lambda\). Iteration gives matching probabilities \(Q_k\)
+such that
+\[
+       Q=\big[1-(1-\lambda)^k\big]P+(1-\lambda)^k Q_k .
+\]
+Letting \(k\to\infty\) proves \(Q=P\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:C}]
+Given Proposition~\ref{prop:mask}, the common measure just obtained
+satisfies Lemma~\ref{lem:dom}, proving part (i). For a stationary process or an independent offset,
+Lemma~\ref{lem:align} gives \(d_n(F)=0\) for every test, so the aligned
+process on the specified grid has law \(\pa\). In the stationary
+case the same lemma proves independence and uniformity. In the
+independent case every offset law is allowed by translation of tests.
+The mean measure of \(aE\) for Borel \(E\subset[0,1)\) is
+\(a\PP(\Theta\in E)\), so Lebesgue intensity forces uniformity.
+The converse follows by integration.
+\end{proof}
+
+The direction of translation in Lemma~\ref{lem:dom} is important.
+We translated the common measure \(\mu\) while keeping \(Q\) fixed.
+Averaging \(Q\) over translations could erase an isolated multiple site.
+\Needspace{14\baselineskip}
+\section{Windows with an excess of odd gaps}\label{sec:windows}
+At equality, a surplus of odd gaps confined to the middle
+leaves the outermost occupied sites poorly separated from the exterior.
+We prove the probabilistic input to Proposition~\ref{prop:mask}
+at many distances from each end under the reference law \(P\).
+For a simple pattern \(S\)
+on \(W_n\) let \(A_j\) indicate a successive pair starting at \(j\)
+with both endpoints in \(S\) and odd separation. There is no closing
+gap. Write \(\rho=\rho(a)\) and put
+\[
+ d_n(j)=n-|j|,\qquad f_n(j)=H/\sqrt N+1/(2\sqrt{1+d_n(j)}),
+ \qquad \cL(t)=1+\log^+(N/t),
+\]
+where \(\log^+ x=\max(0,\log x)\). Here \(H\) is a fixed positive
+parameter. The inward coordinate at an end is \(j(k)=-n+k\) or
+\(j(k)=n-k\).
+
+We call the choice of the radius \(n\) a \emph{cut}. A ring at
+an end consists of the sites with inward distances \(r\le k<2r\). The two
+terms in \(f_n\) serve different purposes. The constant term changes
+the number of odd gaps by order \(H\sqrt N\). The other term
+accumulates a contribution of order \(\sqrt r\) between distances
+\(r\) and \(2r\) from either end.
+
+\stephead{What the three estimates will do}
+Write the odd-gap excess as a nonnegative contribution \(b\) and
+a signed error \(e\). Think of a selected site at distance \(d\)
+from the nearer end. In Section~\ref{sec:mask} we shall construct a
+product whose logarithm gains at least a constant times \(\sqrt{d/r}\)
+per unit of \(b\) at distance \(r\) from that end, for \(r\) well
+above \(d\) and well below \(N\). Thus \(\sqrt r\) units on one
+ring contribute order \(\sqrt d\). Adding over rings gives the
+logarithmic gain needed to survive rounding the roots of the product.
+The center deals with sites for which few such rings remain.
+
+This explains part (a) below. The error enters through a kernel
+with a logarithmic singularity at the selected site, so part (b)
+controls short intervals. Farther away the kernel has a factor
+\(\sqrt{d/u}\) at distance \(u\) from the end. Part (c) takes the
+weighted sum before bounding it, saving cancellation between rings.
+The exponent \(3/4\) lies between the fluctuation scale \(1/2\) in
+the logarithm and the linear gain in that logarithm.
+
+\Needspace{20\baselineskip}
+\begin{lemma}[Choice of a cut]\label{lem:cut}
+There exist \(c,C>0\), depending
+only on \(a\), with the following property. Fix \(H\ge1\) and take
+\(N\) sufficiently large in terms of \(a,H\). With \(P\)-probability
+at least \(p(H)=\e^{-4H^2}/12\), some integer \(n\in[N,2N]\)
+admits a decomposition
+\[
+                         A_j-\rho=b_j+e_j\qquad(j\in W_n)
+\]
+with the following properties. Here and below a dyadic
+length is an integer power of two.
+\begin{enumerate}[(a)]
+\item \(0\le b_j\le C f_n(j)\), and
+\(\sum_{|j|\le n/2} b_j\ge cH\sqrt N\).
+At either end \(\sum_{r\le k<2r}b_{j(k)}\ge c\sqrt r\)
+for all dyadic \(\sqrt N\le r\le N/4\).
+\item For each end, \(1\le t\le8N\) and every interval \(I\) of
+\(\ell\) consecutive integers in \([0,2t]\cap[0,2n]\),
+\begin{equation}\label{eq:interval}
+ \left|\sum_{k\in I}e_{j(k)}\right|
+ \le C\sqrt \ell\sqrt{1+\log^+(2t/\ell)+\log(2+\cL(t))}.
+\end{equation}
+\item For either end and \(1\le t\le2n\),
+\begin{equation}\label{eq:weighted}
+ \left|\sum_{k=\lceil t\rceil}^{2n}
+            e_{j(k)}/\sqrt k\right|\le C \cL(t)^{3/4}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\noindent\textit{Proof strategy.}
+We will expose a family of local choices that, conditionally,
+are independent. By slightly increasing some of their probabilities
+we produce the positive term \(b\) in part~(a). Concentration estimates
+give parts~(b) and~(c) for the remaining fluctuations. For a fixed cut,
+the sum of squares of the changes in the field can grow like \(\log N\),
+so the cost of changing probabilities at that cut may be unbounded.
+Averaging the likelihoods over \(n\) keeps the second moment bounded.
+The exposure must therefore be made once, before the cut is chosen.
+
+\subsection{Concentration in a finite projection}\label{sub:conc}
+Work on the even cycle of Section~\ref{sec:prelim} with
+\(M>100N\) and rank \(\lfloor aM\rfloor\). Take \(M\) arbitrarily
+large at fixed \(N\). Use the concentration bound \eqref{eq:concentration} of
+Section~\ref{sec:prelim} for the original projection.
+Write \(\rho_M\) for the mean number of cyclic odd gaps per site.
+By Lemma~\ref{lem:rho} we may require \(N|\rho_M-\rho|\le1\).
+The endpoint of a gap can lie arbitrarily far from its starting
+site. To use concentration on an interval we count only gaps
+internal to that interval. At most the last occupied site loses
+a successor. Lemma~\ref{lem:fluct} will apply this observation
+to every level set of a weight.
+
+\subsection{Exposing independent local choices}
+We need moves that increase two odd-gap indicators without changing
+any others, and that keep the number of points fixed. Select centers
+\(i\in q_0\Z\cap[-2N+4,2N-4]\) for a fixed large
+integer \(q_0\ge8\). On the five sites \(i-1,\ldots,i+3\) expose
+whether the configuration is one of
+\[
+                            10101,\qquad11001 .
+\]
+Call a center \emph{eligible} if one of these two words occurs.
+At an eligible center leave the choice of word unobserved, and reveal
+all bits outside the eligible blocks.
+The blocks are disjoint. Let \(X_i=1\) indicate the second orientation.
+Changing the orientation from zero to one moves a particle from
+\(i+1\) to \(i\). For a fully internal block it replaces the gaps
+\((2,2)\) by \((1,3)\), adding one at exactly \(A_{i-1}\) and
+\(A_i\). In Figure~\ref{fig:flip} the end particles stay fixed, so all gaps joining the
+block to its exterior are unchanged.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm,font=\small]
+\foreach \x/\t in {0/{i-1},1/{i},2/{i+1},3/{i+2},4/{i+3}} {
+  \node[above] at (\x,1.58) {\(\t\)};
+  \draw[black!13] (\x,-.12)--(\x,1.55);
+}
+\foreach \y in {0,1.36} {
+ \draw[black!48] (0,\y)--(4,\y);
+ \foreach \x in {0,4}{\fill[ink] (\x,\y) circle(3pt);}
+ \foreach \x in {1,2,3}{\draw[black!45,fill=white] (\x,\y) circle(2pt);}
+}
+\fill[teal] (2,1.36) circle(3pt);
+\fill[teal] (1,0) circle(3pt);
+\draw[teal,->,thick] (1.94,1.23)--(1.07,.13);
+\node[anchor=east] at (-.28,1.36){\(X_i=0\)};
+\node[anchor=east] at (-.28,0){\(X_i=1\)};
+\node[anchor=west] at (4.28,1.36){Gaps \(2,2\)};
+\node[anchor=west] at (4.28,0){Gaps \(1,3\)};
+\end{tikzpicture}
+\caption{A single change of orientation. Moving the middle point
+one step to the left increases the number of odd gaps by two.
+Keeping the two end points fixed protects both exterior gaps.}
+\label{fig:flip}
+\end{figure}
+\stephead{The interaction between orientations}
+Write \(\eta\) for the original occupation field. Factoring the Fourier determinant
+gives a weight proportional to
+\[
+                     \prod_{j<k:\,\eta_j=\eta_k=1}
+                                 4\sin^2(\pi(j-k)/M).
+\]
+Thus, conditional on the exposure, the orientation weight is
+proportional to
+\[
+ \exp\left(\sum_i\lambda_i X_i+\sum_{i<k}J_{ik} X_i X_k\right),\qquad
+ J_{ik}=2\log\frac{\sin^2(\pi d/M)}
+                   {\sin(\pi(d-1)/M)\sin(\pi(d+1)/M)} .
+\]
+Here \(d=k-i\). Indeed the pair coefficient is the log ratio of the product of the
+two equal-orientation weights to the product for unequal orientations.
+The second derivative of log sine gives
+\(0<J_{ik}\le C/d^2\), so \(\sum_{k\ne i}J_{ik}\le C/q_0^2\).
+
+\stephead{Conditional independence}
+Expand each pair factor as \(1+(\e^{J_{ik}}-1)X_iX_k\).
+Record a bond when taking the second term, equivalently sample
+independent bonds given the orientations with probabilities
+\((1-\e^{-J_{ik}})X_iX_k\). Given the exposed information and bonds,
+all incident vertices are forced to one. The remaining eligible
+vertices \(\mathcal F\) are independent Bernoulli with
+\(p_i=(1+\e^{-\lambda_i})^{-1}\), by the expanded weight. Call the
+enlarged information \(\cS_0\). This single exposure serves all cuts. We will need a positive
+proportion of free centers at which both outcomes have appreciable
+conditional probability.
+\begin{lemma}[Free centers]\label{lem:supply}
+One can choose \(q_0\ge8\) and \(c_0,p_0,c,C>0\), depending only
+on \(a\), with the following property. For each fixed interval of
+\(\ell\) sites in \([-2N,2N]\), the probability that fewer than
+\(c_0\ell\) free centers in it satisfy \(p_0\le p_i\le1-p_0\) is
+at most \(C\e^{-c\ell}\). This event is measurable with respect to
+\(\cS_0\). The estimate holds for all sufficiently large \(\ell\)
+and all sufficiently large even \(M>100N\).
+\end{lemma}
+\begin{proof}
+Fix the interval and denote its deterministic candidate centers by
+\(\mathcal I\). Put \(q=|\mathcal I|=\ell/q_0+O(1)\), counting
+also the candidates whose blocks cross the ends of the interval.
+The four omitted sites at each end of \([-2N,2N]\) change this
+estimate by a bounded amount. Each candidate is eligible with
+probability at least \(\eta_*>0\) by full support and local
+convergence, uniformly by cyclic invariance. The constant
+\(\eta_*\) is independent of \(q_0\). The eligible count depends
+on \(5q\) bits, each with oscillation at most one. By
+\eqref{eq:concentration} it is at least \(\eta_* q/2\) except
+with probability \(2\exp(-\eta_*^2 q/40)\).
+
+\stephead{Log odds before the bonds are sampled}
+Given the other orientations, the conditional log odds at an
+eligible center are
+\begin{equation}\label{eq:odds}
+ \mathfrak h_i=2\sum_{k\ne i,i+1}\eta_k
+ \log\left|\frac{\sin(\pi(k-i)/M)}{\sin(\pi(k-i-1)/M)}\right|
+       =\lambda_i+\sum_{k\ne i}J_{ik}X_k ,
+\end{equation}
+the last sum over other eligible centers. The first formula
+defines a linear function of the original bits at \emph{every}
+cyclic site, including sites that are ineligible. We estimate
+this linear function before conditioning on eligibility. To
+control the number of large values we bound the sum of their
+absolute values over the deterministic set \(\mathcal I\).
+
+\stephead{A sharp convolution bound}
+Write \(\mathfrak h=\mathcal D_M\eta\) for the cyclic operator
+in \eqref{eq:odds}. Put \(g_j=\log(2\sin(\pi j/M))\) for
+\(1\le j<M\) and set \(g_0=g_1\). Its cyclic difference
+\(2(g_j-g_{j-1})\) gives exactly the coefficient at offset \(j\),
+including the two zeros at \(0,1\). Hence the constant mode
+vanishes. With \(\widehat g(k)=\sum_{j=0}^{M-1}g_j\e^{-2\pi\ii jk/M}\),
+the multiplier has modulus \(4\sin(\pi x)|\widehat g(k)|\) for
+\(x=k/M\), where by symmetry we need only \(0<x\le1/2\).
+
+To compute \(\widehat g(k)\), truncate the series
+\(g_j=-\sum_{n\ge1}\cos(2\pi nj/M)/n\), \(j\ne0\), at \(n=LM\).
+This series follows from the power series for the logarithm by
+radial passage to the limit and Dirichlet's test. On summing over
+\(j\ne0\), the two residue classes \(n\equiv\pm k\bmod M\)
+contribute with multiplicity, even when they coincide. Thus, with
+\(H_s=\sum_{n=1}^s1/n\),
+\[
+ \widehat g(k)=g_1+\lim_{L\to\infty}\left[
+ H_{LM}-\frac12\sum_{r=0}^{L-1}
+ \left(\frac1{r+x}+\frac1{r+1-x}\right)\right].
+\]
+Subtract \(H_L\) from both terms in brackets. Pairing \(n+x\)
+with \(n-x\) leaves one endpoint term of order \(1/L\), giving
+\[
+ \widehat g(k)=-\frac1{2x}+\log(2M\sin(\pi/M))
+             -\sum_{n\ge1}\frac{x^2}{n(n^2-x^2)} .
+\]
+The sum is at most \(\frac13\sum_{n\ge1}n^{-3}\le1/2\). The
+logarithm lies between \(\log4\) and \(\log(2\pi)<2\). Their
+difference therefore lies in \((0,1/x)\), so the multiplier
+has modulus at most \(2\sin(\pi x)/x<2\pi\). By Parseval,
+\(\|\mathcal D_M\|_{2\to2}\le C_*=2\pi\). This uniform constant
+is sharp, since the modulus at \(k=1\) tends to \(2\pi\).
+
+\stephead{Controlling all signs}
+For a fixed sign vector \(\sigma\) on \(\mathcal I\), extended by
+zero elsewhere, \(\sum_i\sigma_i\mathfrak h_i\) has mean zero
+because the constant mode vanishes and all bit means agree. The sum of its
+squared bit oscillations is
+\(\|\mathcal D_M^*\sigma\|_2^2\le C_*^2q\).
+The sum of absolute values is the maximum of these linear forms
+over the \(2^q\) choices of signs. A union bound in
+\eqref{eq:concentration} gives
+\[
+ \PP\left(\sum_{i\in\mathcal I}|\mathfrak h_i|>2C_*q\right)
+             \le 2^{q+1}\e^{-2q}.
+\]
+On the complementary event at most \(\eta_*q/4\) candidates have
+\(|\mathfrak h_i|>u_*=8C_*/\eta_*\).
+Together with the eligible count, this leaves at least
+\(\eta_*q/4\) eligible centers with bounded log odds.
+The maximizing signs may depend on the sample. The union bound
+was taken over a fixed family.
+
+\stephead{Removing the incident centers}
+Use independent uniforms for all candidate pairs. Given the
+orientations, a bond has probability at most \(1-\e^{-J_{ik}}\),
+including probability zero for an ineligible pair. By using the
+same uniforms with these upper probabilities we dominate the
+number of bonds touching \(\mathcal I\) by a sum \(Z_{\rm bond}\) of independent
+Bernoulli variables. This includes bonds to centers outside the
+interval. The bound on the row sums of \(J\) gives
+\(\E Z_{\rm bond}\le Cq/q_0^2\). Now fix \(q_0\) large enough to make
+this at most \(\eta_*q/64\). The bound
+\(\E\e^{Z_{\rm bond}}\le\exp((\e-1)\E Z_{\rm bond})\) follows by
+multiplying the Bernoulli factors. Thus
+\[
+ \PP(Z_{\rm bond}>\eta_*q/16)
+ \le\exp\bigl((\e-1)\E Z_{\rm bond}-\eta_*q/16\bigr)
+ \le \exp(-\eta_*q/32).
+\]
+Each bond removes at most two centers. Except on the three
+failure events, at least \(\eta_*q/8\) of the counted centers
+are free. By \eqref{eq:odds} they satisfy
+\(|\lambda_i|\le u_*+C/q_0^2\). Thus we may take
+\[
+ p_0=(1+\exp(u_*+C/q_0^2))^{-1},\qquad c_0=\eta_*/(16q_0),
+\]
+since \(q\ge\ell/(2q_0)\) for large \(\ell\). The intermediate
+counts used the original bits. The final count depends only on the
+exposed fields and bonds, as required.
+\end{proof}
+
+\subsection{Changing the probabilities at one cut}
+We now prove the three estimates in Lemma~\ref{lem:cut} under a
+change of measure that depends on \(n\). All expectations without
+a change of measure refer to the original projection and the auxiliary
+bonds.
+For each \(n\) give the free centers with \([i-1,i+3]\subset W_n\)
+the additional field \(s_{ni}=f_n(i)\), and put \(s_{ni}=0\)
+elsewhere. The likelihood
+\[
+                  \mathcal R_n=\prod_{i\in\cF}
+                    \frac{\e^{s_{ni}X_i}}{1-p_i+p_i\e^{s_{ni}}}
+\]
+has conditional mean one given \(\cS_0\), so the exposed information
+retains its law. We couple the two samples by drawing this
+information once. Conditional on it, take independent uniforms \(U_i\)
+and use the same \(U_i\) for the two Bernoulli trials at \(i\).
+The first marginal is the original projection with its bonds,
+so the original concentration estimates apply. The second is the
+tilted sample at this cut. We seek the decomposition for this
+second sample, using the first one to bound its fluctuations.
+The new success probability is at least the old one. The indicators
+of upward flips \(Y_i\) are conditionally independent with probabilities
+\[
+                r_i=\frac{p_i\e^{s_{ni}}}{1-p_i+p_i\e^{s_{ni}}}-p_i .
+\]
+For \(N\ge4H^2\) we have \(0\le s_{ni}\le1\).
+The logistic derivative gives \(0\le r_i\le s_{ni}/4\) and
+\(r_i\ge c_*s_{ni}\) when \(p_i\in[p_0,1-p_0]\). Indeed the derivative
+\(p(1-p)\e^v/(1-p+p\e^v)^2\) has a positive minimum on
+\([p_0,1-p_0]\times[0,1]\).
+In the coupled sample put
+\begin{align*}
+ b_j&=\sum_{i\in\cF}r_i\one_{\{i-1,i\}}(j),\\
+ e_j&=A^{\rm orig}_j-\rho+
+               \sum_{i\in\cF}(Y_i-r_i)\one_{\{i-1,i\}}(j).
+\end{align*}
+\stephead{The positive contribution}
+All changed blocks are internal. The two-gap calculation gives exactly
+\(A_j-\rho=b_j+e_j\). The pointwise upper bound follows by comparability
+of \(f_n\) at neighbors. Apply Lemma~\ref{lem:supply} to the central half and
+each ring after trimming four sites at each end.
+Each usable center in the central half contributes at least \(cH/\sqrt N\), each ring
+center at least \(c/\sqrt r\), on the bounded fields.
+The trimmed rings have length \(r-8\ge r/2\) for all sufficiently
+large \(N\). At fixed \(n\) there are \(O(\log N)\) rings. The sum of the failure bounds is at most
+\[
+ C'\e^{-c'N}+
+ C'\log(2N)\exp\bigl(-c'\sqrt N\bigr)=o(1)
+\]
+for some \(c'>0\), uniformly in the cut. The minimum trimmed length
+eventually exceeds the threshold in Lemma~\ref{lem:supply}. This gives
+part (a) at one cut under its tilted law, independently of \(H\) once
+\(N\) is large enough.
+
+\stephead{One estimate for both types of fluctuation}
+The weights in parts (b) and (c) have a common feature. At every
+positive height their superlevel sets are intervals. The following
+bound also allows several components. For deterministic \(w\ge0\)
+on \(W_n\), extend \(w\) by zero on \(\Z\) and write
+\[
+             V_+(w)=\sum_{j\in\Z}(w_j-w_{j-1})_+ .
+\]
+If the superlevel sets are intervals, \(V_+(w)=\|w\|_\infty\).
+
+\Needspace{8\baselineskip}
+\begin{lemma}[Weighted fluctuations at a fixed cut]\label{lem:fluct}
+Under the joint law \(\PP\) of this coupling, for every such \(w\)
+and \(u\ge0\),
+\[
+ \PP\left(\left|\sum_{j\in W_n} w_j e_j\right|>
+ V_+(w)+|\rho_M-\rho|\,\|w\|_1+u\|w\|_2\right)
+ \le 4\e^{-u^2/32}.
+\]
+The bound is uniform in \(H\) and in the conditional flip probabilities.
+\end{lemma}
+\begin{proof}
+For \(v\ge0\) let \(\mathcal I_v\) be the interval components
+of \(\{j:w_j>v\}\). A component starts at \(j\) precisely when
+\(w_{j-1}\le v<w_j\), so
+\(\int_0^\infty|\mathcal I_v|\dd v=V_+(w)\).
+For the original occupied set \(S_{\rm orig}\) define
+\[
+       T_w=\int_0^\infty\sum_{I\in\mathcal I_v} A(S_{\rm orig}\cap I)\dd v ,
+\]
+counting only internal gaps without closing any interval.
+Let \(U_w=\sum_j w_j A_j^{\rm orig}\) count weighted starts in
+the window and let \(C_w\) use the cyclic successors instead.
+At height \(v\) the three counts on each component agree except
+possibly at its last occupied site, even for a singleton. Integrating over levels gives
+\[
+       0\le U_w-T_w\le V_+(w),\qquad
+       0\le C_w-T_w\le V_+(w).
+\]
+Since \(\E C_w=\rho_M\|w\|_1\), the difference between
+\(U_w-\rho_M\|w\|_1\) and \(T_w-\E T_w\) is bounded in absolute
+value by \(V_+(w)\). Both remainders lie in the same interval.
+
+Changing bit \(j\) affects at most one component at each level
+\(v<w_j\), and there it changes the internal count by at most two.
+Thus the bit oscillation of \(T_w\) is at most \(2w_j\).
+For \(w\ne0\), \eqref{eq:concentration} at deviation
+\(u\|w\|_2/2\) gives a failure probability at most
+\(2\e^{-u^2/32}\).
+
+The other random term is
+\(\sum_{i\in\cF}(w_{i-1}+w_i)(Y_i-r_i)\).
+Conditional on \(\cS_0\) the summands are independent. Their
+squared range lengths sum to at most \(2\|w\|_2^2\), since the
+affected pairs are disjoint. At the same deviation the
+bounded-variable estimate of Lemma~\ref{lem:thin}
+gives at most \(2\e^{-u^2/4}\), also after averaging.
+The triangle inequality and a union bound prove the claim.
+No independence between the two errors is needed.
+The cases \(u=0\) and \(w=0\) are immediate.
+\end{proof}
+
+Apply Lemma~\ref{lem:fluct} to an interval indicator of length
+\(\ell\), and then to \(w_{j(k)}=k^{-1/2}\) for \(t\le k\le 2n\),
+zero elsewhere, with \(1\le t\le2n\) integral. In both cases
+\(V_+(w)\le1\) and \(\|w\|_1\le5N\). The squared norms are
+\(\ell\) and \(\sum_{k=t}^{2n}1/k\le1+\log(2n/t)\le 3\cL(t)\).
+Since \(N|\rho_M-\rho|\le1\), we obtain
+\[
+ \left|\sum_{j\in I}e_j\right|\le6+u\sqrt\ell,\qquad
+ \left|\sum_{k=t}^{2n}\frac{e_{j(k)}}{\sqrt k}\right|
+       \le 6+u\sqrt{3\cL(t)}
+\]
+each outside an event of probability at most \(4\e^{-u^2/32}\).
+
+\stephead{Simultaneous estimates within a cut}
+Work at one fixed cut. To sum over dyadic \(1\le t\le16N\),
+use the following bound for decreasing \(F\ge0\):
+\[
+ \sum_t F(\cL(t))\le 6F(1)+\frac1{\log 2}\int_1^\infty F(v)\dd v .
+\]
+At most five scales have \(t\ge N\). Below \(N\) the arguments
+are spaced by \(\log 2\), so set aside the first and integrate.
+
+For \eqref{eq:interval}, at each such \(t\) test aligned dyadic intervals of length
+\(\ell\le4t\) in the required range. There are at most \(2(1+t/\ell)\)
+at each end. Taking \(u=16\sqrt{1+\log(1+t/\ell)+\log(2+\cL(t))}\)
+gives a failure bound for both ends together at this pair of scales of
+\[
+       16\e^{-8}(1+t/\ell)^{-7}(2+\cL(t))^{-8}.
+\]
+In the sum over lengths, allow two terms for \(\ell>t\)
+and use \(\sum_{j\ge0}2^{-7j}<2\) for \(\ell=t/2^j\).
+The last factor sums over \(t\) to at most
+\(6/3^8+1/(7\cdot3^7\log 2)<1\).
+Thus the total is at most \(64\e^{-8}<1/8\).
+Split an interval into maximal aligned dyadic subintervals.
+There are at most two of each length, since each parent crosses
+an endpoint and two siblings would merge. Summing their bounds costs a constant
+since \(\sum_{j\ge0}2^{-j/2}\sqrt{1+j}<\infty\). Rounding \(t\)
+up to a power of two and replacing \(\log(1+t/\ell)\) by
+\(\log^+(2t/\ell)\) also cost only a constant in \eqref{eq:interval}.
+
+For \eqref{eq:weighted} use \(u=16\cL(t)^{1/4}\) at dyadic
+\(t\le2n\). The same integral bound with \(F(v)=\e^{-8\sqrt v}\)
+gives a total for both ends of at most
+\(8(6+9/(32\log 2))\e^{-8}<1/8\). For intermediate
+\(t\), put \(s=2^{\lfloor\log_2 t\rfloor}\). Subtract the terms
+with \(s\le k\le\lceil t\rceil-1\) from the tail starting at \(s\). Every prefix of
+these terms before weighting has sum bounded by
+\(C'\sqrt s\sqrt{1+\log(2+\cL(s))}\) by \eqref{eq:interval},
+using \(\ell\log(s/\ell)\le s/\e\). Partial summation against
+\(k^{-1/2}\) costs a factor \(O(s^{-1/2})\).
+Now use \(\cL(s)\le\cL(t)+\log 2\) and
+\(\sqrt{1+\log(2+v)}\le C v^{3/4}\) for \(v\ge1\) to get
+\eqref{eq:weighted}.
+For fixed \(H\) the
+failure bound for (a) is below \(1/4\) for all sufficiently large
+\(N\). Hence all three properties hold with probability at least
+\(1/2\) under the tilt for this cut. Existence of a decomposition depends
+only on the tilted pattern. No simultaneous success across cuts is required.
+
+\subsection{Averaging the likelihoods over the cuts}
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:cut}]
+We return to the original probability space. The logarithm of the mixed second moment can grow
+like \(\log N\) when the cuts are close. We keep the dependence
+on their separation until after averaging.
+The second derivative of \(\log(1-p+p\e^s)\) is at most \(1/4\).
+Integrating the mixed second difference and using conditional
+independence yields
+\[
+ \E[\mathcal R_n\mathcal R_m\mid\cS_0]\le
+ \exp\left(\tfrac14\sum_{i\in\cF}s_{ni}s_{mi}\right).
+\]
+For clarity put \(\Delta=|n-m|\). On the common interval a distance
+\(k-1\) from the nearer endpoint of the smaller window occurs at
+most twice. The larger window has distance \(k-1+\Delta\). Extending
+to all sites and using \(\sum_{k=1}^{2N+1}k^{-1/2}\le2\sqrt{3N}\),
+we get
+\[
+ \sum_i s_{ni}s_{mi}
+ \le 5H^2+4\sqrt3 H+
+       \tfrac12\sum_{k=1}^{2N+1}\frac1{\sqrt{k(k+\Delta)}} .
+\]
+Up to \(k=1+\Delta\) the sum costs at most two, and the rest costs
+at most \(\log((2N+1)/(1+\Delta))\). Hence, with
+\(\theta=1/8\) and \(H\ge1\),
+\[
+ \E[\mathcal R_n\mathcal R_m\mid\cS_0]
+ \le \e^{4H^2}\max\{1,N/(1+\Delta)\}^{\theta}.
+\]
+Indeed \(\frac54 H^2+\sqrt3 H+
+\theta(2+\log 3)\le4H^2\). To sum this bound set
+\(w_\Delta=\max\{1,N/(1+\Delta)\}^{\theta}\).
+There are \(N+1\) ordered pairs at separation zero and
+\(2(N+1-\Delta)\) at each positive separation. In particular,
+\(w_0=N^\theta\) and \(w_N=1\). With \(j=1+\Delta\),
+\[
+ \sum_{\Delta=0}^N w_\Delta
+ =N^\theta\sum_{j=1}^N j^{-\theta}+1
+ \le N/(1-\theta)+1 .
+\]
+For the averaged likelihood
+\(\overline{\mathcal R}=(N+1)^{-1}\sum_{n=N}^{2N}\mathcal R_n\)
+it follows that
+\[
+ \E\overline{\mathcal R}^{\,2}
+ \le \frac{2\e^{4H^2}}{N+1}\sum_{\Delta=0}^N w_\Delta
+ \le \frac{16}{7}\e^{4H^2}\le3\e^{4H^2}.
+\]
+Let \(E_n\) be the event that the pattern at cut \(n\) admits
+the decomposition and let \(E=\bigcup_{n=N}^{2N}E_n\). Each tilt
+gives its own event probability at least \(1/2\), so
+\[
+ \E[\overline{\mathcal R}\one_E]
+ \ge (N+1)^{-1}\sum_{n=N}^{2N}\E[\mathcal R_n\one_{E_n}]\ge1/2 .
+\]
+ Cauchy--Schwarz now
+gives \(\PP(E)\ge\e^{-4H^2}/12\).
+For fixed \(N\), \(E\) depends only on the finite pattern in
+\([-2N,2N]\), since existence of a decomposition is a property of
+that pattern. Letting \(M\to\infty\) gives the claimed bound for \(P\).
+\end{proof}
+We may require nonempty patterns. Indeed for an empty pattern the
+sum of \(A_j-\rho\) over the window would be \(-(2n+1)\rho\),
+incompatible with \(b\ge0\) and \eqref{eq:interval} at \(t=2n\)
+for large \(N\).
+\section{Separation at the critical bandwidth}\label{sec:mask}
+Fix a nonempty pattern \(S\) satisfying Lemma~\ref{lem:cut}. We now construct
+the function \(F_S\) in Proposition~\ref{prop:mask}. Prescribing the
+zeros inside the window is easy. The difficulty is to keep the
+function small at every exterior site, relative even to its
+\emph{smallest} value on \(S\), with Fourier radius strictly less
+than \(\alpha_*\).
+
+We work first with the logarithm of a product. A constant density
+of roots has constant periodic logarithmic potential. We replace it
+inside an interval by the roots required by \(S\), then redistribute
+the difference to the two exterior rays in a way that preserves the
+exterior potential. The resulting interior potential will exceed
+the exterior value by a multiple of \(\log N\). The multiplier
+must be large enough to survive rounding the density to individual
+roots. Finally we localize the periodic product on the line.
+
+We add \(K\) sites at each end of the window to give the outermost
+points room for this estimate. The guard width \(K\) is an integer at least two, fixed as \(N\) grows.
+Section~\ref{sub:strict} used a wider strip of
+\(\lceil\sqrt N\rceil\) sites to exploit the extra bandwidth.
+A constant denoted by \(C_K\) may depend on \(K\) and the constants
+of Lemma~\ref{lem:cut}, and is uniform in \(H\) once \(N\) is
+sufficiently large for the fixed \(K,H\). Table~\ref{tab:order}
+summarizes the order of choices.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Choice of parameters in the proof of Proposition~\ref{prop:mask}.}
+\label{tab:order}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.32\linewidth}p{.60\linewidth}@{}}
+\toprule
+Parameters & Dependence and purpose\\
+\midrule
+\(a\) & The block spacing \(q_0\), then the field bound and
+\(p_0\), hence \(c,C\) in Lemma~\ref{lem:cut}.\\[3pt]
+\(c_1,c_2,c_3,C_4\) & The gain coefficients below use \(c\) and
+absolute constants. The discretization coefficient \(C_4\) is absolute.\\[3pt]
+Guard width \(K\) & Take \(c_3\sqrt K>2C_4+43=75\).
+The error coefficient \(C_K\) may now depend on \(K\).\\[3pt]
+Drift \(H\) & Absorb \(C_K\) in \eqref{eq:gain}.
+The resulting probability bound is positive and fixed.\\[3pt]
+Size \(N\) & Take \(N\) large at these fixed values. The auxiliary
+cycle size in Section~\ref{sec:windows} tends to infinity at fixed \(N\).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prescribed roots and the signed density}
+Put
+\[
+             R=n+K+\tfrac12,\qquad m=2\alpha_*-1/N=1-\rho-1/N .
+\]
+The interval \((-R,R)\) consists of the unit cells of \(W_n\)
+and the \(2K\) extra cells, up to endpoints. We call the extra cells
+the guard cells. The number \(m>0\) for large \(N\) is our target
+density of roots. Its deficit of \(1/N\) from \(2\alpha_*\) leaves
+room for the last localization step.
+
+Place a root at each integer of \((-R,R)\) outside \(S\).
+In every even internal gap of \(S\), double one of the roots.
+Beyond each extreme point of \(S\), double a root in the guard
+cells if necessary to make the number on that side even.
+Every internal gap now has even root count, and the inner list has
+even cardinality.
+
+Let \(r_{\rm in}(y)\) be constant on each unit cell, equal to the
+multiplicity of the root at its center. Put \(h_0=m-r_{\rm in}\) on \((-R,R)\) and extend \(b_j,e_j\)
+constantly on the corresponding cells, by zero on the \(K\) extra
+cells at either end. Then
+\begin{equation}\label{eq:surplus}
+ |h_0|\le2,\qquad h_0=b+e+v,\qquad
+                  \left|\int_I v(y)\dd y\right|\le C_K
+\end{equation}
+on every subinterval \(I\). Explicitly, \(v=1-r_{\rm in}-A_j-1/N\) on
+the window cell at \(j\), and \(v=m-r_{\rm in}\) on a guard cell.
+To check the primitive bound, the cells from a selected site
+up to but excluding the next one, at distance \(d\), contain
+\(d-(d\bmod 2)\) roots. The sum of \(1-r_{\rm in}\) is exactly the
+odd-gap indicator there. A partial gap has at most one selected
+endpoint and one extra root. Leading and trailing stretches cost
+bounded error as well. Rounding endpoints, the loss \(1/N\) on
+an interval of length \(O(N)\), and the extra cells cost \(O_K(1)\).
+This gives \eqref{eq:surplus} with the indicated positive sign for
+\(b\). The pointwise magnitudes of \(b,e,v\) are bounded for large
+\(N\), since \(H/\sqrt N\le1\).
+
+\subsection{Redistribution to the two exterior rays}
+As in Figure~\ref{fig:rays}, we replace a unit mass at \(y\) inside the interval by a probability
+measure on the exterior rays with the same exterior logarithmic
+potential. This is balayage in logarithmic potential theory
+\cite[\S3]{Saff}. We give the formula and its proof because the size
+and the sign of the interior change both matter.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[teal!11] (-3.15,-.18) rectangle (3.15,.18);
+\foreach \l/\r in {-4.3/-3.15,3.15/4.3}{
+ \fill[ink!19] (\l,-.18) rectangle (\r,.18);
+ \draw[black!40] (\l,-.23)--(\l,.23) (\r,-.23)--(\r,.23);
+}
+\draw[ink,<->] (-6.45,0)--(6.45,0);
+\foreach \x in {-4.3,4.3}{\draw[dashed,black!50] (\x,.32)--(\x,1.48);}
+\draw[teal,->,thick] (-.9,.12) .. controls (-2,2) and (-4.85,1.7) .. (-5.64,.15);
+\draw[teal,->,thick] (-.9,.12) .. controls (.9,2.3) and (4.2,2) .. (5.64,.15);
+\fill[teal] (-.9,0) circle(2.5pt);
+\node[below] at (-.9,-.17){\(y\)};
+\node[below] at (-4.3,-.19){\(-R\)};
+\node[below] at (4.3,-.19){\(R\)};
+\node[above] at (1.1,.19){Window cells};
+\node at (-3.72,.52){\(K\)};
+\node at (3.72,.52){\(K\)};
+\node[below] at (0,-.78){Interior \(r_{\rm in}\)};
+\node[below] at (-5.58,-.78){\(m+B_*\)};
+\node[below] at (5.58,-.78){\(m+B_*\)};
+\end{tikzpicture}
+\caption{The window and its \(K\) guard cells on each side.
+The cell boundaries end at \(\pm R\), where \(R=n+K+1/2\).
+Distribute \(m-r_{\rm in}(y)\) over both rays according to \(\omega_y\).
+This weight can have either sign. We must prove \(m+B_*>0\).}
+\label{fig:rays}
+\end{figure}
+\Needspace{12\baselineskip}
+\begin{lemma}[Balayage onto two rays]\label{lem:bal}
+For \(|y|<R\) let
+\[
+ \dd\omega_y(z)=\one_{\{|z|>R\}}\,
+ \frac{\sqrt{R^2-y^2}}{\pi\sqrt{z^2-R^2}\,|z-y|}\dd z .
+\]
+This is a probability and, for real \(x\notin\{-R,y,R\}\),
+\begin{equation}\label{eq:bal}
+ \int\log|x-z|\dd\omega_y(z)-\log|x-y|=
+ \begin{cases}
+ G(x,y)=\operatorname{arsinh}
+ \dfrac{\sqrt{(R^2-x^2)(R^2-y^2)}}{R|x-y|},& |x|<R,\\[5pt]
+ 0,& |x|>R .
+ \end{cases}
+\end{equation}
+The singularity at \(x=y\) is logarithmic.
+\end{lemma}
+\begin{proof}
+Put
+\(w_y=\sqrt{(R+y)/(R-y)}\). Push the Cauchy density
+\(w_y/(\pi(w_y^2+s^2))\) forward by
+\(z=R(s^2+1)/(s^2-1)\). The inverse branches
+\(s=\pm\sqrt{(z+R)/(z-R)}\), with
+\(|\dd s/\dd z|=R/(|s|(z-R)^2)\), give the displayed density.
+For complex \(q\), the Cauchy mean of \(\log|\ii s-q|\) is
+\(\tfrac12\log((w_y+|\Re q|)^2+(\Im q)^2)\). Indeed put
+\(s=w_y\tan(\theta/2)\) and use the circle mean of
+\(\log|A+B\e^{\ii\theta}|\), equal to \(\log\max(|A|,|B|)\)
+by the logarithmic series for unequal moduli. For equal
+nonzero moduli use \(\int_0^\pi\log(2\sin t)\dd t=0\), which
+follows by symmetry and the sine double-angle formula. In particular the
+numerator gives the larger of \(|w_y-q|,|w_y+q|\), and the
+denominator \(|1+\e^{\ii\theta}|\) has mean logarithm zero.
+Factor
+\[
+ R\frac{w^2-1}{w^2+1}-x
+ =(R-x)\frac{(w-w_x)(w+w_x)}{(w-\ii)(w+\ii)},\qquad
+ w_x^2=(R+x)/(R-x).
+\]
+At \(w=\ii s\) the rational map gives \(z\) and at \(w=w_y\)
+it gives \(y\). For exterior \(x\) the numerator roots are imaginary,
+so the means agree with evaluation at \(w_y\). For interior \(x\)
+take \(w_x>0\). The difference is
+\(\log|(w_y+w_x)/(w_y-w_x)|\), equal to \eqref{eq:bal} by taking
+the hyperbolic sine.
+\end{proof}
+
+\begin{observation}[The gain from a constant surplus]
+Write \(x=R\tanh\sigma\) and \(y=R\tanh\tau\). In the proof above
+\(w_x=\e^\sigma\) and \(w_y=\e^\tau\). Thus, for \(x\ne y\),
+\[
+ G(x,y)=\log\coth\frac{|\sigma-\tau|}{2},\qquad
+ \partial_\tau G=-\frac{1}{\sinh(\tau-\sigma)} .
+\]
+Since \(y-x=R\sinh(\tau-\sigma)/(\cosh\sigma\cosh\tau)\), we have
+\begin{equation}\label{eq:kernelder}
+ (y-x)\partial_y G(x,y)
+       =-\frac{\sqrt{R^2-x^2}}{\sqrt{R^2-y^2}} .
+\end{equation}
+Integrating by parts on either side of \(x\) gives
+\[
+ \int_{-R}^R G(x,y)\dd y
+ =\sqrt{R^2-x^2}\int_{-R}^R\frac{\dd y}{\sqrt{R^2-y^2}}
+ =\pi\sqrt{R^2-x^2}.
+\]
+The boundary term \((y-x)G(x,y)\) vanishes at both endpoints
+and on both sides of the logarithmic singularity.
+
+This identity connects the two proofs of uniqueness. In
+Section~\ref{sub:strict} the multiplier \(C_R^2\) uses Fourier
+radius at most \(\gamma/\pi\). Put \(v=\gamma\sqrt{R^2-x^2}\).
+For \(|x|<R\) the difference in logarithmic gain is exactly
+\[
+ \frac{2\gamma}{\pi}\int_{-R}^R G(x,y)\dd y-\log C_R(x)^2
+   =2\log\frac{2}{1+\e^{-2v}}\ \in [0,2\log 2).
+\]
+Thus extra bandwidth supplies the gain of a constant surplus
+\(2\gamma/\pi\) up to a bounded error. At equality the pattern
+must supply the surplus. We will use \eqref{eq:kernelder} again
+to control the contribution of its fluctuations.
+\end{observation}
+
+Apply Lemma~\ref{lem:bal} to each mass element \(h_0(y)\dd y\), with its
+sign. The exterior correction \(B_*\) and the change \(\zeta\)
+from the constant density are given by
+\begin{equation}\label{eq:nu}
+ B_*(z)\dd z=\int_{-R}^R h_0(y)\dd\omega_y(z)\dd y,\qquad
+ \zeta=-\one_{\{|y|<R\}}h_0(y)\dd y+
+                     \one_{\{|z|>R\}}B_*(z)\dd z .
+\end{equation}
+Then \(\zeta(\R)=0\), \(\|\zeta\|_{\rm TV}=O(N)\), and
+\begin{equation}\label{eq:density}
+ |B_*(z)|\le
+ \begin{cases}
+ C\sqrt{N/t},&t=|z|-R\in(0,R],\\
+ C N^2/|z|^2,&|z|\ge2R .
+ \end{cases}
+\end{equation}
+For the first estimate integrate \(\sqrt u/(t+u)\) up to \(2R\)
+in distance from the adjacent endpoint. The second follows from
+\(|z-y|\ge |z|/2\). The same bounds hold with \(|h_0|\) in place
+of \(h_0\). These bounds and the integrable logarithmic singularity
+justify Fubini. Thus the potential
+\(V(x)=\int\log|x-z|\dd\zeta(z)\) has the representation
+\[
+ V(x)=
+ \begin{cases}
+  \displaystyle\int_{-R}^R b(y)G(x,y)\dd y+
+          \int_{-R}^R (e+v)(y)G(x,y)\dd y,& |x|<R,\\[4pt]
+  0,& |x|>R .
+ \end{cases}
+\]
+We must control the second integral without losing the gain in the
+first. We also need positivity of the new exterior density, since
+only a positive measure can be replaced by roots.
+\subsection{Estimates in the distance from an endpoint}
+The two estimates on \(e_j\) in Lemma~\ref{lem:cut} have distinct
+uses. An interval bound controls the logarithmic singularity near
+\(y=x\). A weighted tail bound controls the longer range part of the
+potential, where summing interval bounds separately would lose a
+power of the logarithm.
+
+Use inward distance \(0<u<2R\) from either tip, reflecting the
+argument as necessary. Write \(g=e+v\) in this coordinate and
+\(\cL_0(t)=\sqrt{1+\log(2+\cL(t))}\). For \(1\le t\le2R\) we have
+\begin{align}
+ \left|\int_I g(u)\dd u\right|
+ &\le C_K\left[1+\sqrt \ell\sqrt{\cL_0(t)^2+\log^+(2t/\ell)}\right],
+ \quad I\subset[0,2t]\cap[0,2R],\quad |I|=\ell,\label{eq:gint}\\
+ \left|\int_t^{2R}g(u)\frac{\dd u}{\sqrt u}\right|
+ &\le C_K \cL(t)^{3/4} .\label{eq:gtail}
+\end{align}
+The cell of \(j(k)\) corresponds, up to endpoints, to the inward
+interval \([k+K,k+K+1)\). On the \(K\) guard cells at either end,
+\(e=0\). The full window cells inside \(I\) form a consecutive
+index interval in \([0,2t]\cap[0,2n]\), and \(2R\le 8N\) eventually.
+For \eqref{eq:gint} apply \eqref{eq:interval} to these indices and
+\eqref{eq:surplus} to \(v\). The two cut cells cost \(O_K(1)\).
+If the number of full cells is \(h\le \ell\), use
+\(h\log(\ell/h)\le \ell/\e\) for \(h>0\). When \(\ell<1\) use boundedness.
+
+For \eqref{eq:gtail} integrate the bounded primitive of \(v\) from
+\eqref{eq:surplus} against the decreasing weight, at cost \(O_K(1)\).
+For each full window cell with \(k\ge1\),
+\[
+ \left|\int_{k+K}^{k+K+1}u^{-1/2}\dd u-k^{-1/2}\right|
+ \le (K+1)/(2k^{3/2}).
+\]
+This is summable against the bounded \(e_{j(k)}\). The first cell,
+partial endpoints and the change of cutoff by at most \(K+1\) terms
+cost \(O_K(1)\). Apply \eqref{eq:weighted} at \(t\) if \(t\le2n\),
+taking the discrete tail to be empty otherwise. Both ends obey these
+estimates.
+
+\Needspace{13\baselineskip}
+\subsection{Positivity and the interior gain}
+\Needspace{10\baselineskip}
+\begin{lemma}[Interior and exterior estimates]\label{lem:gain}
+There are \(c_1,c_2>0\) independent of \(K,H\) with the
+following property. For fixed \(K\ge2\), \(H\ge1\) and all
+\(N\ge N_0(a,K,H)\), the exterior density \(m+B_*(z)\) is positive
+on both rays and, for \(d=R-|x|\ge1\),
+\begin{equation}\label{eq:gain}
+ V(x)\ge\sqrt d\,\big[c_1 \cL(d)+c_2 H-C_K(1+\cL(d)^{3/4})\big].
+\end{equation}
+In particular, for \(H\) sufficiently large in terms of \(K\),
+there is a \(c_3>0\) independent of \(K,H\) such that, for all
+sufficiently large \(N\) at these fixed values,
+\begin{equation}\label{eq:K}
+           V(i)\ge c_3\sqrt K\log N\qquad(i\in S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textit{Exterior positivity.}
+At exterior distance \(t>0\), multiply the \(g\)-contribution to
+\(B_*\) by \(\pi\sqrt t\). It becomes
+\[
+ \int_0^{2R}\frac{g(u)}{\sqrt u}\,
+          \frac{u}{u+t}\sqrt{\frac{2R-u}{2R+t}}\dd u .
+\]
+Write \(\phi_t(u)\) for the multiplier of \(g(u)/\sqrt u\).
+Both factors are monotone with values in \([0,1]\), so its
+variation is at most two. Put \(U(s)=\int_s^{2R}g(u)\dd u/\sqrt u\).
+Integration by parts on \([1,2R]\) gives
+\(\phi_t(1)U(1)+\int_1^{2R} U\dd\phi_t\), of modulus at most
+\(3\sup_{1\le s\le 2R}|U(s)|\). Apply \eqref{eq:gtail} here and
+use boundedness of \(g\) below one.
+The absolute scaled error is at most
+\(C_K(1+\log N)^{3/4}\), uniformly in \(t\).
+For \(0<t\le\sqrt N\), every dyadic ring with
+\(N^{2/3}\le r\le N^{3/4}\) has \(u\asymp r\) for fixed \(K\)
+and large \(N\). Since \(u\ge t\) and \(u\le R\), both factors of the
+multiplier are bounded below by \(1/2\) for large \(N\).
+The scaled kernel there is at least \(c/\sqrt r\). Lemma~\ref{lem:cut}(a) supplies a fixed positive
+gain per ring from \(b\). Their number is bounded below by a positive
+multiple of \(\log N\). The gains dominate the error.
+For \(t>\sqrt N\) the unscaled error is
+\(O_K(N^{-1/4}(1+\log N)^{3/4})=o(1)\), whereas
+\(m\to2\alpha_*>0\) and \(b\ge0\). Thus \(m+B_*>0\)
+on both rays, including arbitrarily close to either tip.
+
+\stephead{The error inside the interval}
+For \(d=R-|x|\ge1\) let \(G_d(u)=G(R-d,R-u)\), using the nearer
+tip. We claim
+\begin{equation}\label{eq:local}
+ \left|\int_0^{2R}g(u)G_d(u)\dd u\right|
+                        \le C_K\sqrt d\, \cL(d)^{3/4}.
+\end{equation}
+The two ranges require different estimates. Near \(d\) we
+anchor the primitive at the singularity. Beyond \(2d\) we use
+the weighted tail in \eqref{eq:gtail}.
+
+For \(0\le u\le2d\), put \(P_d(u)=\int_d^u g(v)\dd v\). For
+\(0<\ell=|u-d|\le d\), \eqref{eq:gint} at scale \(d\) gives
+\[
+ |P_d(u)|\le C_K\sqrt\ell
+             \left(\cL_0(d)+\sqrt{\log(2d/\ell)}\right).
+\]
+For \(\ell\ge1\) the term \(1\) in \eqref{eq:gint} is absorbed by
+\(\sqrt\ell\). For \(\ell<1\), boundedness of \(g\) gives \(O(\ell)\).
+Set \(u=d\,s\). By \eqref{eq:kernelder}, for \(0<s<2\), \(s\ne1\),
+\[
+ \left|\frac{\dd}{\dd s}G_d(d\,s)\right|
+ =\frac{1}{|1-s|\sqrt{s}}\sqrt{\frac{2R-d}{2R-ds}}
+ \le\frac{\sqrt2}{|1-s|\sqrt{s(2-s)}} ,
+\]
+since \(d\le R\). At \(u=0\) the kernel vanishes and at \(2d\)
+it is bounded by an absolute constant, using its limiting value
+when \(d=R\). At \(d\) the product \(P_dG_d\) tends to zero
+on both sides. Integration by parts on the two pieces therefore
+bounds the near contribution by a constant times
+\[
+ C_K\sqrt d\,\cL_0(d)
+ \left(1+\int_0^2\frac{1+\sqrt{\log(2/|1-s|)}}
+                         {\sqrt{s(2-s)}\,\sqrt{|1-s|}}\dd s\right).
+\]
+The integral is finite at \(0,1,2\). The estimate is uniform
+even when the far range disappears at \(d=R\).
+
+For \(2d\le u<2R\) let
+\[
+ z=\sqrt{\frac{d(2R-u)}{u(2R-d)}}\le 1/\sqrt2 .
+\]
+The logarithmic formula for \(G\) gives \(G_d(u)=2\operatorname{artanh}z\).
+Consequently
+\[
+  \sqrt{u/d}\,G_d(u)
+  =2\sqrt{\frac{2R-u}{2R-d}}\int_0^1\frac{\dd t}{1-t^2z^2}.
+\]
+Both factors on the right decrease with \(u\). Their product,
+including the factor two, is at most four and tends to zero.
+Partial integration against the tail
+\(\int_u^{2R}g(v)v^{-1/2}\dd v\) in \eqref{eq:gtail} now bounds
+the far contribution by \(8 C_K\sqrt d\,\cL(d)^{3/4}\), including
+the boundary term. Since \(\cL_0(d)\le C\cL(d)^{3/4}\), the two
+ranges give \eqref{eq:local}.
+
+\stephead{The contribution of the drift \(b\)}
+Let \(c\) be a common lower coefficient for the two mass bounds in
+Lemma~\ref{lem:cut}(a). For a dyadic \(r\) with
+\[
+ r_0=4\max(d,\sqrt N)\le r\le N/8
+\]
+the cells of the ring satisfy \(r\le u\le9r/4<R\) once
+\(N\ge(K+1)^2\), since \(r\ge4K+4\). The argument
+of \(\operatorname{arsinh}\) in \eqref{eq:bal} is at least
+\(\sqrt{d/u}\), since \(2R-u,2R-d\ge R\) and \(u-d\le u\).
+Using \(\operatorname{arsinh}(v)\ge v/2\) on \([0,1]\) gives
+\(G_d(u)\ge\frac14\sqrt{d/r}\). This yields at least \(c/4\)
+per ring after division by \(\sqrt d\).
+
+For \(1\le d\le N\), the number of powers of two in this range is at least
+\[
+ \log_2(N/(8r_0))-1
+ =\min\{\log_2(N/d),\tfrac12\log_2 N\}-6
+ \ \ge\ \frac{\log(N/d)}{2\log 2}-6 .
+\]
+The lower bound with \(\log^+(N/d)\) holds also for \(d>N\) by
+nonnegativity. In particular the coefficient of \(\cL(d)\) is uniform
+in the guard width.
+
+The central cells are disjoint from the rings and satisfy \(|y|\le R/2\).
+There \(R^2-x^2\ge Rd\), \(R^2-y^2\ge3R^2/4\) and \(|x-y|\le2R\).
+As \(R\le3N\), the argument in \eqref{eq:bal} is at least
+\(\tfrac14\sqrt{d/N}\), whence \(G(x,y)\ge\tfrac18\sqrt{d/N}\).
+The central contribution is at least \(cH\sqrt d/8\). Combine this
+with \eqref{eq:local} and absorb the additive loss in the ring count,
+including the constant in \(\cL\), into \(C_K\). This proves \eqref{eq:gain} with
+\(c_1=c/(8\log 2)\) and \(c_2=c/8\) independently of \(K,H\).
+
+\stephead{The least gain on the selected sites}
+For fixed \(K\), choose \(H\ge1\) with
+\[
+ c_2 H\ge1+C_K+\frac{27C_K^4}{32c_1^3}.
+\]
+Indeed the last term is the maximum of \(C_K v^{3/4}-c_1 v/2\)
+over \(v\ge0\). The bracket in \eqref{eq:gain} is now at least
+\(c_1\cL(d)/2+1\) uniformly.
+At a selected site we have \(d\ge K+1/2\). If \(d\le\sqrt N\), then
+\(\cL(d)\ge(\log N)/2\). Otherwise \(\sqrt d>N^{1/4}\).
+In the latter case \(N^{1/4}\ge c_3\sqrt K\log N\) for sufficiently
+large \(N\) at fixed \(K\). Both estimates give \eqref{eq:K} with
+\(c_3=c_1/4\).
+\end{proof}
+
+\subsection{From a density to a trigonometric polynomial}
+We now replace the exterior density by double roots.
+Appendix~\ref{sec:formal} gives a second proof of the comparison
+needed at integer sites. The relevant
+error is the difference of the logarithms of the products. Its
+coefficient must be independent of the guard width \(K\), since
+we will use \(K\) to make the lower bound in \eqref{eq:K} larger
+than twice that error.
+
+\stephead{Rounding the mass}
+Let \(\mathcal T=N^7\) and \(J=[-\mathcal T/2,\mathcal T/2)\). The nonnegative density
+\(\sigma=m\dd z+\zeta\) from \eqref{eq:nu} and Lemma~\ref{lem:gain}
+restricted to \(J\) has mass
+\(m\mathcal T+O(N^2/\mathcal T)\) by \eqref{eq:density} and \(\zeta(\R)=0\).
+Keep the inner roots. On each of the two exterior segments of
+\(J\), add a constant density to bring the mass up to the least
+even integer no smaller than its present value. Write \(\tau\) for
+the added measure. Each segment has length at least \(\mathcal T/3\)
+for large \(N\), so \(0\le\dd\tau/\dd z\le6/\mathcal T\).
+This small change avoids a remainder concentrated at either end.
+
+Partition each exterior segment from the tip outwards into
+successive pieces of mass two for \(\sigma+\tau\). Put a double
+root at the median of each piece. The resulting root measure
+\(\lambda\) has even total mass \(m\mathcal T+O(1)\), since the
+inner count is even and \(\tau(J)<4\). For any absolutely
+continuous \(w\) on \(\overline J\),
+\begin{equation}\label{eq:prefix}
+ \left|\int_J w\dd(\lambda-\sigma-\tau)\right|
+                       \le\operatorname{TV}(w).
+\end{equation}
+Indeed each cell or piece of positive mass carries at most two
+units, moved to its median (the center for an inner cell). Empty
+cells contribute nothing. The cumulative mass of
+\(\lambda-\sigma-\tau\) has modulus at most one and returns to
+zero at every boundary. Integration by parts gives \eqref{eq:prefix}.
+
+List the roots with repetition as \(z_i\), and put
+\[
+ P_{\mathcal T}(x)=\pm\prod_i 2\sin(\pi(x-z_i)/\mathcal T),\qquad
+ q_{\mathcal T}(y)=\log|2\sin(\pi y/\mathcal T)|.
+\]
+Even cardinality gives period \(\mathcal T\) and frequency radius at most
+\(\lambda(J)/(2\mathcal T)\). Choose the sign positive on \(S\).
+Even inner gap counts, both end parities and exterior double roots
+give nonnegativity at every integer of \(J\), and hence on \(\Z\)
+since \(\mathcal T\) is integral.
+
+\stephead{Changing from the line to one period}
+The real logarithm and its periodic version differ by a constant
+and a smooth error away from the seam. Total mass zero will control
+the constant. Near the seam it is the small density of the remote
+tail that controls the extra singularity.
+
+The period mean of \(q_{\mathcal T}\) is zero by the circle mean formula.
+We first compare the continuous potentials, uniformly for \(x\in J\),
+\begin{equation}\label{eq:period}
+ \int_J q_{\mathcal T}(x-z)\dd\zeta(z)
+       = V(x)+O\left(\frac{N^2(1+\log \mathcal T)}{\mathcal T}\right).
+\end{equation}
+The omitted real logarithm outside \(J\) costs the stated bound
+by \eqref{eq:density}. Indeed with \(z=\mathcal T w\), \(|x/\mathcal T|\le1/2\),
+the translated log singularity is uniformly integrable near
+\(|w|=1/2\), and the tail has weight \(|w|^{-2}\).
+On \(J\) subtract \(\log(2\pi/\mathcal T)\zeta(J)\), of size
+\(O(N^2\log \mathcal T/\mathcal T)\). The remaining correction to the logarithm is
+\(F((x-z)/\mathcal T)\), \(F(u)=\log|\sinc u|\). Subtract \(F(x/\mathcal T)\)
+using \(|\zeta(J)|=O(N^2/\mathcal T)\). For \(|z|\le \mathcal T/4\) use smoothness
+on \([-3/4,3/4]\) and
+\[
+              \int_{|z|\le \mathcal T/4}|z|\dd|\zeta|(z)\le C N^2(1+\log \mathcal T)
+\]
+from \eqref{eq:density}. On the rest of \(J\) the density is
+\(O(N^2/\mathcal T^2)\), whence
+\[
+ \int_{J\cap\{|z|>\mathcal T/4\}} |F((x-z)/\mathcal T)|\dd|\zeta|(z)
+       \le \frac{C N^2}{\mathcal T}\|F\|_{L^1[-1,1]} .
+\]
+The endpoint singularities are logarithmic. This proves
+\eqref{eq:period} uniformly up to the seam.
+
+\stephead{Cost of rounding the logarithmic potential}
+Truncate \(q_{\mathcal T}\) from below at \(q_{\mathcal T}(1/N)\)
+and call the result \(\widetilde q_{\mathcal T}\). The sine chord
+bound and \(\mathcal T=N^7\) place its minimum above
+\(\log 4-8\log N\). Its maximum is \(\log 2\). Over a period
+the variation is twice the oscillation, hence at most \(16\log N\). Apply \eqref{eq:prefix} with
+\(w(z)=\widetilde q_{\mathcal T}(x-z)\). The extra density costs
+only a bounded amount, uniformly in \(x\), since
+\[
+ \int_J |w|\dd\tau\le
+  6\int_{-1/2}^{1/2}\bigl|\log|2\sin(\pi u)|\bigr|\dd u<\infty .
+\]
+Here truncation raises only negative values, leaving them negative
+for large \(N\).
+
+For \(\sigma\), a circular arc of radius \(s\le1\) has mass at
+most \(C(s+\sqrt{Ns})\) by \eqref{eq:density} and the bounded inner
+density. Since \(|q_{\mathcal T}'(s)|\le1/s\) near zero, truncation
+costs at most
+\[
+ C\int_0^{1/N}(s+\sqrt{Ns})\,\frac{\dd s}{s}=O(1).
+\]
+For \(\lambda\), truncation gives an upper bound everywhere and
+is exact at \(i\in S\), whose circular distance from every root
+is at least one. The constant density has zero integral against
+the untruncated kernel. Hence \eqref{eq:K} and \eqref{eq:period}
+give, with the absolute coefficient \(C_4=16\),
+\begin{align}
+ \log P_{\mathcal T}(i)&\ge (c_3\sqrt K-C_4)\log N-O(1) &&(i\in S),\label{eq:innerP}\\
+ \log|P_{\mathcal T}(x)|&\le C_4\log N+O(1) &&(R<|x|\le \mathcal T/2).\label{eq:outerP}
+\end{align}
+The log modulus globally is bounded above by \(O(N+\log N)\).
+Indeed \(|h_0|\le2\) and
+\(G(x,y)\le\log(1+2R/|x-y|)\) bound \(V\) from above by \(O(N)\)
+in the interior. At the tips use continuity, or take one-sided
+limits of the bound for the trigonometric product. We use \(\log 0=-\infty\).
+
+\subsection{Localization with strict Fourier support}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:mask}]
+We have separated \(S\) from the exterior in one period. The
+next factor suppresses every other period at a cost of only
+\(N^2/\mathcal T\) in Fourier radius, well within the margin \(1/(2N)\).
+Take a nonnegative Schwartz function \(\Phi\) of Fourier radius
+at most one, bounded below by a positive constant on \([-1,1]\), by dilating a squared
+bandlimited bump nonzero at zero. Define
+\begin{equation}\label{eq:test}
+           F_S(x)=P_{\mathcal T}(x)\sinc(x/\mathcal T)^{2N^2}\Phi(x/\mathcal T).
+\end{equation}
+The function in \eqref{eq:test} is real and Schwartz. Its Fourier radius is at most
+\[
+       \alpha_*-\frac1{2N}+O(1/\mathcal T)+N^2/\mathcal T+1/\mathcal T<\alpha_* .
+\]
+The negative term comes from choosing \(m=2\alpha_*-1/N\).
+Write \(m_\Phi=\min_{[-1,1]}\Phi>0\) and
+\(M_\Phi=\sup_x(1+|x|)^6\Phi(x)<\infty\).
+On \(W_n\), the powered sinc is \(1+o(1)\) uniformly since
+\(N^2(n/\mathcal T)^2=o(1)\). By \eqref{eq:innerP} there is a
+constant \(c_\Phi>0\), independent of the pattern and \(N\) for
+fixed \(K,H,\Phi\), such that
+\[
+ \min_{i\in S}F_S(i)\ge c_\Phi N^{c_3\sqrt K-C_4}.
+\]
+The guard sites \(n<|j|<R\) are roots. For \(R<|j|\le \mathcal T/2\),
+\eqref{eq:outerP} bounds the ratio in \eqref{eq:tail} by
+\[
+  C_\Phi N^{2C_4-c_3\sqrt K}(1+|j|/\mathcal T)^{-6}
+\]
+with another such constant.
+For \(|j|\ge \mathcal T/2\), use \(|\sinc(j/\mathcal T)|\le2/\pi\) and the global
+log bound. Once \(c_3\sqrt K>C_4\), the ratio is bounded there by
+\[
+ \frac{M_\Phi}{c_\Phi}
+ \exp\bigl(O(N+\log N)-2N^2\log(\pi/2)\bigr)(1+|j|/\mathcal T)^{-6}.
+\]
+Choose \(K\) with \(c_3\sqrt K>2C_4+43\), then choose \(H\)
+as above and finally take \(N\) sufficiently large for these fixed
+constants. In the first estimate the
+extra factor \(N^{-3}\) absorbs the fixed prefactor. The last estimate decays
+faster than any power after removing the common weight. This proves
+\eqref{eq:tail}. Take \(\cG_n\) to consist of all nonempty
+patterns admitting the decomposition of Lemma~\ref{lem:cut}.
+They are finite families and their union probability is at least
+\(p(H)>0\). This proves Proposition~\ref{prop:mask}, completing
+Theorem~\ref{th:C}. Only a test was constructed by periodization.
+The competing field on the infinite grid was never periodized.
+\end{proof}
+
+\subsection{Stability at the threshold}
+How much coincidence can persist as the parameters approach the
+threshold from below? Even if the laws vary with the parameters and
+only finitely many orders are matched at each step, the answer tends
+to zero as the number of orders grows. In fact the entire count law
+on a fixed finite block stabilizes.
+
+\begin{corollary}[Uniform local stability of the counts]\label{cor:stability}
+Let positive spacings and bandwidths satisfy
+\((a_s,B_s)\to(a,B)\), where \(a,B>0\), \(a(1+B)\le1\)
+and \(aB\ge h(a)\). Let the positive integers \(r_s\) tend to infinity.
+For each \(s\) let a law \(Q_s\) of the form \eqref{eq:model} at
+spacing \(a_s\) satisfy \eqref{P} at bandwidth \(B_s\) for orders
+\(1,\ldots,r_s\). Assume at each step that the grid is specified,
+the offset is independent, or the process is stationary.
+For every fixed finite \(J\subset\Z\), the distributions of
+\((N_{k+j})_{j\in J}\) under \(Q_s\) converge in total variation
+to the \(J\)-marginal of \(\pa\), uniformly in \(k\in\Z\).
+For any fixed polynomial in these counts, its expectation is finite
+for all sufficiently large \(s\), simultaneously for all translates,
+and converges uniformly in \(k\) to the corresponding expectation under \(\pa\). In particular,
+\[
+               \sup_{k\in\Z}\E_{Q_s}(N_k)_2\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+\textit{Alignment and recentering.}
+Fix any sequence of indices \(k_s\). Remove the specified offset
+by translation. For either random-offset hypothesis, apply
+Lemma~\ref{lem:align} separately at each order \(r\le\lfloor r_s/2\rfloor\).
+In all three cases the process
+\[
+                   \sum_{j\in\Z}N_{k_s+j}\delta_{a_s j}
+\]
+satisfies \eqref{P} through order \(\lfloor r_s/2\rfloor\), since
+translation by a lattice vector preserves the test class and the
+reference functional. This step uses no limit of the offset laws.
+
+\stephead{Compactness of the recentered counts}
+Choose one majorant \(f\) in \eqref{eq:mom} of radius \(<B/2\).
+Eventually \(a_s<1\) and \(B_s>B/2\). Every possible position of
+site \(i\) lies in the deterministic unit interval starting at
+\(a_s i\), whatever the offset. Thus \eqref{eq:mom} for the
+original process gives, for each integer \(q\ge1\),
+\[
+            \sup_{s\ge s(q)}\sup_{j\in\Z}
+                     \E_{Q_s} N_{k_s+j}^{\,q}<\infty
+\]
+by expanding in falling factorials, once also \(r_s\ge q\).
+The first moments give tightness on the product of discrete count
+spaces. Indeed enumerate the sites and choose a finite bound at the
+\(j\)-th site with failure probability at most \(\epsilon 2^{-j}\),
+\(j\ge1\). The product of these finite sets is compact.
+
+\stephead{Identification of any subsequential limit}
+Fix a weakly convergent subsequence and an admissible test \(F\)
+of order \(r\) at \(B\). Compact containment makes \(F\) admissible
+eventually. In the factorial sum a tuple of indices \(i_1,\ldots,i_r\)
+has expected weight bounded by a product of order-\(r\) moment
+bounds by H\"older, even for repeated indices. Moreover
+\[
+ |F(a_s i_1,\ldots,a_s i_r)|
+       \le C_{F,a}\prod_{\ell=1}^r(1+|i_\ell|)^{-2}
+\]
+once \(a_s\ge a/2\). This gives uniformly summable tails. On any
+fixed finite set of indices the sum is a polynomial of degree at
+most \(r\) with converging coefficients. Once \(r_s\ge2r\), we have both the aligned identity at order \(r\)
+and moment bounds through \(2r\), which give uniform integrability. All fixed moment bounds pass to the
+limit by truncation. The limit therefore satisfies \eqref{P}
+at spacing \(a\) and bandwidth \(B\). By Theorem~\ref{th:C}(i)
+its count law is \(\pa\).
+
+On the countable state space of a finite block, convergence of atom
+probabilities to a probability law implies total variation convergence
+by restriction to finite sets of arbitrarily large limiting mass.
+The moment bounds also give convergence of every fixed polynomial
+expectation. Since the limit is the same on every subsequence and
+for every choice of \(k_s\), both conclusions are uniform in the
+translation. Finally \((N_k)_2\) vanishes under \(\pa\).
+\end{proof}
+
+Fix \(0<a<1\). For \(0<B\le(1-a)/a\), let \(m_a(B)\) be the
+supremum of \(\E(N_0)_2\) over all mimics on \(a\Z\).
+Allowing an independent offset gives the same supremum by
+Lemma~\ref{lem:align} and translation of tests. For stationary
+processes the supremum is at most \(m_a(B)\). Theorem~\ref{th:B}
+and the corollary applied to near maximizers give
+\[
+  m_a(B)>0\quad(0<B<h(a)/a),\qquad
+  \lim_{B\uparrow h(a)/a} m_a(B)=0 .
+\]
+The stationary supremum is also positive below threshold by
+Theorem~\ref{th:B}, and tends to zero by the same upper bound.
+At the threshold, any prescribed positive tolerance can be enforced
+at every site by matching sufficiently many orders. Otherwise one
+could take \(r_s=s\) at fixed parameters and contradict the corollary.
+Each order still uses every admissible test. The argument gives
+neither a rate nor a finite order forcing exact simplicity.
+
+\Needspace{13\baselineskip}
+\section{Limits of the classification}\label{sec:limits}
+Two distinctions are important here. The uniformity of the offset
+does not by itself give the independence used in
+Lemma~\ref{lem:align}. Also, agreement on a coordinate box and
+agreement on the frequency class of the earlier half-lattice
+problem have different implications for stationarity.
+\subsection{Uniform offset and exact intensity do not imply uniqueness}
+\begin{prop}\label{prop:phase}
+For every \(a(1+B)\le1\) there are distinct simple common-grid
+mimics with uniform offset, Lebesgue first moment measure and
+\(\E[N_i\mid\Theta]=a\) at every site. One law is the uniform suspension
+of \(\pa\). The other can be chosen with count marginal different from
+\(\pa\), with dependent offset and counts, and without invariance
+even under translation by \(a\).
+\end{prop}
+\begin{proof}
+Start with the product of \(\pa\) and the uniform physical offset
+\(\theta=a\Theta\in[0,a)\). Expectations in the proof refer to this
+product law unless indicated otherwise. We perturb the law by coupling
+a local function of the counts to a high frequency function of the
+offset. Two cancellations are needed. The local function will preserve
+the one-site means at each fixed offset, and the high frequencies
+will disappear from every test in \eqref{P} after integration over
+the offset.
+
+\stephead{A function of three sites}
+Put \(I=\{0,1,2\}\), \(K=K_a\), \(K_S=K[S,S]\) and
+\(N_S=\prod_{j\in S}N_j\), with \(N_\varnothing=1\).
+We claim that there is a nonconstant real function \(\mathsf L\) of these
+three bits such that
+\[
+               \E \mathsf L=0,\qquad \E(\mathsf L N_i)=0\quad(i\in\Z).
+\]
+For \(\mathsf L=\sum_{S\subseteq I}c_S N_S\) put
+\[
+        A=\sum_{\varnothing\ne S\subseteq I}c_S
+            \operatorname{emb}_I(\adj K_S).
+\]
+The embedding fills the rows and columns outside \(S\) with zeros
+in a matrix indexed by \(I\). Impose \(\E \mathsf L=0\) and \(A=0\).
+Since \(A\) is real symmetric, these are at most seven homogeneous
+linear equations in eight coefficients. A nonzero solution gives
+a nonconstant \(\mathsf L\), by the monomial basis on the binary cube, full
+support of \(\pa\) and the equation \(\E \mathsf L=0\).
+
+To see why these few equations suffice, write \(v_i=K[I,i]\).
+For a nonempty \(S\), the expansion
+\[
+ \det\begin{pmatrix} K_S & K[S,i]\\ K[i,S] & a\end{pmatrix}
+ = a\det K_S-K[i,S](\adj K_S)K[S,i]
+\]
+also applies when \(i\in S\). Multiply by \(c_S\), sum over \(S\),
+and include the constant monomial, whose contribution is \(a c_\varnothing\).
+We obtain
+\begin{equation}\label{eq:anchor}
+ \E(\mathsf L N_i)=a\E \mathsf L-v_i^{\mathsf T} A v_i+
+ \begin{cases}
+   (K[I,I]A)_{ii},&i\in I,\\
+   0,&i\notin I.
+ \end{cases}
+\end{equation}
+Indeed, for \(i\notin S\) the bordered determinant is
+\(\E(N_SN_i)\). For \(i\in S\) the determinant vanishes because
+a row repeats, whereas \(N_SN_i=N_S\). The missing term is then
+\(\det K_S\). The identity \(K_S\adj K_S=(\det K_S)\operatorname{Id}_S\)
+shows that the last term of \eqref{eq:anchor} restores exactly
+\(\sum_{S\ni i}c_S\det K_S\). This proves the claim for every site,
+including the three sites of \(I\).
+
+\stephead{Coupling the function to the offset}
+Let \(\mathsf L_j\) use the same polynomial on \(j+I\). Choose a real
+Schwartz function \(\phi\) with
+\[
+ \phi(aj)=\one_{\{j=0\}},\qquad
+ \supp\widehat\phi\ \cap[-3(1+B),3(1+B)]=\varnothing .
+\]
+Take \(\phi(x)=\sinc(x/a)\psi(x)\cos(2\pi\omega x)\), with
+\(\psi\) real Schwartz of radius \(R_\psi\), \(\psi(0)=1\), and
+\(\omega>3(1+B)+1/(2a)+R_\psi\). The sinc factor has bounded
+derivatives of every order. Tilt the product law by the density
+\[
+ 1+\varepsilon Z_\phi,\qquad Z_\phi=\sum_{j\in\Z}\phi'(\theta+aj)\mathsf L_j .
+\]
+Uniform Schwartz summability bounds \(Z_\phi\). By translation
+invariance of \(\pa\), the claim about \(\mathsf L\) gives
+\(\E[Z_\phi\mid\theta]=\E[Z_\phi N_i\mid\theta]=0\) for every \(i\).
+Thus for small nonzero \(\varepsilon\) the density is strictly
+positive, integrates to one and preserves both the phase distribution
+and the conditional one-site means. Integrating those means over
+a cell gives Lebesgue intensity.
+Under the original law,
+\[
+                 \E[Z_\phi\mid N]=(\mathsf L_{-1}-\mathsf L_0)/a
+\]
+by integrating the derivative on each cell. The difference is
+nonzero in \(L^2\), since otherwise \(\mathsf L_0\) would be shift invariant
+and constant by mixing. Writing \(\E_\varepsilon\) for expectation under the tilted law
+therefore gives
+\[
+ \E_\varepsilon[\mathsf L_{-1}-\mathsf L_0]
+    =\frac{\varepsilon}{a}\,\E[(\mathsf L_{-1}-\mathsf L_0)^2]\ne0 .
+\]
+Translation by one lattice step would force the left side to be zero. The nonempty sample determines its phase, so this
+also distinguishes the physical laws and the count marginals differ.
+To see dependence directly, the conditional probability of each
+cylinder event varies continuously with \(\theta\) on \([0,a]\),
+by uniform summability. Independence would make each of these
+probabilities constant. At \(a\) the conditional law is the one-step
+shift of the law at zero by reindexing the series. Constancy would
+therefore give a shift-invariant count law, a contradiction.
+
+\stephead{Cancellation at every order}
+It remains to show \(\E[Z_\phi X^{[r]}(F)]=0\) for every admissible \(F\).
+Expand \(\mathsf L_j\) into
+monomials with \(s=|S|\) anchors. For a test of order \(r\) prescribe
+which \(\ell\) coordinates hit anchors and their injection into \(S\).
+Let \(k=r-\ell\), \(y=\theta+aj\), \(u=(y+ai)_{i\in S}\), and
+\(F_A(u,x)\) be \(F\) with the prescribed substitutions and \(k\)
+free arguments \(x\). The inclusion weight is
+\(a^{s+k}D_{s+k}(u,x)\), taking \(D_0=1\). Repetition among the free
+sites or an additional hit on an anchor gives determinant zero.
+Summation over \(j\) and integration over \(\theta\) combine to
+give \(\dd y/a\). The free positions range independently over
+\(y+a\Z\), because the determinant already enforces distinctness.
+Each free coordinate has Fourier radius strictly below
+\(B+1\le1/a\) in the product with the determinant, so Poisson
+summation on \(y+a\Z\) gives the contribution, apart from its coefficient,
+\[
+ a^{s-1}\int_{\R^k}\int_{\R}
+         \phi'(y)F_A(u,x)D_{s+k}(u,x)\dd y\dd x .
+\]
+If \(s=0\) the only \(y\)-dependence now lies in \(\phi'\),
+whose integral is zero. For \(s>0\) and fixed \(x\) the last two factors have \(y\)-radius at most
+\(\ell B+s\le3(1+B)\) by Fourier inversion.
+Each substituted coordinate of the test costs at most \(B\).
+In a determinant permutation the only factors depending on \(y\)
+join an anchor and a free coordinate. At most \(2\min(s,k)\)
+entries do so, each with radius \(1/2\) by the interval representation
+of sinc. Both factors of the product are Fourier transforms of finite
+measures, also if \(\ell=0\). Thus the inner integral is zero.
+For any fixed overlap pattern, the integrand in absolute value is
+bounded by \(C_r|\phi'(y)|\prod_{i=1}^k(1+|x_i|)^{-2}\), using
+\(D_{s+k}\le1\). Each envelope has a uniformly bounded sum on
+\(y+a\Z\) as well as a finite integral. The overlap list is finite,
+so this also justifies all interchanges before Poisson summation.
+This proves \(\E[Z_\phi X^{[r]}(F)]=0\) for the original law.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\stephead{Uniqueness and simplicity}
+The preceding example changes the count law while keeping
+every site simple. Simplicity itself is easier to detect when
+the band is wide enough.
+For \(aB>1/2\), every common-grid mimic is simple, whatever
+the dependence between offset and counts. Choose real
+bandlimited Schwartz functions
+\(\chi,\psi\) of radii less than \((B-1/(2a))/3\) with
+\(\chi(0)=1\), \(\psi\ge0\), \(\psi(0)>0\), and test
+\[
+       F_t(x,y)=\psi(x-t)\sinc((x-y)/a)\chi(x-y).
+\]
+The frequency in \(y\) has radius at most \(1/(2a)\) plus the
+radius of \(\chi\), and that in \(x\) costs at most the additional
+radius of \(\psi\). Only coincident sites contribute on any common
+grid. By Theorem~\ref{th:A}, existence of the mimic puts us in the
+sampling range, so the binary sampled law gives expectation zero. Thus
+\(\E\sum_j\psi(a(j+\Theta)-t)(N_j)_2=0\) for every \(t\).
+Integrating in \(t\) and using nonnegativity proves the assertion.
+
+At \(aB=1/2\) this test has no room for its two cutoffs. We do not use this argument to draw any conclusion at that endpoint
+for a dependent offset without stationarity. Below Nyquist, in the sampling range
+with \(B>0\) and
+\[
+                        h(a)\le aB<1/2 ,
+\]
+can a nonstationary mimic with dependent offset have
+\(\E[(N_0)_2]>0\)? The case \(B=1\), \(a=a_c(1)\) already poses
+this question. It suffices to ask about the origin, since translation
+by any integer multiple of \(a\) preserves \eqref{P}. We leave open
+both the case \(0<\sum_j\E[(N_j)_2]<\infty\) and the problem with
+no restriction on that sum.
+
+\subsection{The half-lattice test class of Lagarias and Rodgers}
+Let \(\mathcal K_r\) be the Schwartz class whose Fourier
+support is contained in
+\[
+ \{\xi:\textstyle\sum_i\xi_i\ne0\}
+ \ \cup\ \{\xi:\textstyle\sum_i|\xi_i|<2\}
+\]
+as in \cite[Theorems 2.4, 4.7 and \S6]{LR20}. For a stationary law
+the Fourier transform of each tempered factorial measure is a delta
+in the sum variable times a distribution in the remaining coordinates.
+Indeed the measure in a common anchor and the displacements has
+Lebesgue measure as the translation-invariant anchor factor. Thus only
+the trace of a test on \(\sum_i\xi_i=0\) matters. There
+\(2\max_i|\xi_i|\le\sum_i|\xi_i|\), with equality for \(r\le3\).
+At \(B=1\) a stationary box mimic therefore satisfies every
+\(\mathcal K_r\) identity. For compact Fourier support cut off smoothly
+inside the box near the allowed trace. For general support first use
+large smooth compact cutoffs and pass in Schwartz space. The fourth
+order example in Section~\ref{sec:intro} explains why this argument
+does not give the converse.
+
+\Needspace{9\baselineskip}
+\begin{prop}[Stationarity from the half-lattice tests]\label{prop:K}
+For locally finite counting measures on \(\R\), equality of factorial
+expectations with sine on every \(\mathcal K_r\) forces stationarity
+of the law.
+\end{prop}
+\begin{proof}
+For a bounded interval \(I\) centered at \(x_0\), choose a nonnegative
+Schwartz function \(g\ge1\) on \(I-x_0\) with Fourier radius
+strictly below one. For every translate \(I+t\), put
+\(g_r(x)=g((x-x_0-t)/r)\), using the order \(r\) as the dilation factor. Its tensor power has total absolute
+frequency below one. It gives
+\[
+                  \E(X(I+t))_r\le (r\|g\|_1)^r .
+\]
+Thus factorial measures are tempered by the unit-box argument of
+Section~\ref{sec:prelim}. Also \(\E(1+z)^{X(I+t)}<\infty\) for
+\(0<z<1/(\e\|g\|_1)\) by the factorial expansion and
+\(r!\ge(r/\e)^r\).
+
+Testing off the sum hyperplane shows that each Fourier transformed
+factorial measure is supported there, since the sine measure is
+translation invariant. For any Schwartz \(F\), its factorial
+expectation on \(F(\cdot-t\one)\) is a bounded continuous function
+of \(t\) by the translated box bounds. Its distributional Fourier
+transform in \(t\) is supported at zero. Indeed integration against
+a Schwartz function with transform compactly supported away from
+zero multiplies the joint transform by a factor vanishing near
+the hyperplane. Large compact cutoffs justify the same statement
+for noncompact joint support. A distribution supported at one
+point is a finite sum of derivatives of a delta, so the translated
+expectation is a bounded polynomial, hence constant.
+
+Invariance on smooth compactly supported tests identifies the locally
+finite factorial measures with their translates, by uniqueness of
+Radon measures. Evaluating these measures on products of disjoint
+bounded Borel sets, each set repeated as many times as its desired
+order, gives all joint falling factorial moments. Thus these moments
+are invariant under common shifts. The exponential moment
+on a containing interval makes their joint probability generating
+function analytic near the point with all coordinates one. Its
+derivatives there determine the joint law. These laws determine
+the counting measure.
+\end{proof}
+By Proposition~\ref{prop:K}, the nonstationary law of
+Proposition~\ref{prop:phase} cannot satisfy all the half-lattice tests. Our uniqueness
+proof uses the full coordinate box at every order.
+Whether the smaller trace in \cite[\S6]{LR20} suffices to determine
+the sampled law on the half-lattice is a separate question.
+\clearpage
+\appendix
+\section{Certified bounds for the two examples}\label{sec:certificate}
+Let \(V_j=\det(I-K_a[\{1,\ldots,j\},\{1,\ldots,j\}])\)
+be the probability of \(j\) consecutive vacancies. By \eqref{eq:vac},
+the even and odd partial sums bound \(h(a)\) from below and
+above. Equivalently one can use second differences of \(V_j\) as
+in the gap calculation of \cite[Theorem B.1]{LR20}. There the
+second difference is multiplied by \(2\) to condition on occupation
+at spacing \(1/2\). Here \(\rho(a)\) counts gaps per site.
+These enclosures serve only to locate the examples.
+
+For \(f(a)=2a+\rho(a)-1\) a rational enclosure is
+\[
+ \begin{aligned}
+ 10^{24} f(0.3999384135154356)&\in[-91032063,-91032062],\\
+ 10^{24} f(0.3999384135154357)&\in[159524343,159524344].
+ \end{aligned}
+\]
+Also \(B_{\rm crit}(1/3)=h(1/3)/(1/3)\) satisfies
+\[
+           1.2499783033847945<B_{\rm crit}(1/3)<1.2499783033847946 .
+\]
+Thus the examples at \(1\) and \(5/4\) are on opposite sides.
+
+\stephead{Entrywise approximation}
+The file \texttt{vacancy.py} at the top level of the accompanying
+source archive uses the following
+rational bounds. Set \(n=22\) and \(u=10^{-38}\).
+Approximate \(\pi=16\arctan(1/5)-4\arctan(1/239)\) by 42 terms
+of each alternating series, rounding to the nearest \(10^{-55}\).
+The identity follows by tangent addition and the quadrant.
+The two first omitted terms with their multipliers and rounding
+give error below \(10^{-54}\). For \(1\le d<n\) reduce \(ad\) by
+the nearest integer \(k\) and evaluate the sine at
+\((ad-k)\pi\) by its degree-61 Taylor polynomial. Multiply by
+\((-1)^k\) to recover the original sign. The reduced argument has
+absolute value below two and \(2^{63}/63!<10^{-54}\).
+The sine Lipschitz estimate and \(\pi>3\) therefore give error
+below \(10^{-52}\) in \(-\sin(\pi ad)/(\pi d)\) before rounding
+to the nearest \(u\). Use diagonal \(1-a\) exactly. Each entry
+error is below \(u\).
+
+\stephead{Determinants and the alternating bounds}
+Let \(\widetilde V_j\) be the leading determinants of the resulting
+rational Toeplitz matrix. Every original row has norm at most one
+by the complementary projection. Telescoping rows and Hadamard's
+inequality give
+\[
+       |V_j-\widetilde V_j|\le\delta,\qquad
+       \delta=n(nu)(1+nu)^{n-1}\quad(0\le j\le n).
+\]
+The script uses exact Schur complements. For entries \(r_d\) it
+checks the normal equations \(R_j c=(r_1,\ldots,r_j)^{\mathsf T}\),
+\(R_j=(r_{|i-k|})_{1\le i,k\le j}\), and multiplies the previous
+determinant by \(r_0-\sum_i c_i r_i\). Reversal of the preceding
+coordinates puts the bordering column in this order. As a second check, the script clears a common denominator
+and recomputes every leading minor by fraction-free elimination,
+checking divisibility at each step. Write
+\(\widetilde S_k=\sum_{j=1}^k(-1)^{j-1}\widetilde V_j\).
+The vacancy events are nested and \(V_j\le(1-a)^j\) by Hadamard.
+Thus the alternating series in \eqref{eq:vac} gives
+\[
+ \widetilde S_{22}-22\delta\le h(a)\le\widetilde S_{21}+21\delta .
+\]
+Using \(f(a)=2(a-h(a))\) and rounding outwards gives the stated
+bounds.
+
+\clearpage
+\section{Correspondence with the formal proofs}\label{sec:formal}
+The Lean 4 development accompanying this version proves Theorems~\ref{th:A},
+\ref{th:B} and~\ref{th:C} under the hypotheses stated here. The combined
+statement is \texttt{Mimics.classification\_101}. We give the mathematical
+details of two alternative arguments below. The correspondence table
+in the accompanying archive identifies the individual statements.
+
+\stephead{Centers and rings}
+The finite construction also works at spacing \(256\) by counting
+pairs of neighboring candidates. To match the centered convention in
+Lemma~\ref{lem:supply}, put \(q=\lfloor(N-2)/128\rfloor\) and \(N'=128q+2\).
+In coordinates starting at \(-2N'\), centers at \(4+256i\)
+give precisely \(256\Z\cap[-2N+4,2N-4]\). The discarded border
+has at most \(508\) sites. An interval of length \(\ell\ge4096\)
+retains at least \(\ell/2\) sites, so both the supply constant and
+the exponential rate can be halved. The origin on the cycle is arbitrary.
+
+The cut construction supplies the lower mass bound at every integer
+radius in range. For Lemma~\ref{lem:gain} and the subsequent proof of
+Theorem~\ref{th:C}, one may use only the dyadic radii of
+Lemma~\ref{lem:cut}. The first one used is the least power of two
+at least \(4\max(d,\sqrt N)\). It is below \(8\max(d,\sqrt N)\).
+If there are \(k\) admissible radii up to \(N/8\), the next one exceeds
+\(N/8\), hence \(\cL(d)\le13+2k\). The formal proof bounds the ring and
+central contributions separately and averages the two lower bounds.
+It obtains \(c_1=c_2=c/16\) in \eqref{eq:gain} and \(c_3=c/64\) in
+\eqref{eq:K}. These choices retain independence from \(K,H\).
+
+\stephead{A comparison at the observation sites}
+The variation estimate in Section~\ref{sec:mask} is checked also in its
+original normalization. On one half-period the truncated logarithm
+is monotone with oscillation at most \(8\log N\). Reflection and a
+change of cut give the same total bound \(16\log N\) on every full
+period. Applying \eqref{eq:prefix} on the three consecutive segments
+gives this bound for displacement against \(\sigma+\tau\), for every
+real observation point. Removing \(\tau\) is a separate operation.
+
+For the test itself only integer observations enter the inequalities.
+Here is a direct comparison that avoids \eqref{eq:period}. Put
+\(T=\mathcal T=N^7\) and write \(\dd\zeta=Z(z)\dd z\). Define
+\[
+ L(u)=\log\max\{(8N)^{-1},(T/\pi)|\sin(\pi u/T)|\},\qquad
+ D_s(u)=\log^+(s/|u|).
+\]
+Values of \(D_s\) at the origin do not affect the integrals.
+For \(j\in\Z\), \(|j|\le T/2\), subtract
+\(\log\sinc(j/T)\) from \(\one_J(z)L(j-z)-\log|j-z|\).
+Denote the result by \(E_j(z)\).
+For \(N\ge16\), \(K<N\), the following majorant holds almost everywhere,
+with \(u=j-z\),
+\[
+ |Z(z) E_j(z)|\le
+ \frac{16}{N}|Z(z)|+16N D_{1/(2N)}(u)
+ +2880N^2\log N\,\frac{\one_{\{|z|>N^4\}}}{|z|^{3/2}}+144D_1(u).
+\]
+The integral of the constant subtracted above vanishes since
+\(\zeta(\R)=0\). On \(|z|\le N^4\), the sinc factor stays above \(1/4\), and its
+logarithm changes by at most \(16/N\) by the Lipschitz bound for sinc.
+Clipping adds at most \(D_{1/(2N)}(u)\). On its support the half-integer
+tips are at distance at least \(1/2-1/(2N)\) from \(z\), giving
+\(|Z(z)|\le16N\).
+
+\clearpage
+On the complement, \(|L|\le7\log N\), \(|\log\sinc(j/T)|\le1\)
+and \(|u|\le T/2+|z|\). Using \(\log^+|u|\le\log T+\log(1+|z|)\)
+and \(\log(1+|z|)\le2\sqrt{|z|}\) gives
+\(|E_j(z)|\le20\log N\sqrt{|z|}+D_1(u)\). Use
+\(|Z(z)|\le144N^2/|z|^2\) there. Since \(\int D_s=2s\),
+\(\int |Z|\le24N\), and \(\int_{|z|>N^4}|z|^{-3/2}\dd z=4/N^2\),
+the integrated error is at most \(12300\log N\).
+
+The bound \(|L|\le7\log N\) on at most four monotone pieces costs
+\(56\log N\) in variation. The extra mass below four costs another
+\(28\log N\). Thus with \(U(j)=\int L(j-z)\dd\lambda(z)-m\int_J L\),
+\[
+                  |U(j)-V(j)|\le12384\log N .
+\]
+At selected sites clipping is inactive. Elsewhere \(U\) bounds the
+log modulus from above, up to the same additive normalization at
+every site. Choose \(K\) and then \(H\) to obtain \(25000\log N\)
+in \eqref{eq:K}. The selected lower bound is \(12616\log N\);
+the exterior upper bound is \(12384\log N\). The central-period
+ratio is at most \(N^{-232}\), including the zero guard values.
+Globally the ratio is at most \(\exp(24N)\) by the interior bound
+and periodicity. The powered sinc absorbs this factor outside the
+central period. With \(|\lambda(J)-mT|\le5\) and the last bump chosen
+of radius \(1/100\), the excess width is bounded by
+\((5/2+N^2+1/100)/T<1/(2N)\).
+This yields \eqref{eq:tail} and strict support for the Schwartz test.
+The uniform untruncated comparison \eqref{eq:period} remains a
+separate analytic estimate in the text.
+
+\stephead{The count law in Proposition~\ref{prop:phase}}
+In lattice units replace the differentiated pulse by
+\(\sinc(y)\operatorname{Re}(\e^{2\pi\ii\,20y}\widehat\chi(y))\),
+where \(\chi\) is a nonnegative smooth cutoff equal to one on
+\([-1,1]\) and supported on \([-2,2]\). This pulse vanishes at
+nonzero integers and is positive at zero. Its transform vanishes on
+\([-12,12]\), which contains the surviving frequencies in the
+overlap expansion. Let \(J_0\) be the resulting joint law,
+\(S_1N=(N_{j+1})_j\), and \(D^-=\{N:S_1^{-1}N\in D\}\).
+The continuous conditional probabilities \(p_D(t)\) on the closed
+phase cell satisfy \(p_{D^-}(1)=p_D(0)\). For an event \(D\)
+separating two values of the three-site function one has
+\(p_D(0)\ne p_{D^-}(0)\).
+
+If the count marginal still equals \(\pa\), choose \(0<v<1\) so that
+\(\int_0^v(p_D-p_{D^-})\ne0\). Translate by \(-av\). The phase becomes
+\(t-v\) modulo one and the counts change to \(S_1N\) exactly when \(t<v\).
+The probability of \(D^-\) changes by the displayed integral. Translation
+preserves mimicry and failure of step invariance. Reindexing preserves
+the conditional site means. A product law after translation would make
+\(p_{D^-}\) constant on each of the two original subintervals.
+Continuity at \(v\) forces equal constants, contradicting the two
+endpoint values. This proves all the assertions for one law.
+
+\stephead{Scope}
+In Theorem~\ref{th:B} the almost-sure spatial interpretation uses the
+ergodic theorem applied to the bounded contact observable. For
+Proposition~\ref{prop:K} the formal argument obtains a positive local
+exponential moment and uses averaging in the sum coordinate. It does
+not require the specific radius of convergence estimated in the text.
+
+\section*{Declaration on the use of AI tools}
+AI tools assisted with the development and review of proofs and
+the computational checks, including the Lean formalization and its
+review. An AI system drafted and revised the English text.
+
+\clearpage
+\markboth{References}{References}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small\raggedright
+\item[]\textit{Numbered results refer to the linked preprint or
+authors' version when one is specified.}
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+\bibitem{AP}
+R. Adamczak and B. Polaczyk.
+Concentration inequalities for some negatively dependent binary random variables.
+\emph{ALEA} \textbf{20} (2023), 1283--1314.
+\doi{10.30757/ALEA.v20-48}.
+
+\bibitem{AAFP}
+M. Adamaszek, H. Adams, F. Frick, C. Peterson and C. Previte-Johnson.
+Nerve complexes of circular arcs.
+\emph{Discrete Comput. Geom.} \textbf{56} (2016), 251--273.
+\doi{10.1007/s00454-016-9803-5}. \arxiv{1410.4336v1}.
+
+\bibitem{Bu}
+A. I. Bufetov. Quasi-symmetries of determinantal point processes.
+\emph{Ann. Probab.} \textbf{46} (2018), 956--1003.
+\doi{10.1214/17-AOP1198}. \arxiv{1409.2068v3}.
+
+\bibitem{DT}
+D. L. Donoho and J. Tanner.
+Sparse nonnegative solution of underdetermined linear equations
+by linear programming.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{102} (2005), 9446--9451.
+\doi{10.1073/pnas.0502269102}.
+\href{https://people.maths.ox.ac.uk/tanner/papers/NonNegative-R5.pdf}{Corrected text} (2005).
+\bibitem{Ga}
+D. Gale. Neighborly and cyclic polytopes.
+\emph{Proc. Sympos. Pure Math.} \textbf{7} (1963), 225--232.
+
+\bibitem{GIT}
+D. V. Gorbachev, V. I. Ivanov and S. Yu. Tikhonov.
+Uncertainty principles for eventually constant sign bandlimited functions.
+\emph{SIAM J. Math. Anal.} \textbf{52} (2020), 4751--4782.
+\doi{10.1137/20M131566X}. \arxiv{1904.11328v1}.
+
+\bibitem{Kim}
+C. Kim. Half-Lattice Rigidity and a Stability Criterion for the Zeros
+of the Riemann Zeta Function. Version 1.0.1 (2026).
+\doi{10.5281/zenodo.25139613}.
+\href{https://hexagonmath.org/2612.02620v1}{Hexagon 2612.02620v1}.
+
+\bibitem{LR20}
+J. C. Lagarias and B. Rodgers.
+Higher correlations and the alternative hypothesis.
+\emph{Q. J. Math.} \textbf{71} (2020), 257--280.
+\doi{10.1093/qmathj/haz043}. \arxiv{1905.12123v3}.
+
+\bibitem{LR21}
+J. C. Lagarias and B. Rodgers.
+Band-limited mimicry of point processes by point processes supported on a lattice.
+\emph{Ann. Appl. Probab.} \textbf{31} (2021), 351--376.
+\doi{10.1214/20-AAP1592}. \arxiv{1907.03391v3}.
+
+\bibitem{Lo}
+B. F. Logan. Extremal problems for positive-definite bandlimited functions.
+II. Eventually negative functions.
+\emph{SIAM J. Math. Anal.} \textbf{14} (1983), 253--257.
+\doi{10.1137/0514023}.
+
+\bibitem{Ly}
+R. Lyons. Determinantal probability measures.
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{98} (2003), 167--212.
+\doi{10.1007/s10240-003-0016-0}.
+\arxiv{math/0204325v4}.
+
+\bibitem{MP}
+M. Mitkovski and A. Poltoratski. Determinacy for measures.
+\href{https://people.math.wisc.edu/~poltoratski/Determinacy.pdf}{Authors' version},
+Theorem 1.6.
+Published as \emph{On the determinacy problem for measures},
+Invent. Math. \textbf{202} (2015), 1241--1267.
+\doi{10.1007/s00222-015-0588-6}.
+
+\bibitem{Pe}
+F. Peherstorfer.
+Positive trigonometric quadrature formulas and quadrature on the unit circle.
+\emph{Math. Comp.} \textbf{80} (2011), 1685--1701.
+\doi{10.1090/S0025-5718-2011-02414-2}. \arxiv{1001.2451v1}.
+
+\bibitem{PP}
+R. Pemantle and Y. Peres.
+Concentration of Lipschitz functionals of determinantal and other strong
+Rayleigh measures.
+\emph{Combin. Probab. Comput.} \textbf{23} (2014), 140--160.
+\doi{10.1017/S0963548313000345}. \arxiv{1108.0687v3}.
+
+\bibitem{Saff}
+E. B. Saff. Logarithmic potential theory with applications to approximation theory.
+\emph{Surveys in Approximation Theory} \textbf{5} (2010), 165--200.
+\href{https://pages.cs.wisc.edu/~deboor/sat/papers/14/14.pdf}{Journal text}.
+\bibitem{ST}
+T. Shirai and Y. Takahashi.
+Random point fields associated with certain Fredholm determinants I.
+Fermion, Poisson and boson point processes.
+\emph{J. Funct. Anal.} \textbf{205} (2003), 414--463.
+\doi{10.1016/S0022-1236(03)00171-X}.
+\href{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1368.pdf}{RIMS-1368} (2002).
+\end{thebibliography}
+\end{document}

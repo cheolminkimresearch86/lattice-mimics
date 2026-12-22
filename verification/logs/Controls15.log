@@ -1,0 +1,87 @@
+PASS all positive counterparts 11
+Fixture.lean:4:131: error: Type mismatch
+  centers_exact h x
+has type
+  (∃ i, centerPos N i = x) ↔ 256 ∣ x ∧ -2 * ↑N + 4 ≤ x ∧ x ≤ 2 * ↑N - 4
+but is expected to have type
+  (∃ i, centerPos N i = x) ↔ 128 ∣ x ∧ -2 * ↑N + 4 ≤ x ∧ x ≤ 2 * ↑N - 4
+Fixture.lean:5:63: error: Type mismatch
+  dyadic_index N i d
+has type
+  DyadicRadius (powerIndex N d i)
+but is expected to have type
+  ∃ k, powerIndex N d i = 3 ^ k
+Fixture.lean:6:139: error: Application type mismatch: The argument
+  h
+has type
+  Endpoint.Eligible N n H ρ c C S
+but is expected to have type
+  Endpoint.Eligible (N + 1) n H ρ c C S
+in the application
+  eligible_dyadic h
+Fixture.lean:7:134: error: Type mismatch
+  paper_variation hn he x
+has type
+  Variation (-(↑M / 2)) (↑M / 2) (fun z => paperLog N M (x - z)) (16 * Real.log ↑N)
+but is expected to have type
+  Variation (-(↑M / 2)) (↑M / 2) (fun z => paperLog N M (x - z)) (15 * Real.log ↑N)
+Fixture.lean:8:153: error: Application type mismatch: The argument
+  he
+has type
+  M = N ^ 6
+but is expected to have type
+  M = N ^ 7
+in the application
+  paper_variation hn he
+Fixture.lean:9:121: error: Type mismatch
+  recut_physical ha J v
+has type
+  physical ha (Measure.map (recut v) J) = Measure.map (⇑(move (-a * v))) (physical ha J)
+but is expected to have type
+  physical ha (Measure.map (recut v) J) = Measure.map (⇑(move (a * v))) (physical ha J)
+Fixture.lean:10:168: error: Application type mismatch: The argument
+  h
+has type
+  v ∈ Icc 0 1
+but is expected to have type
+  v ∈ Ioo 0 1
+in the application
+  recut_uniform h
+Fixture.lean:11:98: error: Type mismatch
+  h
+has type
+  Measure.map Prod.snd J ≠ P
+but is expected to have type
+  Measure.map Prod.snd J = P
+Fixture.lean:12:239: error: Application type mismatch: The argument
+  hd
+has type
+  Measure.map Prod.snd J ≠ P
+but is expected to have type
+  Measure.map Prod.snd J = P
+in the application
+  ⟨hj, hd⟩
+Fixture.lean:13:32: error: Type mismatch
+  theorem_C_dyadic
+has type
+  TheoremC
+but is expected to have type
+  ClassificationGoal
+Fixture.lean:14:198: error: Type mismatch
+  Stability.eventual_integrability h J p
+has type
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (k : ℤ), Integrable (Stability.value (fun j => k + ↑j) p) (Q n)
+but is expected to have type
+  ∀ (n : ℕ) (k : ℤ), Integrable (Stability.value (fun j => k + ↑j) p) (Q n)
+PASS caught grid line 4
+PASS caught ring line 5
+PASS caught antecedent line 6
+PASS caught variation line 7
+PASS caught period line 8
+PASS caught shift line 9
+PASS caught phase line 10
+PASS caught count line 11
+PASS caught implication line 12
+PASS caught contract line 13
+PASS caught convergence line 14
+PASS new negative controls 11

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of the Lean formalization used."
+type: software
+title: "Existence and Multiplicity Thresholds for Lattice Mimics of the Sine Process"
+authors:
+  - family-names: Kim
+    given-names: Cheolmin
+    affiliation: "Independent Researcher, Republic of Korea"
+version: "1.0.1"
+license: Apache-2.0
+keywords:
+  - point processes
+  - sine process
+  - Fourier analysis
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "Existence and Multiplicity Thresholds for Lattice Mimics of the Sine Process"
+  authors:
+    - family-names: Kim
+      given-names: Cheolmin
+  year: 2026
+  version: "1.0.1"
+  license: CC-BY-4.0

@@ -1,0 +1,2 @@
+'PA15Reader.dyadic_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA15Reader.all_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+{
+  "axioms": {
+    "Classical.choice": 5189,
+    "Quot.sound": 3159,
+    "propext": 2770
+  },
+  "bytes": 660908691,
+  "expanded_declarations": 76691,
+  "expressions": 11754040,
+  "inductive_blocks": 1135,
+  "interpretation": "Type, body, projection, literal support, rule and co-export package closure. Name ID 0 and level ID 0 are implicit. A set bit at zero-based position k identifies a selected root. This inventory is not a trusted checker.",
+  "kinds": {
+    "axiom": 3,
+    "constructor": 1238,
+    "def": 13443,
+    "inductive": 1135,
+    "opaque": 2,
+    "quot": 4,
+    "recursor": 1137,
+    "thm": 59729
+  },
+  "levels": 3725,
+  "lines": 12296853,
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "names": 464771,
+  "root_list_sha256": "d0e4bd0e3213aa80f3713e78e16700a2a46e602a9fe17b940dcda6a7e4c5428e",
+  "roots": 3150,
+  "serialized_declarations": 74316,
+  "sha256": "730f3a5dbe46ac18af5f29c137cde779721b894ec2e95cb86b4de51138559d17",
+  "unassociated": 0
+}
