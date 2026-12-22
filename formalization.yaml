@@ -34,10 +34,12 @@ sources:
     note: "Prior existence diagram and motivation for the all-orders question."
 related_formalizations:
   - title: Half-Lattice Rigidity and a Stability Criterion for the Zeros of the Riemann Zeta Function
-    url: https://github.com/cheolminkimresearch86/half-lattice-rigidity/tree/c0d12a27d91376a8c1851b61a2c43a5083df6793
+    relationship: builds-on
+    id: https://github.com/cheolminkimresearch86/half-lattice-rigidity/tree/c0d12a27d91376a8c1851b61a2c43a5083df6793
     note: "Reuses 46 Work2 modules as documented in NOTICE.md and Work2.tsv."
   - title: Lattice Mimics v1.0.1
-    url: https://github.com/cheolminkimresearch86/lattice-mimics/tree/6a7ebe0209b42f1e9be2874377bc9f373b0b8653
+    relationship: builds-on
+    id: https://github.com/cheolminkimresearch86/lattice-mimics/tree/6a7ebe0209b42f1e9be2874377bc9f373b0b8653
     note: "All 685 mathematical modules preserved byte for byte."
 automation:
   methods:
