@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: Existence and Multiplicity Thresholds for Lattice Mimics of the Sine Process
+  authors: [Cheolmin Kim]
+  responsible_maintainers: [Cheolmin Kim]
+  license: Apache-2.0
+  description: >-
+    We study locally finite counting measures matching the sine process at every
+    positive factorial order on an open Fourier box of radius B. For positive
+    spacing a and bandwidth B, a common lattice supports a mimic exactly when
+    a(1+B) ≤ 1. A prescribed empty interval has sharp maximum length 1/(1+B).
+    For 0 < a < 1 let h be half of one minus the odd-gap rate per site under
+    the unique sampled sine law. Below aB = h there exist shift-ergodic mimics
+    with positive double occupancy. At or above it, within the existence region,
+    the sampled count law is forced on fixed grids, for physically stationary
+    common-grid processes, and for independent offsets. The proofs also treat
+    stability and the failure of unrestricted count-law uniqueness for
+    dependent offsets. The comparison selects the reference law and Theorems A–C.
+classification:
+  arxiv: [math.PR, math.CA]
+  msc2020: ["60G55", "42A38"]
+sources:
+  - type: paper
+    title: Existence and Multiplicity Thresholds for Lattice Mimics of the Sine Process
+    authors: [Cheolmin Kim]
+    relationship: formalizes
+    url: https://doi.org/10.5281/zenodo.25509355
+    note: "Version 1.0.1, pp. 2–3 and Appendix B. Manuscript and code were developed together."
+  - type: paper
+    title: Band-limited mimicry of point processes by point processes supported on a lattice
+    authors: [Jeffrey C. Lagarias, Brad Rodgers]
+    relationship: background
+    url: https://doi.org/10.1214/20-AAP1592
+    note: "Prior existence diagram and motivation for the all-orders question."
+related_formalizations:
+  - title: Half-Lattice Rigidity and a Stability Criterion for the Zeros of the Riemann Zeta Function
+    url: https://github.com/cheolminkimresearch86/half-lattice-rigidity/tree/c0d12a27d91376a8c1851b61a2c43a5083df6793
+    note: "Reuses 46 Work2 modules as documented in NOTICE.md and Work2.tsv."
+  - title: Lattice Mimics v1.0.1
+    url: https://github.com/cheolminkimresearch86/lattice-mimics/tree/6a7ebe0209b42f1e9be2874377bc9f373b0b8653
+    note: "All 685 mathematical modules preserved byte for byte."
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI ChatGPT assisted with proof development, Lean implementation,
+        check scripts, computational work, review, English prose and the
+        preparation of this comparison. See the disclosure on page 51.
+review:
+  status: agent-reviewed
+  notes: >-
+    See the frozen verification records and Appendix B. No independent
+    human peer review or prior Palomar approval is claimed.
+alignment:
+  scope: "Mimics.lattice_classification is the conjunction ReferenceGoal, TheoremA, TheoremB and TheoremC."
+  limitations: >-
+    General dependent nonstationary phases are outside Theorem C.
+    The integer-observation potential estimates use alternative constants.
+    The comparison does not certify each intermediate manuscript estimate or numerical example.
+  axioms: [propext, Classical.choice, Quot.sound]

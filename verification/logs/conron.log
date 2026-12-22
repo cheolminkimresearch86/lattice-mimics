@@ -1,5 +1,0 @@
-730f3a5dbe46ac18af5f29c137cde779721b894ec2e95cb86b4de51138559d17
-CHECK conron
-con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 74312 declarations (--verified)
-PASS conron exit=0

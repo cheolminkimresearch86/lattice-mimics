@@ -14,3 +14,9 @@ globs = ["Work2.+"]
 [[lean_lib]]
 name = "Mimics"
 globs = ["Mimics.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
