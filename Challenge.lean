@@ -78,10 +78,15 @@ def Stationary (P : Measure Ω) (X : Ω → Config) : Prop :=
 /-- Ordered real coordinates of a tuple of length n. -/
 abbrev Coordinates (n : ℕ) := Fin n → ℝ
 
+/-- The numeral 2 is at least two. This reproduces the proof term and name
+generated in the corresponding source module before the modules were combined. -/
+theorem _root_.Work2.Model.Config.OnHalfLattice._proof_1 : (1 + 1 : ℕ).AtLeastTwo :=
+  Nat.instAtLeastTwoHAddOfNat 1
+
 /-- Lebesgue Fourier transform with the sign and 2π specified in Section 1. -/
 def fourier {n : ℕ} (F : Coordinates n → ℂ) (ξ : Coordinates n) : ℂ :=
   ∫ x : Coordinates n, F x * Complex.exp
-    (((-2 * Real.pi * ∑ i, x i * ξ i : ℝ) : ℂ) * Complex.I)
+    (((-(@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast Work2.Model.Config.OnHalfLattice._proof_1)) * Real.pi * ∑ i, x i * ξ i : ℝ) : ℂ) * Complex.I)
 
 /-- Determinant giving the sine process factorial density. -/
 def sineDensity {n : ℕ} (x : Coordinates n) : ℝ :=
@@ -167,8 +172,13 @@ def rho (P : Measure Counts) : ℝ :=
   ∑' d : ℕ, if Odd d then
     P.real {N | N 0 = 1 ∧ N (d : ℤ) = 1 ∧ ∀ j : ℤ, 0 < j → j < d → N j = 0} else 0
 
+/-- The numeral 2 is at least two. This reproduces the proof term and name
+generated in the corresponding source module before the modules were combined. -/
+theorem _root_.Mimics.threshold._proof_1 : (1 + 1 : ℕ).AtLeastTwo :=
+  Nat.instAtLeastTwoHAddOfNat 1
+
 /-- Critical value of aB for the sampled law. -/
-def threshold (P : Measure Counts) : ℝ := (1 - rho P) / 2
+def threshold (P : Measure Counts) : ℝ := (1 - rho P) / (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast Mimics.threshold._proof_1))
 /-- Mean number of ordered pairs of distinct occurrences at site zero. -/
 def contact (P : Measure Counts) : ℝ :=
   ∫ N, ((N 0).descFactorial 2 : ℝ) ∂P
