@@ -25,7 +25,7 @@ sources:
     authors: [Cheolmin Kim]
     relationship: formalizes
     url: https://doi.org/10.5281/zenodo.25509355
-    note: "Version 1.0.1, pp. 2–3 and Appendix B. Manuscript and code were developed together."
+    note: "The DOI identifies v1.0.1, pp. 2–3. Paper I v1.2.0 retains the same four statements and revises the proof. This entry uses Mimics.Paper.classification_main."
   - type: paper
     title: Band-limited mimicry of point processes by point processes supported on a lattice
     authors: [Jeffrey C. Lagarias, Brad Rodgers]
@@ -47,16 +47,20 @@ automation:
       tool_setup: >-
         OpenAI ChatGPT assisted with proof development, Lean implementation,
         check scripts, computational work, review, English prose and the
-        preparation of this comparison. See the disclosure on page 51.
+        preparation of this comparison. The disclosure appears at the end of the main paper.
 review:
   status: agent-reviewed
   notes: >-
-    See the frozen verification records and Appendix B. No independent
-    human peer review or prior Palomar approval is claimed.
+    Prior registration PALOMAR-2026-12-22-000082 v1 covers the earlier proof
+    through Mimics.classification_101. The new entry uses the nonperiodic
+    proof of Theorem C. In Revision/Eighth.lean the two likelihood ratios
+    have a conditional mixed second-moment bound with exponent 1/8 in
+    their dependence on window separation. The proof was checked against
+    the unchanged Challenge. No human peer review is claimed.
 alignment:
   scope: "Mimics.lattice_classification is the conjunction ReferenceGoal, TheoremA, TheoremB and TheoremC."
   limitations: >-
     General dependent nonstationary phases are outside Theorem C.
-    The integer-observation potential estimates use alternative constants.
+    Estimates outside the selected theorem have separate proof dependencies.
     The comparison does not certify each intermediate manuscript estimate or numerical example.
   axioms: [propext, Classical.choice, Quot.sound]

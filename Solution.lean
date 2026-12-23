@@ -1,5 +1,5 @@
 module
-public import Mimics.Correspondence15
+public import Revision.Route
 
 public theorem Mimics.lattice_classification : Mimics.ClassificationGoal :=
-  Mimics.classification_101
+  Mimics.Paper.classification_main
